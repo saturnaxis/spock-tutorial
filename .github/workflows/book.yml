@@ -39,3 +39,41 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    name: Publish changelog release
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create release for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/release-notes.md"
+          tag=$(python3 scripts/release.py "$notes")
+          if [[ -z "$tag" ]]; then
+            echo "Unreleased changes. Skipping publication."
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" >/dev/null 2>"$RUNNER_TEMP/view-error"; then
+            echo "Release $tag already exists. Leaving it unchanged."
+            exit 0
+          fi
+          if ! grep -Eiq 'release not found|HTTP 404' "$RUNNER_TEMP/view-error"; then
+            cat "$RUNNER_TEMP/view-error" >&2
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>"$RUNNER_TEMP/tag-error"; then
+            echo "::error::Tag $tag already exists without a release. Check its target before releasing."
+            exit 1
+          fi
+          grep -q 'HTTP 404' "$RUNNER_TEMP/tag-error" || { cat "$RUNNER_TEMP/tag-error" >&2; exit 1; }
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file "$notes"

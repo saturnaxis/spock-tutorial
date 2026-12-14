@@ -1,9 +1,9 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.1.0
+### From Celestial Mechanics to SPOCK · v0.1.2
 
 An independent Jupyter Book for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
-[Overview](home.md) · [Orbital clocks notebook](book/flight-check.ipynb) · [Course map](book/map.md) · [Development roadmap](ROADMAP.md)
+[Overview](home.md) · [Orbital clocks notebook](book/flight-check.ipynb) · [Course map](book/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md)
 
 This infrastructure preview contains one runnable exercise. The 16 planned chapters, training data and classifier are future milestones. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
 
@@ -17,7 +17,7 @@ This infrastructure preview contains one runnable exercise. The 16 planned chapt
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.1.0"
+git commit -m "Set up Jupyter Book preview v0.1.2"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -51,3 +51,19 @@ This creates a separate Python 3.12 environment with seven pinned book component
 ## Before release
 
 Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses for the text and code. The preview has no DOI. See [citation guidance](book/cite.md).
+
+## Automatic GitHub releases
+
+Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
+
+```markdown
+## v0.1.3 — 2026-12-15
+
+### Changed
+
+- Describe the change here.
+```
+
+Use the actual version and date. The workflow creates the tag at the checked commit and publishes a GitHub release with the text up to the next level-two heading. GitHub supplies source archives. Existing releases stay unchanged. A tag without a release stops the job for review. No earlier versions are backfilled.
+
+Use a top heading of `## Unreleased` while uploading work in stages. Replace it with the numbered heading on the final push. Pull requests never publish. To retry, run **Check and publish book** on main from Actions. Only the release job requests contents write access through GitHub's built-in token. Pages and releases run independently after checks pass.
