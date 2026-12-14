@@ -10,7 +10,7 @@ Unit 2 opens with a worked comparison of two Hill radius conventions. Students v
 
 - Use `t_max reached` throughout the guide for integrations that finish the full interval without a detected encounter.
 - Add 36 REBOUND integrations and 12 matched timestep checks with a regeneration script.
-- Include two interactive figures in both the notebook and the static book.
+- Expand Chapter 4 to five interactive figures covering orbital geometry, equal-spacing chains, four REBOUND encounter replays, timestep sensitivity and near/far feature assignment.
 - Update navigation and citation metadata. Rebuild the book from the root to include the new activities.
 
 ## v0.1.15 — Dynamical foundations development map and release conventions

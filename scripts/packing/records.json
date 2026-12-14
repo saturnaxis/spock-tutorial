@@ -533,5 +533,8 @@
   "integrator": "WHFast",
   "elements": "astrocentric circular coplanar, mean longitudes in degrees",
   "detection": "line search every step, fixed initial individual Hill radii",
-  "time_unit": "initial inner period"
+  "time_unit": "initial inner period",
+  "inner": 0.09083830424803634,
+  "middle": 0.12426530076820409,
+  "outer": 0.1673257543903362
 }

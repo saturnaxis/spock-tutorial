@@ -1,7 +1,7 @@
 """Render the saved REBOUND samples without requiring REBOUND during a book build."""
 from pathlib import Path
 
-titles = {"rulers":"Two rulers for one orbital gap", "encounters":"Explore the encounter survey"}
+titles = {"rulers":"4.1 · Two rulers for one orbital gap", "sandbox":"4.2 · Build a planetary chain", "replay":"4.3 · Follow a close encounter", "encounters":"4.4 · Compare timesteps", "features":"4.5 · Which pair is near?"}
 
 def render(app):
     if app.builder.name != "html":
@@ -14,6 +14,8 @@ def render(app):
     js = (inputs / "plots.js").read_text(encoding="utf8")
     for key, title in titles.items():
         raw = (inputs / "records.json").read_text(encoding="utf8").strip()
+        if key == "replay":
+            raw = (inputs / "replay.json").read_text(encoding="utf8").strip()
         html = template.replace("TITLE_TEXT", title).replace("LAB_DATA",raw).replace("LAB_CODE",js.replace("LAB_KIND",repr(key)))
         html = html.replace("</style>", "button[aria-pressed=true]{background:#006b70;color:white}svg{margin:auto}</style>")
         (target / (key + ".html")).write_text(html,encoding="utf8")

@@ -84,4 +84,4 @@ Install the requirements for REBOUND 4.4.10. From the repository root run `pytho
 
 ## Reproduce the Chapter 4 survey
 
-Run `python scripts/packing/regenerate.py` from the repository root with NumPy and REBOUND 4.4.10 installed. It executes the notebook cells marked `packing_source` and writes the 36 survey runs and 12 timestep checks to `scripts/packing/records.json`. If you change the experiment, rerun and save the notebook with `SPOCK_STATIC_BUILD=1` for static figures, then rebuild the book. The HTML activities use the saved records without a kernel.
+Run `python scripts/packing/regenerate.py` from the repository root with NumPy and REBOUND 4.4.10 installed. It executes the notebook cells marked `packing_source` and writes the 36 survey runs and 12 timestep checks to `scripts/packing/records.json`. It also verifies the four encounter times and pairs at Δ = 3 and saves star-relative trajectories in `scripts/packing/replay.json`. If you change the experiment, rerun and save the notebook with `SPOCK_STATIC_BUILD=1` for static figures, then rebuild the book. The HTML activities use the saved records without a kernel.

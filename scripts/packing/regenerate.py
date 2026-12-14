@@ -16,4 +16,10 @@ sample.update(rebound=rebound.__version__, numpy=np.__version__, masses=ns['mass
               axes_AU={str(d):ns['packed_axes'](d, ns['axes'][0], ns['masses']).tolist() for d in ns['spacings']},
               units=ns['units'], integrator='WHFast', elements='astrocentric circular coplanar, mean longitudes in degrees',
               detection='line search every step, fixed initial individual Hill radii', time_unit='initial inner period')
+
+sample.update(zip(('inner','middle','outer'),ns['axes'].tolist()))
 Path(__file__).with_name('records.json').write_text(json.dumps(sample,indent=2,allow_nan=False)+'\n',encoding='utf8')
+for phase, run in ns['replays'].items():
+    ref = next(r for r in sample['survey'] if r['phase']==phase and r['delta']==3.0)
+    assert abs(run['frames'][-1][0]-ref['end']) < 1e-7 and ref['pair']=='–'.join(str(i+1) for i in run['pair'])
+Path(__file__).with_name('replay.json').write_text(json.dumps(dict(phases=sample['phases'],replays=ns['replays']),separators=(',',':'),allow_nan=False)+'\n',encoding='utf8')

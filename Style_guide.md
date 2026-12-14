@@ -313,3 +313,9 @@ Use reference lines with a physical or numerical justification. A running peak i
 **One minor number per unit. One release per completed chapter.** Within a unit, publish the first chapter as `v0.U.0`, then advance the patch number for each subsequent chapter. A separately published correction uses the next free patch. Shift proposed later tags forward and retain the same unit number. Never reuse a published tag. A correction folded into a pending release stays with that release.
 
 Plan future tags in [ROADMAP.md](ROADMAP.md), outside the changelog. Only the current release belongs at the top of the changelog. Keep the version, descriptive title, date and student-facing summary synchronized with the release workflow. Provide a repository ZIP, rendered preview and standalone notebook per chapter. Check the extracted archive before publishing.
+
+### Linked plots and trajectory playback
+
+- Use the same physical parameter values in the notebook and browser. Document differences in playback, sampling and initial views. Save a static view of the teaching moment.
+- For a replay, record the coordinate frame, step interval and stopping rule. Match the final time and pair against the survey. Keep the trajectory and diagnostic cursor on the same sample and show the scale when zooming.
+- Give students a direct way to reach the event or boundary. Include reset, keyboard controls and a description of what to watch. Distinguish measured positions from illustrative geometry.
