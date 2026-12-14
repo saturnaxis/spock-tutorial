@@ -1,0 +1,537 @@
+{
+  "horizon": 2000,
+  "spacings": [
+    3.0,
+    3.4,
+    3.6,
+    3.8,
+    4.0,
+    4.2,
+    4.5,
+    5.0,
+    6.0
+  ],
+  "phases": {
+    "A": [
+      0,
+      90,
+      210
+    ],
+    "B": [
+      0,
+      210,
+      50
+    ],
+    "C": [
+      0,
+      35,
+      145
+    ],
+    "D": [
+      0,
+      155,
+      285
+    ]
+  },
+  "survey": [
+    {
+      "case": "D3.0-A-50",
+      "delta": 3.0,
+      "phase": "A",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 16.819999999999474,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.0-B-50",
+      "delta": 3.0,
+      "phase": "B",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 43.060000000002944,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.0-C-50",
+      "delta": 3.0,
+      "phase": "C",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 12.259999999999732,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.0-D-50",
+      "delta": 3.0,
+      "phase": "D",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 15.259999999999561,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.4-A-50",
+      "delta": 3.4,
+      "phase": "A",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 101.34000000001619,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.4-B-50",
+      "delta": 3.4,
+      "phase": "B",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 156.45999999996724,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.4-C-50",
+      "delta": 3.4,
+      "phase": "C",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 129.19999999999203,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.4-D-50",
+      "delta": 3.4,
+      "phase": "D",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 54.64000000000557,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-A-50",
+      "delta": 3.6,
+      "phase": "A",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 209.57999999991893,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-B-50",
+      "delta": 3.6,
+      "phase": "B",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 148.99999999997402,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-C-50",
+      "delta": 3.6,
+      "phase": "C",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 293.65999999984246,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-D-50",
+      "delta": 3.6,
+      "phase": "D",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 91.40000000001393,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.8-A-50",
+      "delta": 3.8,
+      "phase": "A",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 54.22000000000547,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.8-B-50",
+      "delta": 3.8,
+      "phase": "B",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 485.0600000000115,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.8-C-50",
+      "delta": 3.8,
+      "phase": "C",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 350.9799999997903,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.8-D-50",
+      "delta": 3.8,
+      "phase": "D",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 302.979999999834,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.0-A-50",
+      "delta": 4.0,
+      "phase": "A",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 1630.5400000041786,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.0-B-50",
+      "delta": 4.0,
+      "phase": "B",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D4.0-C-50",
+      "delta": 4.0,
+      "phase": "C",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D4.0-D-50",
+      "delta": 4.0,
+      "phase": "D",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 1676.0600000036593,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.2-A-50",
+      "delta": 4.2,
+      "phase": "A",
+      "steps": 50,
+      "pair": "2\u20133",
+      "end": 1210.7600000026516,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.2-B-50",
+      "delta": 4.2,
+      "phase": "B",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 382.9199999997613,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.2-C-50",
+      "delta": 4.2,
+      "phase": "C",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 527.000000000164,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.2-D-50",
+      "delta": 4.2,
+      "phase": "D",
+      "steps": 50,
+      "pair": "1\u20132",
+      "end": 1058.340000002097,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.5-A-50",
+      "delta": 4.5,
+      "phase": "A",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D4.5-B-50",
+      "delta": 4.5,
+      "phase": "B",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D4.5-C-50",
+      "delta": 4.5,
+      "phase": "C",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D4.5-D-50",
+      "delta": 4.5,
+      "phase": "D",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-A-50",
+      "delta": 5.0,
+      "phase": "A",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-B-50",
+      "delta": 5.0,
+      "phase": "B",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-C-50",
+      "delta": 5.0,
+      "phase": "C",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-D-50",
+      "delta": 5.0,
+      "phase": "D",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D6.0-A-50",
+      "delta": 6.0,
+      "phase": "A",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D6.0-B-50",
+      "delta": 6.0,
+      "phase": "B",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D6.0-C-50",
+      "delta": 6.0,
+      "phase": "C",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D6.0-D-50",
+      "delta": 6.0,
+      "phase": "D",
+      "steps": 50,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    }
+  ],
+  "checks": [
+    {
+      "case": "D3.6-A-100",
+      "delta": 3.6,
+      "phase": "A",
+      "steps": 100,
+      "pair": "2\u20133",
+      "end": 226.5499999999476,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-B-100",
+      "delta": 3.6,
+      "phase": "B",
+      "steps": 100,
+      "pair": "1\u20132",
+      "end": 175.36999999989527,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-C-100",
+      "delta": 3.6,
+      "phase": "C",
+      "steps": 100,
+      "pair": "1\u20132",
+      "end": 273.74000000011927,
+      "status": "encounter"
+    },
+    {
+      "case": "D3.6-D-100",
+      "delta": 3.6,
+      "phase": "D",
+      "steps": 100,
+      "pair": "1\u20132",
+      "end": 91.39999999997164,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.0-A-100",
+      "delta": 4.0,
+      "phase": "A",
+      "steps": 100,
+      "pair": "1\u20132",
+      "end": 634.280000001431,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.0-B-100",
+      "delta": 4.0,
+      "phase": "B",
+      "steps": 100,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D4.0-C-100",
+      "delta": 4.0,
+      "phase": "C",
+      "steps": 100,
+      "pair": "2\u20133",
+      "end": 1760.3299999884086,
+      "status": "encounter"
+    },
+    {
+      "case": "D4.0-D-100",
+      "delta": 4.0,
+      "phase": "D",
+      "steps": 100,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-A-100",
+      "delta": 5.0,
+      "phase": "A",
+      "steps": 100,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-B-100",
+      "delta": 5.0,
+      "phase": "B",
+      "steps": 100,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-C-100",
+      "delta": 5.0,
+      "phase": "C",
+      "steps": 100,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    },
+    {
+      "case": "D5.0-D-100",
+      "delta": 5.0,
+      "phase": "D",
+      "steps": 100,
+      "pair": null,
+      "end": 2000.0,
+      "status": "t_max reached"
+    }
+  ],
+  "Mstar": 1.0,
+  "P1": 10.0,
+  "rebound": "4.4.10",
+  "numpy": "2.5.5",
+  "masses": [
+    9e-06,
+    1.4999999999999999e-05,
+    1.2e-05
+  ],
+  "axes_AU": {
+    "3.0": [
+      0.09083830424803634,
+      0.09645716842832726,
+      0.10267019245998935
+    ],
+    "3.4": [
+      0.09083830424803634,
+      0.09723271903982358,
+      0.104361373419117
+    ],
+    "3.6": [
+      0.09083830424803634,
+      0.09762290788481914,
+      0.10521756109204167
+    ],
+    "3.8": [
+      0.09083830424803634,
+      0.09801471913665459,
+      0.10608090318109288
+    ],
+    "4.0": [
+      0.09083830424803634,
+      0.0984081629353727,
+      0.10695146785361437
+    ],
+    "4.2": [
+      0.09083830424803634,
+      0.09880324950569297,
+      0.10782932405066646
+    ],
+    "4.5": [
+      0.09083830424803634,
+      0.09939898213528583,
+      0.10915993269536711
+    ],
+    "5.0": [
+      0.09083830424803634,
+      0.10040023101098754,
+      0.11141507056823245
+    ],
+    "6.0": [
+      0.09083830424803634,
+      0.10243468351374312,
+      0.11606992026096735
+    ]
+  },
+  "units": [
+    "day",
+    "AU",
+    "Msun"
+  ],
+  "integrator": "WHFast",
+  "elements": "astrocentric circular coplanar, mean longitudes in degrees",
+  "detection": "line search every step, fixed initial individual Hill radii",
+  "time_unit": "initial inner period"
+}

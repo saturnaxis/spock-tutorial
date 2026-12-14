@@ -1,11 +1,11 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.1.14
+### From Celestial Mechanics to SPOCK · v0.2.0
 
 A practical starting guide for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
-[Overview](home.md) · [Orbital clocks notebook](Preamble/flight-check.ipynb) · [Guide map](Preamble/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md) · [Chapter style guide](Style_guide.md)
+[Overview](home.md) · [Orbital clocks notebook](Preamble/flight-check.ipynb) · [Guide map](Preamble/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md) · [Chapter style guide](Style_guide.md) · [Unit 2 development map](Unit_2_development_map.md)
 
-[Chapter 1](book/Chapter_1/predicting-stability.ipynb), [Chapter 2](book/Chapter_2/computational-cost.ipynb), [Chapter 3](book/Chapter_3/rebound.ipynb) and the Orbital clocks preamble are ready to run. Chapters 4–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
+[Chapter 1](book/Chapter_1/predicting-stability.ipynb), [Chapter 2](book/Chapter_2/computational-cost.ipynb), [Chapter 3](book/Chapter_3/rebound.ipynb), [Chapter 4](book/Chapter_4/planet-packing.ipynb) and the Orbital clocks preamble are ready to run. Chapters 5–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
 
 ## Publish the preview
 
@@ -17,7 +17,7 @@ A practical starting guide for first-year graduate students exploring [Tamayo et
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.1.14"
+git commit -m "Set up Jupyter Book preview v0.2.0"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -57,7 +57,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.1.15 — Short descriptive title
+## v0.2.1 — Short descriptive title
 
 *2026-12-15*
 
@@ -81,3 +81,7 @@ For Python controls, install the requirements in your notebook environment and r
 ## Chapter 3 trajectory data
 
 Install the requirements for REBOUND 4.4.10. From the repository root run `python scripts/rebound_data/regenerate.py` after editing the example's initial conditions or numerical methods. It executes the trusted notebook cells with `trajectory_source` metadata and writes the two JSON records used in the static build. Commit those records with the notebook. The browser selects saved samples. Colab computes new samples from the code cells.
+
+## Reproduce the Chapter 4 survey
+
+Run `python scripts/packing/regenerate.py` from the repository root with NumPy and REBOUND 4.4.10 installed. It executes the notebook cells marked `packing_source` and writes the 36 survey runs and 12 timestep checks to `scripts/packing/records.json`. If you change the experiment, rerun and save the notebook with `SPOCK_STATIC_BUILD=1` for static figures, then rebuild the book. The HTML activities use the saved records without a kernel.

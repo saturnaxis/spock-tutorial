@@ -2,6 +2,26 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.2.0 — Chapter 4 — Planet packing and Hill stability
+
+*2026-12-14*
+
+Unit 2 opens with a worked comparison of two Hill radius conventions. Students vary orbital spacing and initial phase in a three-planet survey, interpret runs that reach the observation limit and calculate the two crossing features used by SPOCK.
+
+- Use `t_max reached` throughout the guide for integrations that finish the full interval without a detected encounter.
+- Add 36 REBOUND integrations and 12 matched timestep checks with a regeneration script.
+- Include two interactive figures in both the notebook and the static book.
+- Update navigation and citation metadata. Rebuild the book from the root to include the new activities.
+
+## v0.1.15 — Dynamical foundations development map and release conventions
+
+*2026-12-14*
+
+The next unit has a chapter-by-chapter plan for connecting planetary dynamics to the ten original SPOCK features. Each unit keeps its own minor version, with separate releases for each chapter.
+
+- Added the Unit 2 development map and updated the roadmap and style guide.
+- Preserved the student notebooks and reserved v0.2.0 for Chapter 4.
+
 ## v0.1.14 — Logarithmic energy histories and timestep convergence
 
 *2026-12-14*

@@ -1,13 +1,28 @@
 # Development plan
 
-| Version | Target |
+Each unit owns one minor version. Each completed chapter gets its own release within that family. Start at patch zero and use the next available patch for each chapter or separately released correction.
+
+| Release family | Unit | Chapter scope |
+| --- | --- | --- |
+| v0.1.x | I · The planetary stability problem | Infrastructure and Chapters 1–3 |
+| v0.2.x | II · Dynamical foundations | Chapters 4–7 |
+| v0.3.x | III · Building a simulation library | Chapters 8–9 |
+| v0.4.x | IV · Constructing SPOCK | Chapters 10–13 |
+| v0.5.x | V · Research applications | Chapters 14–16 |
+| v1.0.0 | Reviewed guide | Verified environments and Zenodo release |
+
+## Current unit
+
+See the [Unit 2 development map](Unit_2_development_map.md) for experiments, proposed interactives, scientific references and chapter-level validation.
+
+| Release | Chapter |
 | --- | --- |
-| 0.1.0 | Preview site, launch links, automated HTML builds and chapter template |
-| 0.2.0 | Chapters 1–7, from stability definitions through chaos |
-| 0.3.0 | Chapters 8–9, population design and simulation archives |
-| 0.4.0 | Chapters 10–13, physical features and classifier validation |
-| 0.5.0 | Chapters 14–16, official software and research applications |
-| 1.0.0 | Reviewed book, verified environments and Zenodo release |
+| v0.2.0 | 4 · [Planet packing and Hill stability](book/Chapter_4/planet-packing.ipynb) · complete |
+| v0.2.1 | 5 · Secular dynamics and eccentricity exchange |
+| v0.2.2 | 6 · Mean-motion resonances |
+| v0.2.3 | 7 · Chaos and predictability |
+
+These are provisional tags. If a correction consumes a patch, advance the remaining tags in that same minor family. Publish only the chapter currently being reviewed.
 
 See the [course map](Preamble/map.md). Review one chapter at a time. Edit the existing notebook in its book/Chapter_N folder. Keep the title in the first cell. Use standard Markdown inside notebooks so Colab can display it. Check all outputs in a fresh kernel and supply a short alternative for expensive runs.
 
@@ -23,4 +38,4 @@ Push the complete version and its changelog together. See the [release workflow 
 
 ## Chapter conventions
 
-Read [Style_guide.md](Style_guide.md) before drafting and use its checklist before release. Compare each chapter against Chapter 1.
+Read [Style_guide.md](Style_guide.md) before drafting and use its checklist before release. Use Chapter 1 for pacing, Chapter 2 for interactive controls and Chapter 3 for simulation checks.

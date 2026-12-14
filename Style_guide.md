@@ -209,7 +209,7 @@ Build with Jupyter Book 1.0.4 and the classic Sphinx Book Theme. Keep the root c
 | `Preamble/` | Unnumbered getting-started pages and orbital clocks notebook |
 | `book/Chapter_N/` | One numbered chapter per folder, with lowercase hyphenated notebook names |
 | `_static/`, `_ext/` | Browser assets and local Sphinx extensions |
-| `Style_guide.md`, `ROADMAP.md`, `changelog.md` | Contributor documentation outside the student table of contents |
+| `Style_guide.md`, `ROADMAP.md`, `Unit_2_development_map.md`, `changelog.md` | Contributor documentation outside the student table of contents |
 
 Use the existing five numbered parts. Preserve the unnumbered Preamble. In [the table of contents](_toc.yml), use repository-relative paths without extensions. For example:
 
@@ -283,3 +283,33 @@ Treat [Chapter 2](book/Chapter_2/computational-cost.ipynb) as the reference for 
 - Test both the student notebook and the compiled page. Check preset and endpoint values, small screens, reset behavior, plot visibility and navigation. Keep previous chapters intact when adding a new activity.
 
 Plot energy-error histories on log–log axes starting at the first positive time and error. Use a step plot for running maxima. Compare integration order on a separate log–log plot of error versus timestep at fixed duration and cadence. State the reference slope and normalization.
+
+## 13. Dynamical figures and chapter releases
+
+Use [Chapter 3](book/Chapter_3/rebound.ipynb) for reproducible integrations and linked figures. Use [Chapter 2](book/Chapter_2/computational-cost.ipynb) for controls that recalculate a formula. Choose the simplest representation that preserves the physics.
+
+### Comparisons across chapters
+
+- Start from the documented three-planet example when useful. Restate the initial conditions in each standalone notebook. If the example cannot illustrate the effect, identify the changed quantities and the reason for each change.
+- Name both planets in every pair. Keep labels such as inner/outer distinct from SPOCK’s near/far ordering. State whether axes, angles and eccentricities are initial, osculating or averaged.
+- Show the formula for every normalization beside its first application. If the paper and the implementation differ, use a **Note** with both conventions, a numerical example and a source link. Use **Caution** for a limit on inference.
+- Separate geometric overlap, encounters, resonance, chaotic evolution and survival. Print the diagnostic interval and the independently measured survival horizon. Mark unfinished records explicitly.
+- Carry one example through the interpretation. Show what a student could report about this configuration, which information remains unknown and what the next diagnostic adds.
+
+### Choosing axes and reference lines
+
+| Quantity | Default display | Check before release |
+| --- | --- | --- |
+| Spacing and encounter time | Linear spacing, logarithmic positive time | Use open triangles at the time limit. Label these runs `t_max reached` in tables and controls and $t_{\max}$ reached in figures. Explain that no encounter was detected during the full interval. Report failed integrations separately. |
+| Complex eccentricity | Equal scales for real and imaginary components | Show the origin, scale and direction of the vectors. |
+| Resonant angles | Linear time and angle with stated wrap convention | Break traces at wraps and inspect an unwrapped trace before labeling motion. |
+| MEGNO | Time series with a labeled reference at 2 | Identify the averaging convention and the finite observation interval. |
+| Energy and convergence | Two log–log panels as in Chapter 3 | Separate elapsed time from timestep. State the anchor and compare measured ratios. |
+
+Use reference lines with a physical or numerical justification. A running peak is a step function. A regression and a theoretical guide require different labels. Never silently replace a zero with an arbitrary positive value to plot it on a logarithmic axis.
+
+### Versioning rule
+
+**One minor number per unit. One release per completed chapter.** Within a unit, publish the first chapter as `v0.U.0`, then advance the patch number for each subsequent chapter. A separately published correction uses the next free patch. Shift proposed later tags forward and retain the same unit number. Never reuse a published tag. A correction folded into a pending release stays with that release.
+
+Plan future tags in [ROADMAP.md](ROADMAP.md), outside the changelog. Only the current release belongs at the top of the changelog. Keep the version, descriptive title, date and student-facing summary synchronized with the release workflow. Provide a repository ZIP, rendered preview and standalone notebook per chapter. Check the extracted archive before publishing.
