@@ -1,11 +1,15 @@
 # Planetary Stability with Machine Learning
 
 *From celestial mechanics to SPOCK*  
-**Graduate computational astrophysics · Preview 0.1.9**
+**A practical starting guide · v0.1.10**
 
 Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?
 
 In {cite:t}`tamayo2020`, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for $10^9$ periods of the innermost planet under their integration criteria? The original model measures ten quantities over just $10^4$ periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.
+
+```{note}
+**Running SPOCK today.** The updated `FeatureClassifier` chooses its measurement window from the planets’ secular evolution. The $10^4$-orbit window above belongs to the 2020 study. Both versions address survival through $10^9$ inner orbits. [Compare the two windows in Chapter 1](book/Chapter_1/predicting-stability.ipynb).
+```
 
 ## Where the long integrations go
 
@@ -17,6 +21,8 @@ In {cite:t}`tamayo2020`, the authors trained a classifier called SPOCK to answer
 
 The simulation library lets many researchers reuse the computational work of assigning outcomes. Its coverage also sets limits on what we can infer. A model tested on compact, low-mass planets needs further validation before we apply it to a different population.
 
-## Try the preview
+## Start with a system you can explore
 
-[Start here](Preamble/start.md) to run a five-minute experiment on orbital clocks. The [course map](Preamble/map.md) outlines the planned chapters. [Chapter 1](book/Chapter_1/predicting-stability.ipynb) explores the difference between radial overlap and an encounter, then asks you to label six example integrations.
+1. [Set up your notebook](Preamble/start.md) and run [Orbital clocks](Preamble/flight-check.ipynb) to convert the prediction horizon into years.
+2. [Follow the worked example](book/Chapter_1/predicting-stability.ipynb) to compare orbital geometries, change the measurement window and interpret six encounter records.
+3. Use the [guide map](Preamble/map.md) to find a topic or [open the source code](Preamble/cite.md) to trace the calculation.

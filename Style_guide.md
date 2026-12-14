@@ -14,10 +14,10 @@ Use this guide before drafting a chapter and again when reviewing the rendered b
 | The function `survival_label` and its assertions | A visible implementation and tests of the boundary cases |
 | “Move the horizon” | A browser experiment with a Python equivalent and a specific question |
 | “How SPOCK uses the simulation library” | A direct connection to a decision made in the paper |
-| “Check your understanding” and “Solutions” | A chance to reason independently before seeing the answer |
-| “Reading and next steps” | A precise reading assignment and a question leading to the next chapter |
+| “Applying the result to your system” | A practical interpretation and advice on reporting your result |
+| “Sources and code” | Direct links to a relevant paper section and a specific implementation |
 
-Chapter 1 has 29 cells, including ten code cells and two plots. These counts illustrate the pacing. Choose the number of cells needed for the lesson. **Give each explanation, computation, plot and interpretation its own place.**
+Write a **detailed starting guide** for someone using SPOCK for the first time. Demonstrate a real task, explain the physics that makes the steps meaningful and show how to interpret the result. Let the task determine the length.
 
 ## 2. Write for a first-year graduate student
 
@@ -28,7 +28,7 @@ Assume introductory mechanics, Kepler’s laws and basic Python. Introduce speci
 - Use sentence case for headings. Use short paragraphs and bold the first definition of a key term. Reserve tables for comparisons and procedures for numbered lists.
 - Give an instruction, a variable to change and a result to inspect. For example, “Halve `dt`, keep the integration horizon fixed and predict the change in step count.”
 - Distinguish the paper’s conclusions, your own numerical results and the student’s hypotheses. Name the assumptions behind each conclusion.
-- Keep release history, implementation notes for authors and incomplete development plans out of the teaching narrative.
+- Keep author instructions in this guide, the README and roadmap. Never put chapter-development status, release plans, build instructions, editorial prompts or instructor directions on published pages. Describe short topic outlines honestly on the guide map.
 
 ## 3. Assemble the notebook
 
@@ -36,12 +36,12 @@ Develop and review one chapter at a time. Edit its existing outline in place. Us
 
 ### Opening Markdown cell
 
-Use one H1. Jupyter Book supplies the chapter number. Include the approximate reading and activity time, prerequisite knowledge and required packages. Give a concise overview and observable learning goals. For example:
+Use one H1. Jupyter Book supplies the chapter number. Name the packages and open with a concrete task. Tell the reader what they can do with the result. For example:
 
 ```markdown
 # The cost of long integrations
 
-**20 minutes · Kepler’s laws and Python · NumPy and Matplotlib**
+**Python · NumPy · Matplotlib**
 
 > If two integrations cover the same number of orbits, must they take the same time?
 
@@ -53,7 +53,7 @@ early encounters change the cost of a population survey.
 
 1. **Motivate.** Describe an observation, physical system or modeling decision. Identify what is known and what remains uncertain.
 2. **Derive.** Introduce the quantities, work through the essential algebra and evaluate a limiting case.
-3. **Predict.** Ask for a sign, ordering, scale or threshold before revealing the result.
+3. **Explore.** Point out a useful parameter to vary and what to watch as it changes.
 4. **Compute.** Separate setup, function definitions, checks and the experiment. Keep the relevant inputs visible.
 5. **Display.** Give a small numerical result with units or produce a figure in its own cell.
 6. **Interpret.** State what happened, why it happened and what the result leaves unresolved. Refer to a specific value or feature of the plot.
@@ -63,14 +63,14 @@ Repeat this sequence for distinct concepts. Use H2 for major sections and H3 for
 
 ### Closing cells
 
-Return to the opening question with a quantitative answer. Include a **Check your understanding** section with a calculation, a conceptual question and a modification to the experiment when appropriate. Put **Solutions** in a separate Markdown cell. Show the reasoning and give a numerical check or expected trend. End with **Reading and next steps**, including specific references and a question the next chapter will address.
+Resolve the opening problem with a worked result and a practical next step. Put optional experiments alongside the calculation they modify. Omit quizzes, answer keys, homework and graded language. End with the sources and code needed to repeat or extend the example.
 
 ## 4. Use blockquotes and admonitions consistently
 
 Use standard Markdown so prompts remain legible in GitHub, JupyterLab and Colab. Put each callout in its own paragraph with a blank line on either side.
 
 ```markdown
-> **Predict first.** Which integration will require more steps if both reach the same physical time?
+> **Try it.** Halve the timestep and compare the two step counts.
 
 > **Tip** — Change only the timestep fraction and rerun the next two cells.
 
@@ -79,7 +79,7 @@ Use standard Markdown so prompts remain legible in GitHub, JupyterLab and Colab.
 > **Caution** — A failed integration cannot establish survival through the requested horizon.
 ```
 
-Use a plain blockquote for the opening question or prediction. Use **Tip** for an action, **Note** for a distinction and **Caution** for a mistake that could invalidate an inference. Keep the labels exactly as shown. The bold label comes first and the em dash follows the closing asterisks. [The extension](_ext/callouts.py) recognizes those three labels and renders them as native book admonitions. Ordinary questions remain blockquotes.
+Use a plain blockquote for the opening question or an optional “Try it” prompt. Use **Tip** for an action, **Note** for a distinction and **Caution** for a mistake that could invalidate an inference. Keep the labels exactly as shown. The bold label comes first and the em dash follows the closing asterisks. [The extension](_ext/callouts.py) recognizes those three labels and renders them as native book admonitions. Ordinary questions remain blockquotes.
 
 Keep the argument in the main text. Callouts should draw attention to one useful detail without interrupting the derivation.
 
@@ -100,7 +100,7 @@ Order planets outward at the initial epoch. State the reference frame, angle con
 
 ### Keep the prediction problem explicit
 
-- For the original 2020 classifier, distinguish the short measurement window of $10^4 P_1$ from the target horizon of $10^9 P_1$. Name the implementation revision when discussing the later adaptive window.
+- Wherever an implementation differs from the paper, insert a student-facing **Note** at the point of use. Name the model, cite a fixed revision, explain the old and new behavior and show its practical consequence. For example, the 2020 window was $10^4 P_1$. The updated FeatureClassifier targets one fastest adjacent-trio secular timescale, capped by default at $10^6$ inner orbits. Each trio retains its own Tsec feature. Keep the $10^9 P_1$ prediction horizon distinct.
 - Specify the stopping criterion. Distinguish radial overlap, Hill-sphere overlap and physical collision. State which event the calculation detects.
 - Follow Chapter 1’s convention. An encounter at or before $H$ gives 0. A reliable record with no encounter through $H$ gives 1. An earlier end without a known outcome gives an unknown label. Investigate numerical failures separately.
 - Identify synthetic examples before displaying them. A reduced classroom horizon changes the target. State what a student-built classifier predicts and which population it was tested on.
@@ -125,7 +125,7 @@ Order planets outward at the initial epoch. State the reference frame, angle con
 | Definitions, calculations, simulations and tests | Visible | No hiding tag |
 | Text, tables and numerical summaries | Visible | No hiding tag |
 | Code that draws a figure | Collapsed, figure visible | `hide-input` |
-| Markdown, conclusions and exercises | Visible | No hiding tag |
+| Markdown, conclusions and examples | Visible | No hiding tag |
 
 If a cell computes a physical result and plots it, **split it**. Keep the computation visible. Put the following tag in the plotting cell’s metadata, preserving other unrelated metadata.
 

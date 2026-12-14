@@ -2,6 +2,16 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.1.10 — A practical introduction to SPOCK’s two integration windows
+
+*2026-12-14*
+
+You can now compare the 2020 measurement window with the updated classifier’s secular timescale using a four-planet example.
+
+- Replaced the end-of-chapter quiz and solutions with practical guidance on recording a prediction.
+- Added notes on the default cap, trio-specific feature and unchanged prediction horizon.
+- Removed development messages from published pages and updated the writing conventions and template.
+
 ## v0.1.9 — Chapter style guide and review checklist
 
 *2026-12-14*

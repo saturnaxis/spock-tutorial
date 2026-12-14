@@ -1,6 +1,6 @@
-# Course map
+# Guide map
 
-**Chapter 1 is ready to run.** Chapters 2–16 are outlines.
+Start with **Chapter 1** for a runnable walkthrough. Chapters 2–16 are short topic outlines. Use them to identify the next question relevant to your system.
 
 ## I · The planetary stability problem
 
@@ -33,4 +33,4 @@
 15. [Constraining Kepler-431](../book/Chapter_15/kepler-431.ipynb) — investigate eccentricity constraints.
 16. [Kepler-307 and the limits of prediction](../book/Chapter_16/limitations.ipynb) — examine Kepler-307 and identify follow-up integrations.
 
-Classroom experiments with reduced horizons will carry their own labels. A model fitted to those outcomes predicts survival only to the classroom horizon.
+When you shorten an integration, record the new horizon alongside each label. A classifier trained on those labels predicts survival through that shorter horizon.

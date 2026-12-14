@@ -182,7 +182,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="Preamble/start.html">Getting started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/flight-check.html">Orbital clocks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Preamble/map.html">Course map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/map.html">Guide map</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/cite.html">Sources and citation</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The planetary stability problem</span></p>
@@ -411,7 +411,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-long-integrations-go">Where the long integrations go</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-preview">Try the preview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-with-a-system-you-can-explore">Start with a system you can explore</a></li>
 </ul>
             </nav>
         </div>
@@ -426,9 +426,13 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>Graduate computational astrophysics · Preview 0.1.9</strong></p>
+<strong>A practical starting guide · v0.1.10</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
 <p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="Preamble/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Running SPOCK today.</strong> The updated <code class="docutils literal notranslate"><span class="pre">FeatureClassifier</span></code> chooses its measurement window from the planets’ secular evolution. The <span class="math notranslate nohighlight">\(10^4\)</span>-orbit window above belongs to the 2020 study. Both versions address survival through <span class="math notranslate nohighlight">\(10^9\)</span> inner orbits. <a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Compare the two windows in Chapter 1</span></a>.</p>
+</div>
 <section id="where-the-long-integrations-go">
 <h2>Where the long integrations go<a class="headerlink" href="#where-the-long-integrations-go" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -452,9 +456,13 @@ document.write(`
 </div>
 <p>The simulation library lets many researchers reuse the computational work of assigning outcomes. Its coverage also sets limits on what we can infer. A model tested on compact, low-mass planets needs further validation before we apply it to a different population.</p>
 </section>
-<section id="try-the-preview">
-<h2>Try the preview<a class="headerlink" href="#try-the-preview" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Start here</span></a> to run a five-minute experiment on orbital clocks. The <a class="reference internal" href="Preamble/map.html"><span class="std std-doc">course map</span></a> outlines the planned chapters. <a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Chapter 1</span></a> explores the difference between radial overlap and an encounter, then asks you to label six example integrations.</p>
+<section id="start-with-a-system-you-can-explore">
+<h2>Start with a system you can explore<a class="headerlink" href="#start-with-a-system-you-can-explore" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Set up your notebook</span></a> and run <a class="reference internal" href="Preamble/flight-check.html"><span class="std std-doc">Orbital clocks</span></a> to convert the prediction horizon into years.</p></li>
+<li><p><a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Follow the worked example</span></a> to compare orbital geometries, change the measurement window and interpret six encounter records.</p></li>
+<li><p>Use the <a class="reference internal" href="Preamble/map.html"><span class="std std-doc">guide map</span></a> to find a topic or <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">open the source code</span></a> to trace the calculation.</p></li>
+</ol>
 </section>
 <div class="toctree-wrapper compound">
 </div>
@@ -526,7 +534,7 @@ document.write(`
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-long-integrations-go">Where the long integrations go</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#try-the-preview">Try the preview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-with-a-system-you-can-explore">Start with a system you can explore</a></li>
 </ul>
   </nav></div>
 
