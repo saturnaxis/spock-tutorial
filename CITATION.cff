@@ -4,5 +4,5 @@ title: "Planetary Stability with Machine Learning: From Celestial Mechanics to S
 authors:
   - family-names: Quarles
     given-names: Billy
-version: "0.1.10"
+version: "0.1.12"
 type: software

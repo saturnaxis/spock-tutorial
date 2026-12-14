@@ -1,6 +1,8 @@
 """Run every published notebook from a fresh kernel before deployment."""
 from pathlib import Path
 
+import os
+os.environ["SPOCK_STATIC_BUILD"] = "1"
 import nbformat
 from nbclient import NotebookClient
 

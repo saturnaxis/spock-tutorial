@@ -263,3 +263,9 @@ Explain what readers can now do and why the change matters.
 ```
 
 Match the version in the README, homepage and CITATION.cff. Push a complete numbered entry with its files. Use `## Unreleased` at the top during staged uploads. The [workflow](.github/workflows/book.yml) skips existing releases. Editing the changelog does not rewrite an already published GitHub release. Follow the [roadmap](ROADMAP.md) for the reviewed Zenodo release.
+
+### Build-time HTML and Python controls
+
+Follow Chapter 2 for dual-mode activities. Put a prompt followed by a blank line and an HTML comment such as `<!-- scaling:periapse -->` in a Markdown cell. The marker stays invisible in notebooks. The [local extension](_ext/scaling_labs.py) expands it to an iframe in the HTML build. Register new chapter paths in the extension. Keep the [template](scripts/scaling/lab.html) and [plot code](scripts/scaling/plots.js) self-contained. Include the generated pages through the existing HTML artifact. Do not commit build output.
+
+Provide optional Python widgets in plot cells, separate from the visible scientific calculations. Match units and presets across both modes. Document any visual differences. Keep saved static results available when no kernel is running. Check default values, extremes, reset, keyboard navigation and mobile width. Rebuild from a clean directory and confirm that every marker became a working frame.

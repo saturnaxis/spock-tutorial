@@ -2,6 +2,24 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.1.12 — Interactive scaling experiments in Chapter 2
+
+*2026-12-14*
+
+Explore timestep resolution, periapse passage, secular windows, parallel workloads and the cost of long-lived systems directly in the browser or through Python widgets in a running notebook.
+
+- The classic book build generates five self-contained HTML activities. GitHub Pages requires no Python server.
+- Install the updated requirements for local Python widgets. The new build uses _ext/scaling_labs.py, scripts/scaling/ and _static/lab-size.js. The old _static/budget.js is retired.
+
+## v0.1.11 — Chapter 2 — The cost of long integrations
+
+*2026-12-14*
+
+Estimate the compute time for 1,000 configurations and explore how a small fraction of long runs can dominate the budget.
+
+- Added a standalone Python walkthrough, two cost plots and a browser calculator with a 24-hour allocation.
+- Compared the timestep and measurement window in the 2020 analysis with the updated FeatureClassifier. The pilot timings and survey population are illustrative.
+
 ## v0.1.10 — A practical introduction to SPOCK’s two integration windows
 
 *2026-12-14*

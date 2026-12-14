@@ -1,11 +1,11 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.1.10
+### From Celestial Mechanics to SPOCK · v0.1.12
 
 A practical starting guide for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
 [Overview](home.md) · [Orbital clocks notebook](Preamble/flight-check.ipynb) · [Guide map](Preamble/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md) · [Chapter style guide](Style_guide.md)
 
-[Chapter 1](book/Chapter_1/predicting-stability.ipynb) and the Orbital clocks preamble are ready to run. Chapters 2–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
+[Chapter 1](book/Chapter_1/predicting-stability.ipynb), [Chapter 2](book/Chapter_2/computational-cost.ipynb) and the Orbital clocks preamble are ready to run. Chapters 3–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
 
 ## Publish the preview
 
@@ -17,7 +17,7 @@ A practical starting guide for first-year graduate students exploring [Tamayo et
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.1.10"
+git commit -m "Set up Jupyter Book preview v0.1.12"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -57,7 +57,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.1.11 — Short descriptive title
+## v0.1.13 — Short descriptive title
 
 *2026-12-15*
 
@@ -71,3 +71,9 @@ Summarize the main change and its impact on readers.
 Use the actual version and date. The workflow creates the tag at the checked commit and publishes a GitHub release with the text up to the next level-two heading. GitHub supplies source archives. Existing releases stay unchanged. A tag without a release stops the job for review. No earlier versions are backfilled.
 
 Use a top heading of `## Unreleased` while uploading work in stages. Replace it with the numbered heading on the final push. Pull requests never publish. To retry, run **Check and publish book** on main from Actions. Only the release job requests contents write access through GitHub's built-in token. Pages and releases run independently after checks pass.
+
+## Interactive scaling experiments
+
+Run the normal root build. The local Sphinx extension writes five standalone pages under `_build/html/_static/scaling/` and embeds them in Chapter 2. The activities work without a kernel, including in a locally extracted HTML preview. No Node.js build step is needed. Use a clean build after changing activity placement.
+
+For Python controls, install the requirements in your notebook environment and run Chapter 2 in Jupyter or Colab with widgets enabled. The sliders call Python functions and require a running kernel. The automated notebook check sets `SPOCK_STATIC_BUILD=1` to leave widget displays out of the static outputs. The HTML generator runs separately from notebook execution.

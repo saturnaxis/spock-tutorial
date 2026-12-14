@@ -1,6 +1,6 @@
 # Guide map
 
-Start with **Chapter 1** for a runnable walkthrough. Chapters 2–16 are short topic outlines. Use them to identify the next question relevant to your system.
+Start with **Chapter 1** to interpret survival labels and **Chapter 2** to budget a survey. Chapters 3–16 are short topic outlines. Use them to identify the next question relevant to your system.
 
 ## I · The planetary stability problem
 

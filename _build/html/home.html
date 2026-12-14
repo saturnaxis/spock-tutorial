@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=f58b5c9c" />
+    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=cb9b52a0" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -56,12 +56,11 @@
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'home';</script>
     <script src="_static/horizon.js?v=e50fd371"></script>
+    <script src="_static/lab-size.js?v=dd01580f"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Getting started" href="Preamble/start.html" />
@@ -426,7 +425,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>A practical starting guide · v0.1.10</strong></p>
+<strong>A practical starting guide · v0.1.12</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
 <p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="Preamble/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
 <div class="admonition note">
@@ -461,6 +460,7 @@ document.write(`
 <ol class="arabic simple">
 <li><p><a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Set up your notebook</span></a> and run <a class="reference internal" href="Preamble/flight-check.html"><span class="std std-doc">Orbital clocks</span></a> to convert the prediction horizon into years.</p></li>
 <li><p><a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Follow the worked example</span></a> to compare orbital geometries, change the measurement window and interpret six encounter records.</p></li>
+<li><p><a class="reference internal" href="book/Chapter_2/computational-cost.html"><span class="std std-doc">Budget a survey</span></a> to see how early encounters and timestep choices change the cost of testing 1,000 systems.</p></li>
 <li><p>Use the <a class="reference internal" href="Preamble/map.html"><span class="std std-doc">guide map</span></a> to find a topic or <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">open the source code</span></a> to trace the calculation.</p></li>
 </ol>
 </section>
