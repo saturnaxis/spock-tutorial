@@ -281,3 +281,5 @@ Treat [Chapter 2](book/Chapter_2/computational-cost.ipynb) as the reference for 
 - Report the software version, units, central body, frame, orbital-element convention, integrator, timestep, sample cadence and stopping rule. Start comparisons from a fresh copy of the same configuration. Include a resolution check and distinguish numerical error from dynamical instability.
 - Time repeated, equivalent runs. Report what the timer includes, the number of updates and a representative statistic. Keep hardware-dependent values out of pass/fail tests.
 - Test both the student notebook and the compiled page. Check preset and endpoint values, small screens, reset behavior, plot visibility and navigation. Keep previous chapters intact when adding a new activity.
+
+Plot energy-error histories on log–log axes starting at the first positive time and error. Use a step plot for running maxima. Compare integration order on a separate log–log plot of error versus timestep at fixed duration and cadence. State the reference slope and normalization.

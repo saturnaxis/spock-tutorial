@@ -2,6 +2,15 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.1.14 — Logarithmic energy histories and timestep convergence
+
+*2026-12-14*
+
+Chapter 3 now separates growth of the sampled energy-error envelope over time from the effect of changing the integrator timestep.
+
+- Both Python and browser views use log–log axes and show the first positive sample.
+- Added a slope-two comparison normalized to the 25-step run, with the selected resolution highlighted in both panels.
+
 ## v0.1.13 — Chapter 3 — Numerical experiments with REBOUND
 
 *2026-12-14*

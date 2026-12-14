@@ -35,8 +35,8 @@ if(lab.track){
 }else{
   function accuracy(s){
     let g="";
-    const x=v=>65+344*v/2000,y=v=>27+88*(-Math.log10(v)-7);
-    for(const t of [0,500,1000,1500,2000])g+=text(x(t),319,t);
+    const x=v=>65+344*Math.log10(v/2)/3,y=v=>27+88*(-Math.log10(v)-7);
+    for(const t of [2,10,100,1000,2000])g+=text(x(t),319,t===1000?"1k":t===2000?"2k":t);
     for(let i=7;i<=10;i++)g+=text(58,y(10**-i)+5,"1e-"+i,"end")+line([[65,y(10**-i)],[409,y(10**-i)]]);
     g+=text(235,346,"Elapsed inner orbits")+text(230,17,"Peak relative energy error");
     [25,50,100].forEach((r,i)=>{
@@ -48,8 +48,22 @@ if(lab.track){
       g+=line(pts,colors[i],r===s?4:1.6,dash[i]);
     });
     const c=lab.curves[s];
-    $("panels").innerHTML=svg(g,436,358);
-    $("key").textContent="25 solid · 50 dashed · 100 dash-dot. The selected curve is thicker. Each rise marks a new sampled maximum.";
+    const X=f=>65+344*Math.log(f/.008)/Math.log(.05/.008);
+    const Y=e=>27+132*(-Math.log10(e)-7);
+    const anchor=lab.curves[25].peaks.at(-1)[1];
+    let h=text(230,17,"Peak error at 2,000 orbits")+text(230,346,"Timestep fraction Δt / P₁");
+    for(let i=7;i<=9;i++)h+=text(58,Y(10**-i)+5,"1e-"+i,"end")+line([[65,Y(10**-i)],[409,Y(10**-i)]]);
+    for(const f of [.01,.02,.04])h+=text(X(f),319,f);
+    h+=line([.008,.05].map(f=>[X(f),Y(anchor*(f/.04)**2)]),"#414959",2,"7 4");
+    h+=line([[76,50],[110,50]],"#414959",2,"7 4")+text(118,55,"Slope 2","start");
+    const shapes=['<circle r="6"/>','<rect x="-6" y="-6" width="12" height="12"/>','<polygon points="0,-8 -7,6 7,6"/>'];
+    [25,50,100].forEach((r,i)=>{
+      const peak=lab.curves[r].peaks.at(-1)[1];
+      h+=`<g transform="translate(${X(1/r)},${Y(peak)}) scale(${r===s?1.4:1})" fill="${colors[i]}" stroke="${r===s?"#173349":"white"}">${shapes[i]}</g>`;
+    });
+    $("panels").innerHTML=svg(g,436,358)+svg(h,436,358).replace("Resolution and energy conservation","Peak error versus timestep");
+
+    $("key").textContent="25 solid / circle · 50 dashed / square · 100 dash-dot / triangle. The selected point is outlined. The slope-2 line uses the 25-step peak as its reference.";
     $("readout").innerHTML="<b>"+s+" steps/orbit</b> · "+(2000*s).toLocaleString("en-US")+" updates · peak error "+c.peaks.at(-1)[1].toExponential(2)+" · maximum eccentricity difference from 100 steps/orbit: "+c.difference.toExponential(2);
     document.querySelectorAll("button[data-value]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.value)===s));
   }
