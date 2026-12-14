@@ -124,7 +124,8 @@ Order planets outward at the initial epoch. State the reference frame, angle con
 | Imports, style variables and model parameters | Visible | No hiding tag |
 | Definitions, calculations, simulations and tests | Visible | No hiding tag |
 | Text, tables and numerical summaries | Visible | No hiding tag |
-| Code that draws a figure | Collapsed, figure visible | `hide-input` |
+| Python interactive with a browser counterpart | Collapsed code, Python output omitted | `hide-input`, `hide-output`, `remove-output` |
+| Static plot | Collapsed, figure visible | `hide-input` |
 | Markdown, conclusions and examples | Visible | No hiding tag |
 
 If a cell computes a physical result and plots it, **split it**. Keep the computation visible. Put the following tag in the plotting cell’s metadata, preserving other unrelated metadata.
@@ -133,7 +134,7 @@ If a cell computes a physical result and plots it, **split it**. Keep the comput
 {"tags": ["hide-input"]}
 ```
 
-A function that only defines a plotting helper stays visible. Tag the cell that actually displays the plot. Never hide the figure or the numerical result. Verify the published page shows **Show code cell source** above each plot.
+A function that only defines a plotting helper stays visible. Tag the cell that actually displays the plot. Keep static figures and numerical results visible. For a Python interactive paired with a browser activity, use all three tags listed above. In Jupyter Book 1, `remove-output` suppresses the output dropdown that `hide-output` alone would leave. Verify that the browser activity and **Show code cell source** remain available, with no duplicate Python output. Preserve saved outputs in the notebook.
 
 ## 7. Make figures readable at book width
 
@@ -275,7 +276,7 @@ Provide optional Python widgets in plot cells, separate from the visible scienti
 Treat [Chapter 2](book/Chapter_2/computational-cost.ipynb) as the reference for interactive chapters alongside Chapter 1 for narrative pacing.
 
 - Begin with a calculation a researcher can reuse. State which values are illustrative, which were measured and which the reader should replace. End with a concrete result the reader can carry into the next chapter.
-- Show the scientific algorithm in visible Python. Put optional controls and rendering in separate plotting cells tagged `hide-input`. Supply a meaningful saved plot even if widgets cannot load. Label browser-only and live Python behavior explicitly.
+- Show the scientific algorithm in visible Python. Put optional controls and rendering in separate plotting cells using the tags in the table above. Supply a meaningful saved plot even if widgets cannot load. Label browser-only and live Python behavior explicitly.
 - Use an interaction for a specific comparison. Hold other variables fixed, name the default, give a reset and provide a one-sentence interpretation. Use physical units and a consistent color and line style for each planet across views.
 - When plots require N-body integrations, use real trajectories. For the static site, precompute a small documented grid, save it with the source and let the browser select records. Identify discrete choices and actual sample times. Never imply that moving a slider reruns the integrator. Include a reproducible way to regenerate the data and compare them against the notebook.
 - Report the software version, units, central body, frame, orbital-element convention, integrator, timestep, sample cadence and stopping rule. Start comparisons from a fresh copy of the same configuration. Include a resolution check and distinguish numerical error from dynamical instability.

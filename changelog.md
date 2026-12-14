@@ -8,6 +8,9 @@ Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lis
 
 Unit 2 opens with a worked comparison of two Hill radius conventions. Students vary orbital spacing and initial phase in a three-planet survey, interpret runs that reach the observation limit and calculate the two crossing features used by SPOCK.
 
+- Clarify the individual Hill radii in Figures 4.1–4.3 with amber disks, a magnified outer planet and a shortcut to the encounter.
+- Keep Python interactive code in a dropdown and omit its duplicate output from the compiled pages in Chapters 2–4. Static figures remain visible.
+- Write the Hill spacing conversion with Δ/2 as the leading factor to separate the 2 from the cube root of 3.
 - Use `t_max reached` throughout the guide for integrations that finish the full interval without a detected encounter.
 - Add 36 REBOUND integrations and 12 matched timestep checks with a regeneration script.
 - Expand Chapter 4 to five interactive figures covering orbital geometry, equal-spacing chains, four REBOUND encounter replays, timestep sensitivity and near/far feature assignment.

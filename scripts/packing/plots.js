@@ -4,15 +4,15 @@ const phases=Object.keys(lab.phases), limit=Math.sqrt(12);
 const range=(lo,hi,step=1)=>Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>+(lo+i*step).toFixed(5));
 const toggle=["On","Off"];
 const fields={
- rulers:[["Outer orbit (AU)",range(1.03,1.2,.01),1.08],["Pair mass (millionths of stellar mass)",range(6,96,3),24],["Emphasize",["Mutual","Eq. 1"],"Mutual"],["Hill circles",toggle,"On"]],
- sandbox:[["Planets",range(2,10),4],["Mass per planet (Earths)",[.1,.3,1,3,5,10,20,30,50,100],5],["Star (solar masses)",range(.1,2,.1),1],["Inner orbit (AU)",range(.05,1,.05),.1],["Mutual spacing Δ",range(3,20,.1),6],["Hill circles",toggle,"On"]],
- replay:[["Phase",phases,"A"],["Step",[0],0],["View",["System","Pair"],"System"],["Hill circles",toggle,"On"],["Speed (steps/s)",[2,5,10,25,50,100],25]],
+ rulers:[["Outer orbit (AU)",range(1.03,1.2,.01),1.08],["Pair mass (millionths of stellar mass)",range(6,96,3),24],["Emphasize",["Mutual","Eq. 1"],"Mutual"],["Show individual Hill radii",toggle,"On"]],
+ sandbox:[["Planets",range(2,10),4],["Mass per planet (Earths)",[.1,.3,1,3,5,10,20,30,50,100],5],["Star (solar masses)",range(.1,2,.1),1],["Inner orbit (AU)",range(.05,1,.05),.1],["Mutual spacing Δ",range(3,20,.1),6],["Show individual Hill radii",toggle,"On"]],
+ replay:[["Phase",phases,"A"],["Step",[0],0],["View",["System","Pair"],"System"],["Show individual Hill radii",toggle,"On"],["Speed (steps/s)",[2,5,10,25,50,100],25]],
  encounters:[["Initial spacing Δ",lab.spacings,4],["Phase",phases,"A"],["Steps per orbit",[50,100],50]],
  features:[["Middle orbit (AU)",[...range(.095,.165,.001),lab.middle,Math.sqrt(lab.inner*lab.outer)].sort((x,y)=>x-y),lab.middle]]
 }[kind];
 const replay=kind==="replay";
 get("controls").innerHTML=fields.map(([name],i)=>'<label>'+name+' <output></output><input type="range" min="0" id="s'+i+'"></label>').join("");
-get("buttons").innerHTML=(replay?'<button id="play">Play</button><button id="back">Restart</button><button id="last">Final orbit</button>':'')+'<button id="reset">Restore defaults</button>';
+get("buttons").innerHTML=(replay?'<button id="play">Play</button><button id="back">Restart</button><button id="last">Final orbit</button><button id="contact">Inspect encounter</button>':'')+'<button id="reset">Restore defaults</button>';
 const slider=i=>get("s"+i), value=i=>fields[i][1][+slider(i).value];
 function setup(i){
  const [,opts,v]=fields[i];slider(i).max=opts.length-1;slider(i).value=opts.indexOf(v);
@@ -34,11 +34,25 @@ function architecture(axes,hills,show){
  axes.forEach((a,i)=>{
   const t=i*2.4+.45,x=240+a*k*Math.cos(t), y=164-a*k*Math.sin(t);
   dot(240,164,a*k,"none",colors[i%3]);
-  if(show)dot(x,y,k*hills[i],"none",ink);
-  dot(x,y,3,colors[i%3]);
+  if(show)dot(x,y,k*hills[i],"#ffc34d60","#955000",1.8);
+  dot(x,y,show?1.4:3,colors[i%3]);
  });
  label(240,349,"Outer radius "+axes.at(-1).toPrecision(4)+" AU");
- panel("Circular orbits viewed from above");
+ if(kind==="features"){panel("Circular orbits viewed from above");return}
+ const radius=hills.at(-1), zoom=Math.max(2,Math.floor(50/(radius*k))), size=radius*k*zoom;
+ line(25,369,455,369,"#cbd9e2");
+ if(show){
+   dot(84,435,size,"#ffc34d60","#955000",2);
+   line(84,435,84+size,435,ink,2);
+   label(157,410,"Outer planet · "+zoom+"× detail","start");
+   label(157,442,"Hill radius = "+radius.toPrecision(4)+" AU","start");
+   label(157,474,"Line runs from center to edge.","start");
+ }else{
+   label(157,427,"Hill radii hidden","start");
+   label(157,458,"The orbits have not changed.","start");
+ }
+ dot(84,435,4,colors[(axes.length-1)%3]);
+ panel("Circular orbits and outer planet detail",505);
 }
 function draw(){
  get("panels").innerHTML="";
@@ -64,7 +78,7 @@ function draw(){
     get("key").textContent="Each colored segment spans one radius. The thicker segment marks your choice.";
     get("readout").innerHTML="The "+gap.toFixed(2)+" AU gap spans <b>"+(gap/mutual).toFixed(2)+" mutual Hill radii</b> or <b>"+(gap/paper).toFixed(2)+" Eq. 1 radii</b>.";
   panel("One gap in two units",275);
-  get("key").textContent+=" Equal planet masses. The small rings show individual Hill radii. Planet markers are enlarged.";
+  get("key").textContent+=" Equal planet masses. The amber disks are centered on the planets. Only the detail below the orbits is magnified.";
  }else if(kind==="sandbox"){
   const mu=b*3.003e-6/c, beta=e*Math.cbrt(2*mu/3)/2;
   if(beta>=1){
@@ -83,7 +97,7 @@ function draw(){
   axes.forEach((r,i)=>dot(45+391*i/(a-1),284,6,colors[i%3]));
   label(45,324,d,"start");label(436,324,axes.at(-1).toPrecision(4),"end");
   panel("Spacing and radial extent");
-  get("key").textContent="The isolated pair criterion "+(e>limit?"is satisfied to leading order":"is inconclusive")+". "+(a>2?"It cannot certify a chain of planets.":"")+" The orbital view uses a linear scale.";
+  get("key").textContent="The isolated pair criterion "+(e>limit?"is satisfied to leading order":"is inconclusive")+". "+(a>2?"It cannot certify a chain of planets.":"")+" The amber disks show individual Hill radii. The detail follows the outer planet.";
   get("readout").innerHTML="<b>Period ratio "+(q**1.5).toPrecision(5)+"</b> · radial span "+(axes.at(-1)-d).toPrecision(4)+" AU<br>Orbital radii in AU — "+axes.map(v=>v.toPrecision(4)).join(", ");
  }else if(kind==="features"){
   const {inner:l,outer:r}=lab, pivot=Math.sqrt(l*r), g=a/l-1,h=r/a-1;
@@ -109,8 +123,8 @@ function draw(){
   if(!pair)dot(240,165,7,"#e3a124");
   for(const n of pair?[i,j]:[0,1,2]){
    curve(frames.slice(Math.max(0,b-32),b+1).map(r=>[X(r,n),Y(r,n)]),colors[n],1.7);
-   if(d==="On")dot(X(row,n),Y(row,n),hill[n]*scale,colors[n]+"25",colors[n]);
-   dot(X(row,n),Y(row,n),4,colors[n]);label(X(row,n)+12,Y(row,n)-5,n+1);
+   if(d==="On")dot(X(row,n),Y(row,n),hill[n]*scale,"#ffc34d60","#955000",2);
+   dot(X(row,n),Y(row,n),d==="On"&&!pair?1.4:4,colors[n]);label(X(row,n)+12,Y(row,n)-5,n+1);
   }
   label(240,353,(pair?"Pair center":"Star")+" · view width "+(480/scale).toPrecision(3)+" AU");
   panel("Positions and recent tracks");
@@ -124,7 +138,7 @@ function draw(){
   for(const n of [start,start+25,hi])label(x(n),320,frames[n][0].toFixed(2));
   label(240,357,"Elapsed inner orbits");
   panel("One orbit of separation for the encounter pair");
-  get("key").textContent="Initial longitudes "+lab.phases[a].join("°, ")+"°. The dashed line marks first contact of the detection circles. Trails show previous positions in fixed directions.";
+  get("key").textContent="Initial longitudes "+lab.phases[a].join("°, ")+"°. The dashed line marks first contact of the detection circles. Choose Inspect encounter to see the two amber disks overlap. Hiding them leaves the detection rule unchanged.";
   get("readout").innerHTML="<b>Planets "+(i+1)+"–"+(j+1)+" · "+row[0].toFixed(2)+" inner orbits</b> · D = "+row[7].toFixed(3)+(b===last?" · Encounter":"");
  }else{
     const x=d=>70+(d-2.85)*119, y=t=>25+280*Math.log(3200/t)/Math.log(640);
@@ -175,6 +189,7 @@ get("controls").oninput=event=>{
  draw();
 };
 if(replay){
+ get("contact").onclick=()=>{stop();slider(1).value=slider(1).max;slider(2).value=1;slider(3).value=0;draw()};
  get("back").onclick=()=>{stop();slider(1).value=0;draw()};
  get("last").onclick=()=>{stop();slider(1).value=+slider(1).max-50;draw()};
  get("play").onclick=()=>{
