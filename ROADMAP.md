@@ -9,7 +9,7 @@
 | 0.5.0 | Chapters 14–16, official software and research applications |
 | 1.0.0 | Reviewed book, verified environments and Zenodo release |
 
-See the [course map](Preamble/map.md). Review one chapter at a time. Edit the existing notebook in its Chapter_N folder. Keep the title in the first cell. Use standard Markdown inside notebooks so Colab can display it. Check all outputs in a fresh kernel and supply a short alternative for expensive runs.
+See the [course map](Preamble/map.md). Review one chapter at a time. Edit the existing notebook in its book/Chapter_N folder. Keep the title in the first cell. Use standard Markdown inside notebooks so Colab can display it. Check all outputs in a fresh kernel and supply a short alternative for expensive runs.
 
 Before 1.0.0, verify author names, ORCIDs, reuse permissions, licenses and scientific references. Document the provenance and checksums of external datasets. Confirm the published version of SPOCK used for each comparison. Enable Zenodo for the repository before publishing the reviewed GitHub release. Verify the record and link the concept DOI from the homepage. Record the version DOI in release notes.
 

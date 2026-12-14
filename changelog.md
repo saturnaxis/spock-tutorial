@@ -2,6 +2,15 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.1.7 — Chapter folders grouped under book/
+
+*2026-12-14*
+
+All 16 chapters now live under `book/`, keeping the repository root easier to navigate while preserving the existing build command.
+
+- Updated the table of contents, course map, homepage and README.
+- Retained the root-level Preamble and build configuration. When upgrading, move local chapter edits into the matching new folders and remove the old root-level chapter copies.
+
 ## v0.1.6 — Descriptive release titles and summaries
 
 *2026-12-14*

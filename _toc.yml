@@ -10,31 +10,31 @@ parts:
 - caption: The planetary stability problem
   numbered: true
   chapters:
-  - file: Chapter_1/predicting-stability
-  - file: Chapter_2/computational-cost
-  - file: Chapter_3/rebound
+  - file: book/Chapter_1/predicting-stability
+  - file: book/Chapter_2/computational-cost
+  - file: book/Chapter_3/rebound
 - caption: Dynamical foundations
   numbered: true
   chapters:
-  - file: Chapter_4/planet-packing
-  - file: Chapter_5/secular-dynamics
-  - file: Chapter_6/mean-motion-resonances
-  - file: Chapter_7/chaos
+  - file: book/Chapter_4/planet-packing
+  - file: book/Chapter_5/secular-dynamics
+  - file: book/Chapter_6/mean-motion-resonances
+  - file: book/Chapter_7/chaos
 - caption: Building a simulation library
   numbered: true
   chapters:
-  - file: Chapter_8/training-population
-  - file: Chapter_9/stability-labels
+  - file: book/Chapter_8/training-population
+  - file: book/Chapter_9/stability-labels
 - caption: Constructing SPOCK
   numbered: true
   chapters:
-  - file: Chapter_10/feature-engineering
-  - file: Chapter_11/decision-trees
-  - file: Chapter_12/training
-  - file: Chapter_13/validation
+  - file: book/Chapter_10/feature-engineering
+  - file: book/Chapter_11/decision-trees
+  - file: book/Chapter_12/training
+  - file: book/Chapter_13/validation
 - caption: Research applications
   numbered: true
   chapters:
-  - file: Chapter_14/spock-source
-  - file: Chapter_15/kepler-431
-  - file: Chapter_16/limitations
+  - file: book/Chapter_14/spock-source
+  - file: book/Chapter_15/kepler-431
+  - file: book/Chapter_16/limitations

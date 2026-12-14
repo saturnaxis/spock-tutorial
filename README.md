@@ -1,11 +1,11 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.1.6
+### From Celestial Mechanics to SPOCK · v0.1.7
 
 An independent Jupyter Book for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
 [Overview](home.md) · [Orbital clocks notebook](Preamble/flight-check.ipynb) · [Course map](Preamble/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md)
 
-[Chapter 1](Chapter_1/predicting-stability.ipynb) and the Orbital clocks preamble are ready to run. Chapters 2–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
+[Chapter 1](book/Chapter_1/predicting-stability.ipynb) and the Orbital clocks preamble are ready to run. Chapters 2–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
 
 ## Publish the preview
 
@@ -17,7 +17,7 @@ An independent Jupyter Book for first-year graduate students exploring [Tamayo e
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.1.6"
+git commit -m "Set up Jupyter Book preview v0.1.7"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -57,7 +57,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.1.7 — Short descriptive title
+## v0.1.8 — Short descriptive title
 
 *2026-12-15*
 

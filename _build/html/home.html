@@ -35,6 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=f58b5c9c" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -60,9 +61,10 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'home';</script>
+    <script src="_static/horizon.js?v=e50fd371"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Getting started" href="book/start.html" />
+    <link rel="next" title="Getting started" href="Preamble/start.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -178,13 +180,41 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preamble</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="book/start.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="book/flight-check.html">Orbital clocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/start.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/flight-check.html">Orbital clocks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/map.html">Course map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/cite.html">Sources and citation</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Course guide</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The planetary stability problem</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="book/map.html">Course map</a></li>
-<li class="toctree-l1"><a class="reference internal" href="book/cite.html">Sources and citation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_1/predicting-stability.html">1. Predicting the future of planetary systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_2/computational-cost.html">2. The cost of long integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_3/rebound.html">3. Numerical experiments with REBOUND</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Dynamical foundations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_4/planet-packing.html">4. Planet packing and Hill stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_5/secular-dynamics.html">5. Secular dynamics and eccentricity exchange</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_6/mean-motion-resonances.html">6. Mean-motion resonances</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_7/chaos.html">7. Chaos and predictability</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Building a simulation library</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_8/training-population.html">8. Designing a training population</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_9/stability-labels.html">9. Building a library of labeled integrations</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Constructing SPOCK</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_10/feature-engineering.html">10. Physically motivated features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_11/decision-trees.html">11. Classification with decision trees</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_12/training.html">12. Training a stability classifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_13/validation.html">13. Validating stability predictions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Research applications</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_14/spock-source.html">14. Inside the SPOCK package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_15/kepler-431.html">15. Constraining Kepler-431</a></li>
+<li class="toctree-l1"><a class="reference internal" href="book/Chapter_16/limitations.html">16. Kepler-307 and the limits of prediction</a></li>
 </ul>
 
     </div>
@@ -396,9 +426,9 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>Graduate computational astrophysics · Preview 0.1.2</strong></p>
+<strong>Graduate computational astrophysics · Preview 0.1.7</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
-<p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="book/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
+<p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="Preamble/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
 <section id="where-the-long-integrations-go">
 <h2>Where the long integrations go<a class="headerlink" href="#where-the-long-integrations-go" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -424,8 +454,16 @@ document.write(`
 </section>
 <section id="try-the-preview">
 <h2>Try the preview<a class="headerlink" href="#try-the-preview" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="book/start.html"><span class="std std-doc">Start here</span></a> to run a five-minute experiment on orbital clocks. The <a class="reference internal" href="book/map.html"><span class="std std-doc">course map</span></a> outlines the planned chapters. This first milestone tests the reading and computing environment. The scientific chapters are still in development.</p>
+<p><a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Start here</span></a> to run a five-minute experiment on orbital clocks. The <a class="reference internal" href="Preamble/map.html"><span class="std std-doc">course map</span></a> outlines the planned chapters. <a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Chapter 1</span></a> explores the difference between radial overlap and an encounter, then asks you to label six example integrations.</p>
 </section>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
 <div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
@@ -463,7 +501,7 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="book/start.html"
+       href="Preamble/start.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
