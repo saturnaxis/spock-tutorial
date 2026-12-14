@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Development preview. Include the repository URL and commit when referencing this tutorial. Cite Tamayo et al. (2020) separately."
+title: "Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK"
+authors:
+  - family-names: Quarles
+    given-names: Billy
+version: "0.1.0"
+type: software

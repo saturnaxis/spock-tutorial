@@ -1,0 +1,53 @@
+# Planetary Stability with Machine Learning
+### From Celestial Mechanics to SPOCK · v0.1.0
+
+An independent Jupyter Book for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
+
+[Overview](home.md) · [Orbital clocks notebook](book/flight-check.ipynb) · [Course map](book/map.md) · [Development roadmap](ROADMAP.md)
+
+This infrastructure preview contains one runnable exercise. The 16 planned chapters, training data and classifier are future milestones. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
+
+## Publish the preview
+
+1. Create an empty public GitHub repository. Extract the ZIP and open the folder containing README.md and _config.yml. Keep the hidden .github directory.
+2. In that directory run the commands below, replacing OWNER and REPO.
+3. Under **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. If the first deployment ran before Pages was enabled, rerun **Check and publish book** under Actions.
+4. Open the deployment URL. Select **Orbital clocks → rocket icon → Colab** and run all cells. Expect approximately 274 years, 27.4 million years and a ratio of 100,000.
+
+```bash
+git init -b main
+git add .
+git commit -m "Set up Jupyter Book preview v0.1.0"
+git remote add origin https://github.com/OWNER/REPO.git
+git push -u origin main
+```
+
+GitHub Actions configures launch links for your repository on main. Pull requests build without publishing. This edition uses the classic Sphinx Book Theme and requires no Node.js or Jupyter Book 2.
+
+## Preview with an existing Jupyter Book 1.0.4 installation
+
+Activate your usual book environment. From this directory run
+
+```bash
+jupyter-book --version
+jupyter-book build . --all
+```
+
+Open [the generated homepage](_build/html/index.html) locally. To change the default saturnaxis/spock-tutorial URL, run `python scripts/configure.py OWNER/REPO` with your actual public repository name, then rebuild. The notebook must exist on main for Colab to load it.
+
+## Optional isolated environment
+
+From this folder, run
+
+```bash
+conda env create -f environment.yml
+conda activate spock-classic
+jupyter-book build . --all
+conda deactivate
+```
+
+This creates a separate Python 3.12 environment with seven pinned book components. The build displays saved notebook outputs. To update them, run all cells in JupyterLab, save, and rebuild. GitHub refreshes notebook outputs in its temporary checkout and checks the HTML build with warnings treated as errors. The archived notebook remains runnable independently in Colab.
+
+## Before release
+
+Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses for the text and code. The preview has no DOI. See [citation guidance](book/cite.md).

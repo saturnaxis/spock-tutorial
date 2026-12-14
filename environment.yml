@@ -1,0 +1,8 @@
+name: spock-classic
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
+      - jupyterlab>=4,<5

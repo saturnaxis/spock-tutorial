@@ -1,0 +1,11 @@
+format: jb-book
+root: home
+parts:
+  - caption: Preamble
+    chapters:
+      - file: book/start
+      - file: book/flight-check
+  - caption: Course guide
+    chapters:
+      - file: book/map
+      - file: book/cite

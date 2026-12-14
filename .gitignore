@@ -1,0 +1,6 @@
+_build/
+.preview/
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
