@@ -3,15 +3,12 @@ author: Billy Quarles
 copyright: "2026"
 only_build_toc_files: true
 exclude_patterns:
-  - _build
   - .venv
   - .github
   - "**.ipynb_checkpoints"
   - README.md
   - ROADMAP.md
   - LICENSE.md
-  - scripts
-  - templates
   - "**/*-old.ipynb"
 execute:
   execute_notebooks: "off"
