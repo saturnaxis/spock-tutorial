@@ -40,10 +40,11 @@ html:
   use_edit_page_button: false
   home_page_in_navbar: true
 sphinx:
-  extra_extensions: [callouts, scaling_labs]
+  extra_extensions: [callouts, scaling_labs, orbit_labs]
   local_extensions:
     callouts: ./_ext/
     scaling_labs: ./_ext/
+    orbit_labs: ./_ext/
   config:
     language: en
     myst_words_per_minute: 150

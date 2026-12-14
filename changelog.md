@@ -2,6 +2,16 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.1.13 — Chapter 3 — Numerical experiments with REBOUND
+
+*2026-12-14*
+
+Build a three-planet system, compare fixed timesteps and measure the cost per update for the survey estimate in Chapter 2.
+
+- Added orbital snapshots and a convergence comparison using saved REBOUND data in the browser and live calculations in Python.
+- Pinned REBOUND 4.4.10 and included a data regeneration script.
+- Expanded the style guide with simulation, timing and interactive validation conventions.
+
 ## v0.1.12 — Interactive scaling experiments in Chapter 2
 
 *2026-12-14*

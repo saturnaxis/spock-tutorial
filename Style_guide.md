@@ -269,3 +269,15 @@ Match the version in the README, homepage and CITATION.cff. Push a complete numb
 Follow Chapter 2 for dual-mode activities. Put a prompt followed by a blank line and an HTML comment such as `<!-- scaling:periapse -->` in a Markdown cell. The marker stays invisible in notebooks. The [local extension](_ext/scaling_labs.py) expands it to an iframe in the HTML build. Register new chapter paths in the extension. Keep the [template](scripts/scaling/lab.html) and [plot code](scripts/scaling/plots.js) self-contained. Include the generated pages through the existing HTML artifact. Do not commit build output.
 
 Provide optional Python widgets in plot cells, separate from the visible scientific calculations. Match units and presets across both modes. Document any visual differences. Keep saved static results available when no kernel is running. Check default values, extremes, reset, keyboard navigation and mobile width. Rebuild from a clean directory and confirm that every marker became a working frame.
+
+## 12. Worked simulations and interactive comparisons
+
+Treat [Chapter 2](book/Chapter_2/computational-cost.ipynb) as the reference for interactive chapters alongside Chapter 1 for narrative pacing.
+
+- Begin with a calculation a researcher can reuse. State which values are illustrative, which were measured and which the reader should replace. End with a concrete result the reader can carry into the next chapter.
+- Show the scientific algorithm in visible Python. Put optional controls and rendering in separate plotting cells tagged `hide-input`. Supply a meaningful saved plot even if widgets cannot load. Label browser-only and live Python behavior explicitly.
+- Use an interaction for a specific comparison. Hold other variables fixed, name the default, give a reset and provide a one-sentence interpretation. Use physical units and a consistent color and line style for each planet across views.
+- When plots require N-body integrations, use real trajectories. For the static site, precompute a small documented grid, save it with the source and let the browser select records. Identify discrete choices and actual sample times. Never imply that moving a slider reruns the integrator. Include a reproducible way to regenerate the data and compare them against the notebook.
+- Report the software version, units, central body, frame, orbital-element convention, integrator, timestep, sample cadence and stopping rule. Start comparisons from a fresh copy of the same configuration. Include a resolution check and distinguish numerical error from dynamical instability.
+- Time repeated, equivalent runs. Report what the timer includes, the number of updates and a representative statistic. Keep hardware-dependent values out of pass/fail tests.
+- Test both the student notebook and the compiled page. Check preset and endpoint values, small screens, reset behavior, plot visibility and navigation. Keep previous chapters intact when adding a new activity.
