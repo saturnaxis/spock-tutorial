@@ -9,6 +9,7 @@ exclude_patterns:
   - "**.ipynb_checkpoints"
   - README.md
   - ROADMAP.md
+  - Style_guide.md
   - changelog.md
   - LICENSE.md
   - scripts

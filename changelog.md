@@ -2,6 +2,24 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.1.9 — Chapter style guide and review checklist
+
+*2026-12-14*
+
+Authors can compare each new lesson with Chapter 1 using the examples and review checklist in [Style_guide.md](Style_guide.md).
+
+- Documented notebook structure, scientific notation, coding style, figure defaults, cell visibility, callouts and interactive exercises.
+- Linked the guide from the README and roadmap. The student-facing navigation is unchanged.
+
+## v0.1.8 — Expandable plotting code
+
+*2026-12-14*
+
+Students can focus on the figures and expand the plotting code when needed. Imports, functions and calculations remain visible by default.
+
+- Applied `hide-input` only to the two Chapter 1 cells that produce figures. All outputs remain visible.
+- Updated the reading guide and the plotting convention for future chapters.
+
 ## v0.1.7 — Chapter folders grouped under book/
 
 *2026-12-14*

@@ -14,7 +14,8 @@ See the [course map](Preamble/map.md). Review one chapter at a time. Edit the ex
 Before 1.0.0, verify author names, ORCIDs, reuse permissions, licenses and scientific references. Document the provenance and checksums of external datasets. Confirm the published version of SPOCK used for each comparison. Enable Zenodo for the repository before publishing the reviewed GitHub release. Verify the record and link the concept DOI from the homepage. Record the version DOI in release notes.
 
 ## Release checklist for every iteration
-nPush the complete version and its changelog together. See the [release workflow instructions](README.md#automatic-github-releases).
+
+Push the complete version and its changelog together. See the [release workflow instructions](README.md#automatic-github-releases).
 
 1. Prepend a descriptive version heading, italicized date and one-paragraph summary to [changelog.md](changelog.md) before distributing the update. Summarize what changed, any fixes, and actions readers or maintainers need to take. Keep earlier entries intact.
 2. For a numbered release, match the version in the changelog, README, home.md and CITATION.cff. Record unversioned changes under an Unreleased heading until the next release.
@@ -22,4 +23,4 @@ nPush the complete version and its changelog together. See the [release workflow
 
 ## Chapter conventions
 
-Use natural line lengths for definitions and calls. Wrap only when the expression becomes hard to follow. Set a shared fs = "x-large" for plot labels, ticks and legends. Include visible tick marks and distinguish series by shape or line style as well as color. Use blockquotes for predictions. Begin a quoted paragraph with **Tip**, **Note** or **Caution** followed by an em dash to produce a book admonition and a readable notebook fallback.
+Read [Style_guide.md](Style_guide.md) before drafting and use its checklist before release. Compare each chapter against Chapter 1.

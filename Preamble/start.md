@@ -3,6 +3,8 @@
 You will need introductory mechanics, basic Python and familiarity with Kepler's laws. The first experiment uses only Python arithmetic.
 
 ## Read or run
+ 
+Calculations are visible by default. Select **Show code cell source** above a plot to inspect the plotting code. In Colab, edit the notebook cells directly.
 
 1. Open [Orbital clocks](flight-check.ipynb). Compare your prediction with the printed result.
 2. On the deployed book, open the rocket menu and select **Colab** and connect to a runtime. Alternatively, use Colab’s **File → Open notebook → GitHub** and enter the public repository URL.

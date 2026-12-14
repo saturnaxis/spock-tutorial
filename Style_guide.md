@@ -1,0 +1,265 @@
+# Chapter style guide
+
+*Planetary Stability with Machine Learning · From Celestial Mechanics to SPOCK*
+
+Use this guide before drafting a chapter and again when reviewing the rendered book. The reference is [Chapter 1 — Predicting the future of planetary systems](book/Chapter_1/predicting-stability.ipynb), with the plotting-only visibility rule introduced in v0.1.8. When a style choice changes, update this guide and the changelog in the same iteration.
+
+## 1. Compare a draft with Chapter 1
+
+| Inspect this part of Chapter 1 | Look for the same quality in the draft |
+| --- | --- |
+| The opening question about a ten-day orbit | A concrete problem the student can answer by the end |
+| “Why spacing alone leaves a question open” | Physical motivation, defined symbols, a prediction and a short calculation |
+| “Same radial gap, different geometry” | A controlled comparison that changes one physical quantity |
+| The function `survival_label` and its assertions | A visible implementation and tests of the boundary cases |
+| “Move the horizon” | A browser experiment with a Python equivalent and a specific question |
+| “How SPOCK uses the simulation library” | A direct connection to a decision made in the paper |
+| “Check your understanding” and “Solutions” | A chance to reason independently before seeing the answer |
+| “Reading and next steps” | A precise reading assignment and a question leading to the next chapter |
+
+Chapter 1 has 29 cells, including ten code cells and two plots. These counts illustrate the pacing. Choose the number of cells needed for the lesson. **Give each explanation, computation, plot and interpretation its own place.**
+
+## 2. Write for a first-year graduate student
+
+Assume introductory mechanics, Kepler’s laws and basic Python. Introduce specialized celestial mechanics, numerical analysis and machine learning as they become necessary. Define each acronym on first use in a chapter. A student may enter directly from Colab.
+
+- Address the reader as “you” when asking for a prediction or action. Use “we” when working through a derivation together.
+- Lead with a physical question. Explain why a quantity is worth computing before displaying its formula or importing a function that computes it.
+- Use sentence case for headings. Use short paragraphs and bold the first definition of a key term. Reserve tables for comparisons and procedures for numbered lists.
+- Give an instruction, a variable to change and a result to inspect. For example, “Halve `dt`, keep the integration horizon fixed and predict the change in step count.”
+- Distinguish the paper’s conclusions, your own numerical results and the student’s hypotheses. Name the assumptions behind each conclusion.
+- Keep release history, implementation notes for authors and incomplete development plans out of the teaching narrative.
+
+## 3. Assemble the notebook
+
+Develop and review one chapter at a time. Edit its existing outline in place. Use [the template](templates/chapter.ipynb) as a starting pattern for new material.
+
+### Opening Markdown cell
+
+Use one H1. Jupyter Book supplies the chapter number. Include the approximate reading and activity time, prerequisite knowledge and required packages. Give a concise overview and observable learning goals. For example:
+
+```markdown
+# The cost of long integrations
+
+**20 minutes · Kepler’s laws and Python · NumPy and Matplotlib**
+
+> If two integrations cover the same number of orbits, must they take the same time?
+
+You will estimate a step count, test how it changes with timestep and explain why
+early encounters change the cost of a population survey.
+```
+
+### Teaching sequence
+
+1. **Motivate.** Describe an observation, physical system or modeling decision. Identify what is known and what remains uncertain.
+2. **Derive.** Introduce the quantities, work through the essential algebra and evaluate a limiting case.
+3. **Predict.** Ask for a sign, ordering, scale or threshold before revealing the result.
+4. **Compute.** Separate setup, function definitions, checks and the experiment. Keep the relevant inputs visible.
+5. **Display.** Give a small numerical result with units or produce a figure in its own cell.
+6. **Interpret.** State what happened, why it happened and what the result leaves unresolved. Refer to a specific value or feature of the plot.
+7. **Connect.** Identify the consequence for simulation design, feature engineering, classifier validation or research use.
+
+Repeat this sequence for distinct concepts. Use H2 for major sections and H3 for individual experiments. Avoid skipping heading levels.
+
+### Closing cells
+
+Return to the opening question with a quantitative answer. Include a **Check your understanding** section with a calculation, a conceptual question and a modification to the experiment when appropriate. Put **Solutions** in a separate Markdown cell. Show the reasoning and give a numerical check or expected trend. End with **Reading and next steps**, including specific references and a question the next chapter will address.
+
+## 4. Use blockquotes and admonitions consistently
+
+Use standard Markdown so prompts remain legible in GitHub, JupyterLab and Colab. Put each callout in its own paragraph with a blank line on either side.
+
+```markdown
+> **Predict first.** Which integration will require more steps if both reach the same physical time?
+
+> **Tip** — Change only the timestep fraction and rerun the next two cells.
+
+> **Note** — The period used to normalize time is the initial period of the innermost planet.
+
+> **Caution** — A failed integration cannot establish survival through the requested horizon.
+```
+
+Use a plain blockquote for the opening question or prediction. Use **Tip** for an action, **Note** for a distinction and **Caution** for a mistake that could invalidate an inference. Keep the labels exactly as shown. The bold label comes first and the em dash follows the closing asterisks. [The extension](_ext/callouts.py) recognizes those three labels and renders them as native book admonitions. Ordinary questions remain blockquotes.
+
+Keep the argument in the main text. Callouts should draw attention to one useful detail without interrupting the derivation.
+
+## 5. Set mathematical and scientific conventions
+
+Use `$...$` for inline mathematics and `$$...$$` on separate lines for displayed equations. Use standard LaTeX supported by the book and Colab. State the assumptions, define symbols at first use and include units in the explanation and output.
+
+| Symbol | Convention |
+| --- | --- |
+| $M_\star$, $m_i$ | Stellar mass and mass of planet $i$ |
+| $a_i$, $e_i$, $\varpi_i$ | Semimajor axis, eccentricity and longitude of periapse |
+| $P_1$ | Initial orbital period of the innermost planet |
+| $t$, $N=t/P_1$ | Physical elapsed time and elapsed inner orbits |
+| $\Delta t$, $N_{\mathrm{steps}}$ | Numerical timestep and number of integration steps |
+| $T$, $H$, $y_H$ | First detected encounter time, prediction horizon in the same units and survival label |
+
+Order planets outward at the initial epoch. State the reference frame, angle convention and units for initial conditions. Distinguish radians used by Python from degrees shown to readers. For normalized simulations, specify the chosen gravitational constant and mass, length and time scales. Identify the normalization whenever Hill radii or eccentricity combinations are compared.
+
+### Keep the prediction problem explicit
+
+- For the original 2020 classifier, distinguish the short measurement window of $10^4 P_1$ from the target horizon of $10^9 P_1$. Name the implementation revision when discussing the later adaptive window.
+- Specify the stopping criterion. Distinguish radial overlap, Hill-sphere overlap and physical collision. State which event the calculation detects.
+- Follow Chapter 1’s convention. An encounter at or before $H$ gives 0. A reliable record with no encounter through $H$ gives 1. An earlier end without a known outcome gives an unknown label. Investigate numerical failures separately.
+- Identify synthetic examples before displaying them. A reduced classroom horizon changes the target. State what a student-built classifier predicts and which population it was tested on.
+- Keep future outcomes out of input features. Separate related configurations when splitting training and evaluation data. Explain the difference between a classification score, a calibrated probability and a measured lifetime.
+
+## 6. Write readable, reusable Python
+
+**Do not impose an 80-column limit.** Allow variable definitions, function signatures and calls to use the available width. Keep a coherent expression on one line when it reads naturally. If it becomes difficult to scan, name an intermediate result or break at a logical boundary. Inspect the expanded cell in the book.
+
+- Use four spaces, descriptive `snake_case` names and units in ambiguous names such as `period_days` and `duration_years`. Connect short mathematical names to the preceding equation.
+- Keep imports and adjustable parameters near their first use. State default values and tell readers which cells to rerun after changing them.
+- Explain the physical meaning of functions, inputs and return values. Use comments for assumptions and numerical choices. Test a simple case and an edge case with assertions.
+- Show the first implementation where it is taught. Move validated, reusable functions into shared code when later chapters require them. Keep the implementation traceable.
+- Use a documented seed and a local generator such as `rng = np.random.default_rng(42)` for stochastic experiments. Record package versions when results depend on them.
+- Run independently from a fresh kernel. Avoid previous notebook state, absolute local paths, private data and manually mounted drives. Supply small, accessible inputs and document expensive alternatives separately.
+
+### Cell visibility is determined by purpose
+
+| Cell content | Default in the book | Metadata |
+| --- | --- | --- |
+| Imports, style variables and model parameters | Visible | No hiding tag |
+| Definitions, calculations, simulations and tests | Visible | No hiding tag |
+| Text, tables and numerical summaries | Visible | No hiding tag |
+| Code that draws a figure | Collapsed, figure visible | `hide-input` |
+| Markdown, conclusions and exercises | Visible | No hiding tag |
+
+If a cell computes a physical result and plots it, **split it**. Keep the computation visible. Put the following tag in the plotting cell’s metadata, preserving other unrelated metadata.
+
+```json
+{"tags": ["hide-input"]}
+```
+
+A function that only defines a plotting helper stays visible. Tag the cell that actually displays the plot. Never hide the figure or the numerical result. Verify the published page shows **Show code cell source** above each plot.
+
+## 7. Make figures readable at book width
+
+Use the following example as a starting point. The first two code blocks are visible cells. Only the third receives `hide-input`.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.rcParams.update({"font.size": 12})
+fs = "x-large"
+teal, rust, purple = "#006b70", "#bd491b", "#7444b7"
+```
+
+```python
+n_orbits = 10_000
+step_fraction = np.array([0.01, 0.02, 0.04, 0.08])
+steps = np.ceil(n_orbits / step_fraction).astype(int)
+assert steps[0] == 2 * steps[1]
+```
+
+```python
+fig, ax = plt.subplots(figsize=(10, 5.6), layout="constrained")
+ax.plot(step_fraction, steps / 1000, color=teal, linewidth=2.8, marker="o", markersize=9)
+ax.set_xlabel(r"Timestep fraction $\Delta t/P_1$", fontsize=fs, labelpad=8)
+ax.set_ylabel("Integration steps (thousands)", fontsize=fs, labelpad=10)
+ax.tick_params(axis="both", labelsize=fs, length=7, width=1.5)
+ax.set_xticks(step_fraction)
+ax.set_axisbelow(True)
+ax.grid(color="#d7e1e9", linewidth=0.8)
+ax.spines[["top", "right"]].set_visible(False)
+plt.show()
+```
+
+Follow the figure with a Markdown interpretation. For this example, doubling the timestep from 0.02 to 0.04 periods halves the step count from 500,000 to 250,000. The calculation alone cannot tell us whether the larger step preserves the orbital dynamics.
+
+### Figure review
+
+- Share `fs` across axis labels, tick labels, panel headings and legends. Start with the values above and enlarge them if the published image is hard to read. Inspect any scientific-notation offset text as well.
+- Use teal solid and rust dashed lines for paired comparisons, and purple dashed lines for thresholds. Use symbols as well as color. In Chapter 1, crosses identify encounters and open circles indicate the last reliable observation.
+- Give dimensional axes units and label normalized quantities explicitly. Explain logarithmic scales, shaded areas, uncertainties and unusual symbols.
+- Use equal aspect ratios for orbital geometry. Match axes between panels when comparing the same physical scale. Keep the star, crossing points and other salient features visible.
+- Put legends in unused space or above the panels. Use `fontsize=fs` and avoid redundant legends. Check for clipping, overlapping labels and undersized markers at normal reading width.
+- Include a descriptive caption or nearby prose that conveys the result without relying on color or interaction. Save the default figure output in the notebook.
+
+## 8. Add interactivity when it teaches a relationship
+
+Use a JavaScript control when students benefit from changing a parameter repeatedly, inspecting a boundary or comparing configurations. A fixed result can use a static figure.
+
+1. Ask students to predict a response before they move the control.
+2. Give controls units, an initial value, a useful range and a way to restore the reference case. Provide exact presets when a slider cannot resolve a critical boundary.
+3. Keep scripts and styles in `_static/` and register them in the root `_config.yml`. Scope selectors to the activity. Exit quietly on unrelated pages. Check the rendered section ID after renaming a heading.
+4. Support keyboard operation, readable labels and narrow screens. Report numerical results in text. Keep the browser activity usable without a Python kernel.
+5. Provide a Python equivalent with matching defaults and a saved result. Tell students whether changing a browser control affects notebook state.
+6. Compare both implementations at the default and boundary values. For [the horizon activity](_static/horizon.js), run C survives through 40,000,000 orbits and becomes unknown at 40,000,001. A change to the example records must reach both implementations.
+
+## 9. Cite the science and the software
+
+Link the source where the idea first appears. Close with a short reading list that identifies what to look for in each source. Use ordinary Markdown links in notebooks so references work in Colab. Maintain [references.bib](references.bib) for book citations. Verify titles, authors, dates, DOIs and figure numbers against the version you use.
+
+- Start with [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) and the [supplied manuscript version](https://arxiv.org/abs/2007.06521v2). Identify the relevant figure, table, equation or methods subsection.
+- Cite the primary dynamics and numerical methods literature where used. Explain which result supports the calculation.
+- For a source walkthrough, link the specific file at a fixed commit, such as [the supplied FeatureClassifier revision](https://github.com/dtamayo/spock/blob/05beb10ae06f3c66a7bd018e430645b91287436e/spock/featureclassifier.py). Explain where the tutorial simplifies the implementation.
+- Identify original, adapted and independently recomputed figures. Provide provenance, units, sampling choices and access details for data. Check reuse permissions before redistributing material.
+
+## 10. Preserve the repository layout
+
+Build with Jupyter Book 1.0.4 and the classic Sphinx Book Theme. Keep the root configuration and [pinned dependencies](requirements.txt) intact unless a change is intentional and tested.
+
+| Location | Purpose |
+| --- | --- |
+| `_config.yml`, `_toc.yml`, `home.md` | Root-level build entry points |
+| `Preamble/` | Unnumbered getting-started pages and orbital clocks notebook |
+| `book/Chapter_N/` | One numbered chapter per folder, with lowercase hyphenated notebook names |
+| `_static/`, `_ext/` | Browser assets and local Sphinx extensions |
+| `Style_guide.md`, `ROADMAP.md`, `changelog.md` | Contributor documentation outside the student table of contents |
+
+Use the existing five numbered parts. Preserve the unnumbered Preamble. In [the table of contents](_toc.yml), use repository-relative paths without extensions. For example:
+
+```yaml
+- caption: The planetary stability problem
+  numbered: true
+  chapters:
+  - file: book/Chapter_1/predicting-stability
+  - file: book/Chapter_2/computational-cost
+  - file: book/Chapter_3/rebound
+```
+
+Update the [course map](Preamble/map.md), [homepage](home.md) and [README](README.md) when a chapter becomes available. Preserve existing paths when possible. Verify the rendered Colab URL includes the complete path from the root.
+
+## 11. Review and release
+
+Run from the repository root in the project environment. Save current notebook work first. The check script rewrites executed notebooks with fresh outputs.
+
+```bash
+python scripts/check.py
+jupyter-book build . --all --warningiserror
+```
+
+The local book build uses saved outputs. A successful HTML build alone does not test Python execution. The current notebook checker allows 120 seconds per cell. Provide a fast default example and a separate research-scale option for long jobs.
+
+### Chapter review checklist
+
+- [ ] The opening question is answered and each new symbol has a definition.
+- [ ] A student can follow the derivation, predict a result and check it numerically.
+- [ ] Claims distinguish observed inputs, synthetic examples and published results.
+- [ ] The chapter runs from a fresh kernel with no hidden dependencies.
+- [ ] Each plot has readable labels and an interpretation. Only plotting code collapses.
+- [ ] Prompts remain blockquotes. Tips, notes and cautions render correctly.
+- [ ] The browser activity and Python calculation agree at the tested values.
+- [ ] Headings, chapter numbers, references, navigation and Colab links work.
+- [ ] The local HTML build passes with warnings treated as errors.
+- [ ] Record any untested live services or unresolved issues in the handoff.
+
+### Release record
+
+Update [changelog.md](changelog.md) on every iteration. Use a descriptive title, italicized date, prose summary and specific changes. Retain previous entries. Fold a correction into the current release when explicitly requested. Avoid assigning a new version to an editorial correction within an unreleased draft.
+
+```markdown
+## vX.Y.Z — Descriptive release title
+
+*YYYY-MM-DD*
+
+Explain what readers can now do and why the change matters.
+
+- Summarize the implementation and any required migration.
+```
+
+Match the version in the README, homepage and CITATION.cff. Push a complete numbered entry with its files. Use `## Unreleased` at the top during staged uploads. The [workflow](.github/workflows/book.yml) skips existing releases. Editing the changelog does not rewrite an already published GitHub release. Follow the [roadmap](ROADMAP.md) for the reviewed Zenodo release.
