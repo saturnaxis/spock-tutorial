@@ -1,0 +1,14 @@
+#horizon-lab {margin:1rem 0 2rem; padding:clamp(.6rem,2vw,1.35rem); border:1px solid #97aabc; border-radius:12px; font-size:1rem}
+#horizon-lab input {display:block; width:100%; accent-color:#7555c2; margin:1rem 0}
+#horizon-lab button {border:1px solid #8294a5; color:inherit; background:transparent; padding:.35rem .6rem; border-radius:6px; margin:0 .25rem .45rem 0}
+#horizon-lab button:hover {background:#8294a530}
+#horizon-lab output {color:inherit;font-weight:bold}
+#horizon-lab .tracks {margin:1rem 0; display:grid; gap:.55rem;grid-template-columns:1em 1fr 5.8em; align-items:center}
+#horizon-lab .rail {position:relative;height:1.5rem;background:#8899aa20;border-radius:3px}
+#horizon-lab .rail:after {content:"";position:absolute;left:var(--target);height:100%;border-left:3px dashed #9263df}
+#horizon-lab .record {position:absolute;top:43%;height:4px;background:#6586a0}
+#horizon-lab .record b {position:absolute;right:0;top:50%;transform:translate(50%,-50%);font: bold 1.3rem/1 system-ui;z-index:1}
+#horizon-lab .tracks small {font-size:.93rem;text-align:right}
+#horizon-lab .scale {display:flex;justify-content:space-between}
+#horizon-lab .scale span {width:0;display:flex;justify-content:center}
+#horizon-lab .summary {border-top:1px solid #8899aa80;padding-top:.65rem}

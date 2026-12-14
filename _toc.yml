@@ -1,11 +1,40 @@
 format: jb-book
 root: home
 parts:
-  - caption: Preamble
-    chapters:
-      - file: book/start
-      - file: book/flight-check
-  - caption: Course guide
-    chapters:
-      - file: book/map
-      - file: book/cite
+- caption: Preamble
+  chapters:
+  - file: Preamble/start
+  - file: Preamble/flight-check
+  - file: Preamble/map
+  - file: Preamble/cite
+- caption: The planetary stability problem
+  numbered: true
+  chapters:
+  - file: Chapter_1/predicting-stability
+  - file: Chapter_2/computational-cost
+  - file: Chapter_3/rebound
+- caption: Dynamical foundations
+  numbered: true
+  chapters:
+  - file: Chapter_4/planet-packing
+  - file: Chapter_5/secular-dynamics
+  - file: Chapter_6/mean-motion-resonances
+  - file: Chapter_7/chaos
+- caption: Building a simulation library
+  numbered: true
+  chapters:
+  - file: Chapter_8/training-population
+  - file: Chapter_9/stability-labels
+- caption: Constructing SPOCK
+  numbered: true
+  chapters:
+  - file: Chapter_10/feature-engineering
+  - file: Chapter_11/decision-trees
+  - file: Chapter_12/training
+  - file: Chapter_13/validation
+- caption: Research applications
+  numbered: true
+  chapters:
+  - file: Chapter_14/spock-source
+  - file: Chapter_15/kepler-431
+  - file: Chapter_16/limitations

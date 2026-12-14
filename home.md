@@ -1,7 +1,7 @@
 # Planetary Stability with Machine Learning
 
 *From celestial mechanics to SPOCK*  
-**Graduate computational astrophysics · Preview 0.1.2**
+**Graduate computational astrophysics · Preview 0.1.6**
 
 Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?
 
@@ -19,4 +19,4 @@ The simulation library lets many researchers reuse the computational work of ass
 
 ## Try the preview
 
-[Start here](book/start.md) to run a five-minute experiment on orbital clocks. The [course map](book/map.md) outlines the planned chapters. This first milestone tests the reading and computing environment. The scientific chapters are still in development.
+[Start here](Preamble/start.md) to run a five-minute experiment on orbital clocks. The [course map](Preamble/map.md) outlines the planned chapters. [Chapter 1](Chapter_1/predicting-stability.ipynb) explores the difference between radial overlap and an encounter, then asks you to label six example integrations.

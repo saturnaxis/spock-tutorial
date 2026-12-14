@@ -2,7 +2,51 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
-## v0.1.2 — 2026-12-14
+## v0.1.6 — Descriptive release titles and summaries
+
+*2026-12-14*
+
+Every changelog entry now opens with a short explanation of what changed. Future GitHub releases will display the same descriptive titles.
+
+- Updated the release workflow to publish the descriptive heading as the GitHub release title while keeping the version tag unchanged.
+- Documented the new format in the README and release checklist.
+
+## v0.1.5 — Interactive survival timeline and orbit plots
+
+*2026-12-14*
+
+Students can compare aligned and anti-aligned orbits and move the survival horizon to see when an outcome becomes uncertain.
+
+- Added paired orbital geometry plots and enlarged tick labels, axes and markers with shared font settings.
+- Added an offline JavaScript horizon slider and endpoint checks to Chapter 1. The independent Python exercise remains available in Colab.
+- Added prediction blockquotes and portable tips, notes and cautions. Include _ext/ and _static/ when updating.
+
+## v0.1.4 — Chapter 1 — Predicting the future of planetary systems
+
+*2026-12-14*
+
+The first full lesson uses six synthetic integrations to show how the observation window affects a planetary survival label.
+
+- Published Chapter 1 with radial overlap calculations, a timeline plot and exercises on incomplete integrations and stability labels. The six example records are synthetic.
+- Added Matplotlib 3.10.8 to requirements.txt. Existing local builders can use the saved outputs. Install Matplotlib in the notebook environment to rerun the plot.
+- Updated the homepage and course map. Chapters 2–16 remain outlines.
+
+## v0.1.3 — Sixteen chapters across five parts
+
+*2026-12-14*
+
+Students can navigate the full course outline and open each chapter as a separate notebook.
+
+- Organized the book into an unnumbered Preamble and five numbered parts following the Modern Physics directory convention.
+- Added 16 chapter outlines with guiding questions and linked exercises in the course map. Full lessons will follow individually.
+- Moved the former book/ files to Preamble/. When upgrading, retire the old book/ directory after preserving local edits.
+- Updated notebook validation to follow the table of contents. Only notebooks containing code start a kernel.
+
+## v0.1.2 — Automated GitHub releases
+
+*2026-12-14*
+
+A successful build on main can now publish a tagged release directly from the newest changelog entry.
 
 ### Added
 
@@ -13,7 +57,11 @@ Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lis
 
 Upload the workflow and changelog together. The release job needs permission to write repository contents. Pages deployment runs independently after the same checks.
 
-## v0.1.1 — 2026-12-14
+## v0.1.1 — Release history and review checklist
+
+*2026-12-14*
+
+Maintainers can now track changes between downloads and follow a shared checklist before distributing an update.
 
 ### Added
 
@@ -24,7 +72,11 @@ Upload the workflow and changelog together. The release job needs permission to 
 
 The book layout, notebook content, dependencies and build command are unchanged. Keep using `jupyter-book build . --all` from the repository root.
 
-## v0.1.0 — 2026-12-14
+## v0.1.0 — Classic Jupyter Book preview
+
+*2026-12-14*
+
+The first preview lets students run the orbital clocks exercise in Colab and lets instructors build the site with Jupyter Book 1.0.4.
 
 ### Initial preview
 

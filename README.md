@@ -1,11 +1,11 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.1.2
+### From Celestial Mechanics to SPOCK · v0.1.6
 
 An independent Jupyter Book for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
-[Overview](home.md) · [Orbital clocks notebook](book/flight-check.ipynb) · [Course map](book/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md)
+[Overview](home.md) · [Orbital clocks notebook](Preamble/flight-check.ipynb) · [Course map](Preamble/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md)
 
-This infrastructure preview contains one runnable exercise. The 16 planned chapters, training data and classifier are future milestones. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
+[Chapter 1](Chapter_1/predicting-stability.ipynb) and the Orbital clocks preamble are ready to run. Chapters 2–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
 
 ## Publish the preview
 
@@ -17,7 +17,7 @@ This infrastructure preview contains one runnable exercise. The 16 planned chapt
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.1.2"
+git commit -m "Set up Jupyter Book preview v0.1.6"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,14 +50,18 @@ This creates a separate Python 3.12 environment with seven pinned book component
 
 ## Before release
 
-Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses for the text and code. The preview has no DOI. See [citation guidance](book/cite.md).
+Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses for the text and code. The preview has no DOI. See [citation guidance](Preamble/cite.md).
 
 ## Automatic GitHub releases
 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.1.3 — 2026-12-15
+## v0.1.7 — Short descriptive title
+
+*2026-12-15*
+
+Summarize the main change and its impact on readers.
 
 ### Changed
 

@@ -39,6 +39,12 @@ html:
   use_edit_page_button: false
   home_page_in_navbar: true
 sphinx:
+  extra_extensions: [callouts]
+  local_extensions:
+    callouts: ./_ext/
   config:
     language: en
     myst_words_per_minute: 150
+    html_static_path: ["_static"]
+    html_js_files: ["horizon.js"]
+    html_css_files: ["chapter.css"]
