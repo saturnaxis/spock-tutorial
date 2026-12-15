@@ -1,8 +1,8 @@
 # Videos in Chapters 3–7
 
-*Editorial record · 15 December 2026 · v0.2.6*
+*Editorial record · 15 December 2026 · v0.2.7*
 
-Each viewing question appears at the point of use. Expand the player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
+Each viewing question appears at the point of use. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
 | Chapter | Video | Presenter or channel | Default selection |
 | --- | --- | --- | --- |
@@ -16,6 +16,6 @@ Each viewing question appears at the point of use. Expand the player in the HTML
 
 ## Maintenance
 
-Keep the notebook video markers, direct links and the times in `_ext/videos.json` synchronized. The HTML extension adds the player only to the compiled page. The player uses YouTube privacy-enhanced mode and loads after expansion. Closing the panel stops playback. The notebooks remain usable without the extension.
+The source reader translates notebook video markers to MyST YouTube directives at build time. The sphinxcontrib-youtube extension renders the responsive frames using www.youtube.com. No dropdown or JavaScript is required to display a player. The browser can request content from YouTube as you scroll. Keep the direct notebook links and _ext/videos.json synchronized.
 
-Check playback from the deployed site because local file previews can lack the referrer YouTube requires. Page layout and player targets can be tested offline. Availability, captions and embedding permissions depend on the host.
+Use an HTTPS site for playback tests. Local file previews may lack an HTTP referrer. If the player does not recognize a Premium account, open the direct link in the signed-in browser profile. The book cannot control YouTube authentication, captions or ads.

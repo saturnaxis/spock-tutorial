@@ -1,32 +1,60 @@
-"""Add optional players to the HTML book, leaving notebook links intact."""
+"""Translate notebook comments to MyST directives without exposing markup in Colab."""
 import json
+import re
 from html import escape
 from pathlib import Path
 
-videos = json.loads(Path(__file__).with_name("videos.json").read_text(encoding="utf8"))
+index = Path(__file__).with_name('videos.json')
+videos = json.loads(index.read_text(encoding='utf8'))
 
-def embed(app, name, template, context, doctree):
-    body = context.get("body", "")
-    for key, item in videos.items():
-        marker = f"<!-- video:{key} -->"
-        if marker not in body:
+def directives(app, name, source):
+    if '<!-- video:' not in source[0]:
+        return
+    app.env.note_dependency(str(index))
+    book = json.loads(source[0])
+    for cell in book['cells']:
+        if cell['cell_type'] != 'markdown':
             continue
-        sources = []
-        base = "https://www.youtube-nocookie.com/embed/" + key + "?playsinline=1"
-        for clip in item["clips"]:
-            sources.append((clip["label"],base+f'&start={clip["start"]}&end={clip["end"]}'))
-        sources.append(("Full video",base))
-        controls = ""
-        if len(sources)>1:
-            options = "".join(f'<option value="{escape(url)}">{escape(label)}</option>' for label,url in sources)
-            controls = f'<label>Watch <select>{options}</select></label>'
-        title = escape(item["title"])
-        panel = (f'<details class="lesson-video" data-title="{title}" data-url="{escape(sources[0][1])}">'
-                 f'<summary>Watch here · {escape(sources[0][0])}</summary>{controls}'
-                 '<div class="video-slot"></div></details>')
-        body = body.replace(marker,panel)
-    context["body"] = body
+        text = ''.join(cell['source'])
+        for key, info in videos.items():
+            marker = f'<!-- video:{key} -->'
+            if marker not in text:
+                continue
+            clips = info['clips']
+            params = '?playsinline=1'
+            if clips:
+                params += '&start={start}&end={end}'.format(**clips[0])
+            fence = chr(96)*3
+            block = f'{fence}{{youtube}} {key}\n:width: 100%\n:url_parameters: {params}\n{fence}'
+            text = text.replace(marker,block)
+        cell['source'] = text.splitlines(keepends=True)
+    source[0] = json.dumps(book,ensure_ascii=False)
+
+def annotate(app, name, template, context, doctree):
+    """Supply accessible names and chapter 6 segment links on the generated players."""
+    def label(match):
+        key = match.group(1)
+        if key not in videos:
+            return match.group()
+        info = videos[key]
+        title = escape(info['title'])
+        target = 'lesson-' + key
+        attrs = f'title="{title}" name="{target}" loading="lazy"'
+        return match.group().replace('<iframe ',f'<iframe {attrs} ',1)
+    body = re.sub(r'<iframe [^>]*src="https://www\.youtube\.com/embed/([\w-]+)[^>]*>',label,context.get('body',''))
+    for key,info in videos.items():
+        if len(info['clips'])<2 or f'name="lesson-{key}"' not in body:
+            continue
+        links = []
+        for clip in info['clips']:
+            url = f'https://www.youtube.com/embed/{key}?playsinline=1&amp;start={clip["start"]}&amp;end={clip["end"]}'
+            links.append(f'<a target="lesson-{key}" href="{url}">{escape(clip["label"])}</a>')
+        pos = body.index('</div>',body.index(f'name="lesson-{key}"'))+6
+        menu = '<nav class="video-segments" aria-label="Pendulum excerpts">Play here · '+' '.join(links)+'</nav>'
+        body = body[:pos]+menu+body[pos:]
+    context['body'] = body
 
 def setup(app):
-    app.connect("html-page-context",embed)
-    return {"parallel_read_safe":True}
+    app.connect('source-read',directives,priority=100)
+    app.connect('html-page-context',annotate)
+    return {'parallel_read_safe':True}

@@ -230,7 +230,7 @@ For saved trajectories, recompute summary statistics from the selected prefix. A
 
 ### Optional videos
  
-Use the Chapter 6 example for a video with multiple excerpts. Keep a single expandable player per video, store the clip boundaries in `_ext/videos.json` and add direct notebook links under the marker. Update [the video index](Video_audit.md) when the selection changes.
+Use the Chapter 6 example for a video with multiple excerpts. Use one visible inline player per video with sphinxcontrib-youtube in standard mode, store the clip boundaries in `_ext/videos.json` and add direct notebook links under the marker. Update [the video index](Video_audit.md) when the selection changes.
 
 Recommend a video only when it adds a useful view of the current calculation. Identify the creator, topic, relevant segment and one specific thing to watch. Follow it with a question about the chapter’s example. Distinguish a demonstration in another physical system from direct evidence for the planetary example.
 

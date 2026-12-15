@@ -14,8 +14,6 @@
 #horizon-lab .summary {border-top:1px solid #8899aa80;padding-top:.65rem}
 
 
-details.lesson-video {border:1px solid var(--pst-color-border,#98b4bc);border-radius:.45rem;margin:1rem 0;padding:.7rem 1rem}
-.lesson-video summary {cursor:pointer;font-weight:600;color:var(--pst-color-primary,#006a69)}
-.lesson-video label {display:block;margin:.65rem 0}
-.lesson-video select {max-width:100%;padding:.25rem;color:inherit;background:var(--pst-color-background,white)}
-.lesson-video iframe {display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;margin-top:.6rem}
+article .video_wrapper {aspect-ratio:16/9; padding:0 !important; min-height:200px; margin:1rem 0}
+article .video_wrapper iframe {min-height:200px}
+.video-segments {display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.5rem 0}

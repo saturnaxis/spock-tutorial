@@ -2,6 +2,12 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.2.7 — Inline YouTube players
+
+*2026-12-15*
+
+All seven players appear directly in Chapters 3–7 using sphinxcontrib-youtube and the standard YouTube domain. Chapter 6 keeps both excerpts in a single player. Refresh requirements.txt dependencies before rebuilding. YouTube controls sign-in and ads.
+
 ## v0.2.6 — Seven optional videos for Chapters 3–7
 
 *2026-12-15*
