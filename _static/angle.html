@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><label>Periapse angle <input id="angle" type="range" min="0" max="180" value="110"></label><p id="readout"></p><canvas width="1280" height="660"></canvas><script>
+const ctx=document.querySelector('canvas').getContext('2d'),el=id=>document.getElementById(id)
+ctx.scale(2,2);ctx.font="16px system-ui"
+function line(x,y,u,v,color,w=2){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+function label(s,x,y,color='#18334b'){ctx.fillStyle=color;ctx.fillText(s,x,y)}
+
+function draw(){
+let a=+el('angle').value,t=a*Math.PI/180,x=125*Math.cos(t),y=-125*Math.sin(t),u=(450+15*x)/24,v=15*y/24
+ctx.clearRect(0,0,640,330)
+line(160,165,480,165,'#bacbd0');line(320,15,320,315,'#bacbd0')
+label('e cos ϖ',489,170);label('e sin ϖ',245,22)
+function arrow(x,y,c){let h=Math.atan2(y,x);line(320,165,320+x,165+y,c,4);for(let s of [-.45,.45])line(320+x,165+y,320+x-11*Math.cos(h+s),165+y-11*Math.sin(h+s),c,3)}
+arrow(50,0,'teal');arrow(x,y,'purple')
+ctx.setLineDash([5,4]);line(370,165,320+x,165+y,'#d68100',3);ctx.setLineDash([])
+ctx.fillStyle='black';ctx.beginPath();ctx.arc(320+u,165+v,5,0,7);ctx.fill()
+label('Planet 1',35,246,'teal');label('Planet 2',35,272,'purple');label('Weighted tip',35,298)
+el('readout').textContent=a+'°   ·   E− = '+(Math.hypot(x-50,y)/2500).toFixed(4)+'   ·   E+ = '+(Math.hypot(u,v)/2500).toFixed(4)
+}
+document.oninput=draw;draw()</script>

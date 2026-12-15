@@ -2,6 +2,13 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+ 
+## v0.2.1 — Chapter 5 — Secular dynamics and eccentricity exchange
+
+*2026-12-14*
+
+Compare linear secular theory with two REBOUND timesteps, rotate periapses and explore how the measurement window affects both eccentricity combinations in a three-planet system.
+
 ## v0.2.0 — Chapter 4 — Planet packing and Hill stability
 
 *2026-12-14*

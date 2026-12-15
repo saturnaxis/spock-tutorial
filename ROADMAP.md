@@ -18,7 +18,7 @@ See the [Unit 2 development map](Unit_2_development_map.md) for experiments, pro
 | Release | Chapter |
 | --- | --- |
 | v0.2.0 | 4 · [Planet packing and Hill stability](book/Chapter_4/planet-packing.ipynb) · complete |
-| v0.2.1 | 5 · Secular dynamics and eccentricity exchange |
+| v0.2.1 | 5 · [Secular dynamics and eccentricity exchange](book/Chapter_5/secular-dynamics.ipynb) · complete |
 | v0.2.2 | 6 · Mean-motion resonances |
 | v0.2.3 | 7 · Chaos and predictability |
 
