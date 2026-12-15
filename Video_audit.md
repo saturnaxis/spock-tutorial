@@ -1,8 +1,8 @@
 # Videos in Chapters 3–7
 
-*Editorial record · 15 December 2026 · v0.2.7*
+*Editorial record · 15 December 2026 · v0.2.8*
 
-Each viewing question appears at the point of use. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
+Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
 | Chapter | Video | Presenter or channel | Default selection |
 | --- | --- | --- | --- |

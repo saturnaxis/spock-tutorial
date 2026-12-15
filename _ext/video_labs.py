@@ -26,7 +26,21 @@ def directives(app, name, source):
                 params += '&start={start}&end={end}'.format(**clips[0])
             fence = chr(96)*3
             block = f'{fence}{{youtube}} {key}\n:width: 100%\n:url_parameters: {params}\n{fence}'
-            text = text.replace(marker,block)
+            # Wrap only this video's title, attribution, question, player and links.
+            start = text.rfind('**Optional video · ', 0, text.index(marker))
+            links = text.find('On YouTube · ', text.index(marker))
+            if start < 0 or links < 0:
+                raise ValueError(f'{name}: missing title or direct links for {key}')
+            stop = text.find('\n',links)
+            if stop == -1:
+                stop = len(text)
+            heading, body = text[start:stop].split('\n',1)
+            title = heading.strip().removeprefix('**Optional video · ').removesuffix('**')
+            author, content = body.split('\n',1)
+            outer = chr(96)*4
+            callout = (f'{outer}{{admonition}} Watch · {title}\n:class: watch-video\n\n'
+                       f'**{author.strip()}**\n\n{content.strip().replace(marker,block)}\n\n{outer}')
+            text = text[:start] + callout + text[stop:]
         cell['source'] = text.splitlines(keepends=True)
     source[0] = json.dumps(book,ensure_ascii=False)
 

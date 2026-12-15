@@ -1,5 +1,5 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.2.7
+### From Celestial Mechanics to SPOCK · v0.2.9
 
 A practical starting guide for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
@@ -17,7 +17,7 @@ A practical starting guide for first-year graduate students exploring [Tamayo et
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.2.7"
+git commit -m "Set up Jupyter Book preview v0.2.9"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -57,7 +57,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.2.7 — Short descriptive title
+## v0.2.9 — Short descriptive title
 
 *2026-12-15*
 

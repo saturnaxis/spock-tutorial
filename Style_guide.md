@@ -213,6 +213,10 @@ Follow the figure with a Markdown interpretation. For this example, doubling the
 
 ## 8. Add interactivity when it teaches a relationship
 
+Use the shared `_static/lab-ui.css` and `_static/lab-ui.js` for embedded browser activities. Keep Reset in the heading. Pair numerical sliders with a visible value and units. Use a checkbox for a single switch, labeled radio buttons for a few alternatives and a select menu for a longer list. Preserve visible keyboard focus.
+
+Give related plots equal space and stack them on narrow screens. Use a common scale for direct comparisons and explain partial units. Verify the embedded layout at phone and desktop widths, including after a reset or a change in output height.
+
 Use a JavaScript control when students benefit from changing a parameter repeatedly, inspecting a boundary or comparing configurations. A fixed result can use a static figure.
 
 1. Ask students to predict a response before they move the control.
@@ -229,6 +233,10 @@ Use one visible representation for each teaching task. Keep a conceptual diagram
 For saved trajectories, recompute summary statistics from the selected prefix. An incomplete window gets a missing result. Never use samples after a detected encounter. Reveal the independent outcome separately and close it when the reader changes the case or interval. For an activity based on published rates, show the chosen operating point, population and denominators. A table works well for comparing exact counts.
 
 ### Optional videos
+
+Give each video a **Watch** admonition with a violet play icon and a tinted heading. Keep the title, presenter, viewing question, visible player, excerpt controls and direct links together. Reserve **Tip** for practical advice. The next paragraph of the lesson belongs outside the box.
+
+In notebook Markdown, begin the block with **Optional video · Title**, place the presenter on the next line, then add the question, video marker and a single line beginning “On YouTube · ” with direct links. The Sphinx extension wraps these at build time so notebook readers see ordinary Markdown. Test the longest title on a narrow screen in light and dark modes.
  
 Use the Chapter 6 example for a video with multiple excerpts. Use one visible inline player per video with sphinxcontrib-youtube in standard mode, store the clip boundaries in `_ext/videos.json` and add direct notebook links under the marker. Update [the video index](Video_audit.md) when the selection changes.
 

@@ -17,3 +17,66 @@
 article .video_wrapper {aspect-ratio:16/9; padding:0 !important; min-height:200px; margin:1rem 0}
 article .video_wrapper iframe {min-height:200px}
 .video-segments {display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.5rem 0}
+
+/* Watch is a dedicated, non-collapsible MyST admonition. */
+html article .admonition.watch-video {
+  --watch-accent:#6943af;
+  --watch-heading:#422378;
+  --watch-band:#eae2ff;
+  --watch-body:#faf8ff;
+  --watch-border:#d5c7f0;
+  background:var(--watch-body);
+  border:1px solid var(--watch-border);
+  border-left:5px solid var(--watch-accent);
+  box-shadow:none;
+  border-radius:.6rem;
+  margin:1.6rem 0;
+  padding:0 1rem .95rem;
+  overflow-wrap:anywhere;
+}
+html[data-theme="dark"] article .admonition.watch-video {
+  --watch-accent:#bf9aff;
+  --watch-heading:#f2eaff;
+  --watch-band:#3b2c56;
+  --watch-body:#231e30;
+  --watch-border:#5e477f;
+}
+html article .admonition.watch-video > .admonition-title {
+  display:flex;
+  align-items:flex-start;
+  gap:.7rem;
+  background:var(--watch-band);
+  color:var(--watch-heading);
+  margin:0 -1rem .9rem;
+  padding:.8rem 1rem;
+  font-size:1.05rem;
+  font-weight:650;
+  line-height:1.4;
+  border-radius:0 .5rem 0 0;
+}
+html article .admonition.watch-video > .admonition-title::before {
+  content:"";
+  display:block;
+  position:static;
+  flex:0 0 1.35rem;
+  height:1.35rem;
+  margin:.05rem 0 0;
+  transform:none;
+  border-radius:50%;
+  background:var(--watch-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6l9 6-9 6z'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+html article .admonition.watch-video > .admonition-title::after {display:none}
+html article .admonition.watch-video > p:last-child {font-size:.92rem;margin-bottom:0}
+html article .watch-video .video_wrapper {overflow:hidden;border-radius:.35rem}
+html article .admonition.watch-video > :not(.admonition-title) {
+  margin-inline:0 !important;
+  max-width:100%;
+  padding-inline:0;
+}
+
+#horizon-lab .horizon-heading {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+#horizon-lab .restart {margin:0 0 0 auto}
+#horizon-lab button {min-height:36px;font-size:.92rem}
+#horizon-lab button[aria-pressed=true]{background:#006966;color:white;border-color:#006966}
+#horizon-lab .summary {background:#00857813;padding:.65rem .8rem;border-left:3px solid #008579;border-top:none;border-radius:0 7px 7px 0}
+#horizon-lab :focus-visible {outline:3px solid #9872d3;outline-offset:2px}

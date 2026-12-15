@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.2.9 — Interactive controls and orbital gap comparison
+
+*2026-12-15*
+
+The 19 browser activities in Chapters 1–7 now share a Reset control and responsive styling. Chapter 4 uses labeled choices and checkboxes for discrete settings. Figure 4.1 counts how many radii of each convention fit across the same gap. Chapter 5 shows the selected angle and time window alongside the controls. The calculations and Python widgets are unchanged.
+
+## v0.2.8 — Watch admonitions
+
+*2026-12-15*
+
+All seven videos now appear in violet Watch admonitions with their viewing questions and direct links. Players stay visible. Rebuild the book to apply the styling in light and dark modes. The notebooks and video selections are unchanged.
+
 ## v0.2.7 — Inline YouTube players
 
 *2026-12-15*

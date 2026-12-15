@@ -25,6 +25,8 @@ See the [Unit 2 development map](Unit_2_development_map.md) for experiments, pro
 | v0.2.5 | Chapters 1–7 · Editorial review and style guide update |
 | v0.2.6 | Chapters 3–7 · Optional video players |
 | v0.2.7 | Chapters 3–7 · Inline Sphinx YouTube players |
+| v0.2.8 | Chapters 3–7 · Watch admonitions |
+| v0.2.9 | Chapters 1–7 · Responsive interactive controls and orbital gap comparison |
 
 These are provisional tags. If a correction consumes a patch, advance the remaining tags in that same minor family. Publish only the chapter currently being reviewed.
 

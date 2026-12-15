@@ -2,10 +2,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:14px;background:#f0f6f7;color:#12374a;font:15px/1.4 system-ui}header{display:flex;gap:10px;align-items:end;flex-wrap:wrap}select,button{display:block;font:inherit;border:1px solid #91acb2;background:white;color:inherit;padding:6px 10px;border-radius:5px}button{cursor:pointer;background:#173e52;color:white}canvas{background:white;width:100%;height:230px;border-radius:6px;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #bed1d5}td:first-child,th:first-child{text-align:left}p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:#006866;padding:6px 0}
 </style>
-<header><label>Deadline · <output id="show"></output> orbits<br><input type="range" min="0" max="4000" step="25" id="deadline"></label><label>Phase offset × 10⁻¹⁰ rad<select id="offset"></select></label><button id="reset">Reset</button></header>
+<link rel="stylesheet" href="lab-ui.css"><body class="compact"><header class="lab-head"><h2>7.2 · Compare encounter deadlines</h2></header><header><label>Deadline · <output id="show"></output> orbits<br><input type="range" min="0" max="4000" step="25" id="deadline"></label><label>Phase offset × 10⁻¹⁰ rad<select id="offset"></select></label><button id="reset">Reset</button></header>
 <p>Orange = encounter by deadline · Teal = later · Rings = selected pair</p>
 <canvas aria-label="Encounter times of nine neighboring systems for three integrator settings"></canvas>
-<table><thead><tr><th>Method</th><th>Events</th><th>Base</th><th>Shadow</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>Method</th><th>Events</th><th>Baseline</th><th>Shadow</th></tr></thead><tbody></tbody></table>
 <p id="result" aria-live="polite"></p>
 <script>
 const data=[[1019.0078125, 1050.3828125, 1937.9765625, 715.71875, 1635.09375, 1512.28125, 483.4609375, 309.53125, 605.5390625], [365.36328125, 1142.0859375, 666.14453125, 1177.40625, 915.8203125, 932.46484375, 2371.6875, 518.08984375, 535.1015625], [480.7932329283438, 279.4537059185977, 225.08955051786444, 297.7306094720829, 309.84455707474615, 254.9117889491701, 361.9589748987121, 326.7800332957881, 261.3813046085053]], el=id=>document.getElementById(id),names=['WHFast 128','WHFast 256','IAS15']
@@ -40,4 +40,4 @@ function draw(){
 }
 function reset(){el('deadline').value=1000;el('offset').value=1;draw()}
 document.oninput=draw;window.onresize=draw;el('reset').onclick=reset;reset()
-</script></html>
+</script><script src="lab-ui.js"></script></body></html>

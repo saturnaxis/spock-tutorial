@@ -17,13 +17,12 @@ def render(app):
         if key == "replay":
             raw = (inputs / "replay.json").read_text(encoding="utf8").strip()
         html = template.replace("TITLE_TEXT", title).replace("LAB_DATA",raw).replace("LAB_CODE",js.replace("LAB_KIND",repr(key)))
-        html = html.replace("</style>", "button[aria-pressed=true]{background:#006b70;color:white}svg{margin:auto}</style>")
         (target / (key + ".html")).write_text(html,encoding="utf8")
 
 def embed(app, name, template, context, doctree):
     if name == "book/Chapter_5/secular-dynamics":
         for key in ("angle","history"):
-            frame = f'<iframe title="Secular {key}" src="../../_static/{key}.html" style="width:100%;height:465px;border:0"></iframe>'
+            frame = f'<iframe class="scaling-lab" title="Secular {key}" src="../../_static/{key}.html" style="width:100%;height:465px;border:0"></iframe>'
             context["body"] = context["body"].replace(f"<!-- secular:{key} -->", frame)
     if name != "book/Chapter_4/planet-packing":
         return

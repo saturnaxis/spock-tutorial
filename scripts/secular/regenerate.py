@@ -13,14 +13,26 @@ def series(z):
     return [abs(x).round(7).tolist() for x in (z[:,0],z[:,1],z[:,1]-z[:,0],(9*z[:,0]+15*z[:,1])/24)]
 data=[[series(d[k]) for k in keys] for keys in ['bc','ef']]
 def page(key,controls,script):
-    Path('_static/'+key+'.html').write_text('''<!doctype html><meta charset=utf-8><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style>'''+controls+'''<p id="readout"></p><canvas width="1280" height="660"></canvas><script>
+    Path('_static/'+key+'.html').write_text('''<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><link rel="stylesheet" href="lab-ui.css"><body class="compact"><header class="lab-head"><h2 id="labtitle"></h2><button id="reset">Reset</button></header><header>'''+controls+'''</header><p id="readout" aria-live="polite"></p><canvas width="1280" height="660"></canvas><script>
 const ctx=document.querySelector('canvas').getContext('2d'),el=id=>document.getElementById(id)
 ctx.scale(2,2);ctx.font="16px system-ui"
 function line(x,y,u,v,color,w=2){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
 function label(s,x,y,color='#18334b'){ctx.fillStyle=color;ctx.fillText(s,x,y)}
 '''+script+'''
-document.oninput=draw;draw()</script>''')
-page('angle','<label>Periapse angle <input id="angle" type="range" min="0" max="180" value="110"></label>',"""
+const isAngle=!!el("angle")
+el("labtitle").textContent=isAngle?"5.1 · Eccentricity vectors":"5.2 · Eccentricity exchange"
+ctx.canvas.setAttribute("aria-label",el("labtitle").textContent)
+function refresh(){
+  el("limit").textContent=isAngle?el("angle").value+"°":Number(el("window").value).toLocaleString("en-US")
+  draw()
+}
+el("reset").onclick=()=>{
+  if(isAngle)el("angle").value=110
+  else{el("window").value=10000;el("system").selectedIndex=0;el("q").selectedIndex=0}
+  refresh()
+}
+document.oninput=refresh;refresh()</script><script src="lab-ui.js"></script></body>''')
+page('angle','<label>Periapse angle · <output id="limit"></output> <input id="angle" type="range" min="0" max="180" value="110"></label>',"""
 function draw(){
 let a=+el('angle').value,t=a*Math.PI/180,x=125*Math.cos(t),y=-125*Math.sin(t),u=(450+15*x)/24,v=15*y/24
 ctx.clearRect(0,0,640,330)
@@ -33,7 +45,7 @@ ctx.fillStyle='black';ctx.beginPath();ctx.arc(320+u,165+v,5,0,7);ctx.fill()
 label('Planet 1',35,246,'teal');label('Planet 2',35,272,'purple');label('Weighted tip',35,298)
 el('readout').textContent=a+'°   ·   E− = '+(Math.hypot(x-50,y)/2500).toFixed(4)+'   ·   E+ = '+(Math.hypot(u,v)/2500).toFixed(4)
 }""")
-page('history','<select aria-label="System" id="system"><option>Pair</option><option>Trio</option></select> <select aria-label="Amplitude" id="q"><option>e1</option><option>e2</option><option>E−</option><option>E+</option></select> <label>Window <input type="range" id="window" min="1000" max="75000" step="1000" value="10000"></label>',"const data="+json.dumps(data)+"""
+page('history','<label>System<select aria-label="System" id="system"><option>Pair</option><option>Trio</option></select></label><label>Amplitude<select aria-label="Amplitude" id="q"><option>e1</option><option>e2</option><option>E−</option><option>E+</option></select></label> <label>Window · <output id="limit"></output> orbits <input type="range" id="window" min="1000" max="75000" step="1000" value="10000"></label>',"const data="+json.dumps(data)+"""
 function draw(){
 let q=el('q').selectedIndex,w=+el('window').value,ys=data[el('system').selectedIndex].map(z=>z[q]),n=ys[0].length,top=Math.ceil(Math.max(...ys.flat())*100)/100
 ctx.clearRect(0,0,640,330);ctx.fillStyle='#cee9ed';ctx.fillRect(65,35,540*w/(100*n),230)

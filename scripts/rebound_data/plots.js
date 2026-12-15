@@ -10,6 +10,7 @@ if(lab.track){
   $("controls").innerHTML='<label>Elapsed time <output id="date"></output><input type="range" min="0" max="125" value="25" id="day"></label>';
   function motion(j){
     $("day").value=j;
+    document.querySelectorAll("#buttons button").forEach(b=>b.setAttribute("aria-pressed",b.textContent==="Day "+j*.4));
     const row=lab.track[j], date=row[0].toFixed(1)+" days";
     $("date").value=date;$("day").setAttribute("aria-valuetext",date);
     const x=v=>212+900*v, y=v=>180-900*v;
@@ -70,4 +71,3 @@ if(lab.track){
   for(const s of [25,50,100]){button(s+" steps/orbit",()=>accuracy(s));$("buttons").lastChild.dataset.value=s}
   button("Restore defaults",()=>accuracy(25));accuracy(25);
 }
-if(window.parent!==window)new ResizeObserver(()=>window.parent.postMessage({kind:"scaling-height",height:document.querySelector("main").offsetHeight+12},"*")).observe(document.querySelector("main"));

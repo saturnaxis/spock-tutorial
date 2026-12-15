@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lab = document.createElement("div");
   lab.id = "horizon-lab";
   lab.innerHTML = `
-    <label for="horizon-slider"><strong>Survival horizon</strong></label> · <output id="orbit-number"></output> orbits
+    <div class="horizon-heading"><label for="horizon-slider"><strong>Survival horizon</strong></label> · <output id="orbit-number"></output> orbits <button data-value="1000000000" class="restart">↺ Reset</button></div>
     <input id="horizon-slider" type="range" min="3" max="9" step="any" value="9">
     <button data-value="1000000">1 million</button><button data-value="40000000">C endpoint</button>
     <button data-value="40000001">C + 1 orbit</button><button data-value="1000000000">1 billion</button>
@@ -21,6 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
   tracks.insertAdjacentHTML("beforeend", '<span></span><div class="scale"><span>10³</span><span>10⁵</span><span>10⁷</span><span>10⁹</span></div>');
   const slider = lab.querySelector("input");
   function update(h) {
+    lab.querySelectorAll("button:not(.restart)").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.value)===h));
+    slider.setAttribute("aria-valuetext",h.toLocaleString("en-US")+" inner orbits");
     tracks.style.setProperty("--target", position(h) + "%");
     const number = h.toLocaleString("en-US");
     lab.querySelector("output").textContent = number;

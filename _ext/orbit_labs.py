@@ -15,7 +15,6 @@ def render(app):
     for key, title in titles.items():
         raw = (inputs / (key + ".json")).read_text(encoding="utf8").strip()
         html = template.replace("TITLE_TEXT", title).replace("LAB_DATA",raw).replace("LAB_CODE",js.replace("lab.title",repr(title)))
-        html = html.replace("</style>", "button[aria-pressed=true]{background:#006b70;color:white}svg{margin:auto}</style>")
         (target / (key + ".html")).write_text(html,encoding="utf8")
 
 def embed(app, name, template, context, doctree):

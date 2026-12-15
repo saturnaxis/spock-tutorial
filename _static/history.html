@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><select aria-label="System" id="system"><option>Pair</option><option>Trio</option></select> <select aria-label="Amplitude" id="q"><option>e1</option><option>e2</option><option>E−</option><option>E+</option></select> <label>Window <input type="range" id="window" min="1000" max="75000" step="1000" value="10000"></label><p id="readout"></p><canvas width="1280" height="660"></canvas><script>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><link rel="stylesheet" href="lab-ui.css"><body class="compact"><header class="lab-head"><h2 id="labtitle"></h2><button id="reset">Reset</button></header><header><label>System<select aria-label="System" id="system"><option>Pair</option><option>Trio</option></select></label><label>Amplitude<select aria-label="Amplitude" id="q"><option>e1</option><option>e2</option><option>E−</option><option>E+</option></select></label> <label>Window · <output id="limit"></output> orbits <input type="range" id="window" min="1000" max="75000" step="1000" value="10000"></label></header><p id="readout" aria-live="polite"></p><canvas width="1280" height="660"></canvas><script>
 const ctx=document.querySelector('canvas').getContext('2d'),el=id=>document.getElementById(id)
 ctx.scale(2,2);ctx.font="16px system-ui"
 function line(x,y,u,v,color,w=2){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
@@ -12,4 +12,16 @@ ys.forEach((arr,k)=>{ctx.setLineDash(k?[]:[7,4]);ctx.beginPath();arr.forEach((v,
 label('Linear theory',75,22,'purple');label('REBOUND',230,22,'teal');label('Planets 1–2 · 100-orbit bins',375,22);label('Elapsed inner orbits',248,320)
 let z=ys[1].slice(0,w/100);el('readout').textContent='0–'+w+' orbits · REBOUND '+el('q').value+' range '+Math.min(...z).toFixed(4)+' – '+Math.max(...z).toFixed(4)
 }
-document.oninput=draw;draw()</script>
+const isAngle=!!el("angle")
+el("labtitle").textContent=isAngle?"5.1 · Eccentricity vectors":"5.2 · Eccentricity exchange"
+ctx.canvas.setAttribute("aria-label",el("labtitle").textContent)
+function refresh(){
+  el("limit").textContent=isAngle?el("angle").value+"°":Number(el("window").value).toLocaleString("en-US")
+  draw()
+}
+el("reset").onclick=()=>{
+  if(isAngle)el("angle").value=110
+  else{el("window").value=10000;el("system").selectedIndex=0;el("q").selectedIndex=0}
+  refresh()
+}
+document.oninput=refresh;refresh()</script><script src="lab-ui.js"></script></body>

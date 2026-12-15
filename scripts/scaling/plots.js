@@ -122,4 +122,3 @@ function draw(){
 }
 $("controls").addEventListener("input",draw);
 draw();
-if(window.parent!==window)new ResizeObserver(()=>window.parent.postMessage({kind:"scaling-height",height:document.querySelector("main").offsetHeight},"*")).observe(document.querySelector("main"));
