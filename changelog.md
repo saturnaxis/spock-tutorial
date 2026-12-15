@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.2.6 — Seven optional videos for Chapters 3–7
+
+*2026-12-15*
+
+Expand Watch here to load a video beside its viewing question. Select either pendulum excerpt in Chapter 6 or open the full lecture. Direct YouTube links work independently of the book extension. Rebuild the book to include the players. Calculations and saved figures are unchanged.
+
+## v0.2.5 — Chapters 1–7 — Voice and reading guide
+
+*2026-12-15*
+
+The seven chapters now use a common voice for opening questions, worked examples, activities and conclusions. References to Murray & Dermott point to the relevant chapter in plain text. The style guide covers mechanics diagrams, numerical evidence, duplicate plots and optional videos. See Video_audit.md for editorial recommendations. Rebuild the book to pick up the text changes. The numerical experiments and saved outputs are unchanged.
+
 ## v0.2.4 — Chapter 7 — From chaos indicators to classifier performance
 
 *2026-12-15*

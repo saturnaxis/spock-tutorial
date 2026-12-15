@@ -22,6 +22,8 @@ See the [Unit 2 development map](Unit_2_development_map.md) for experiments, pro
 | v0.2.2 | 6 · [Mean-motion resonances](book/Chapter_6/mean-motion-resonances.ipynb) · complete |
 | v0.2.3 | 7 · [Chaos and predictability](book/Chapter_7/chaos.ipynb) · complete |
 | v0.2.4 | 7 · Table 1, shadow outcomes and classifier comparisons · complete |
+| v0.2.5 | Chapters 1–7 · Editorial review and style guide update |
+| v0.2.6 | Chapters 3–7 · Optional video players |
 
 These are provisional tags. If a correction consumes a patch, advance the remaining tags in that same minor family. Publish only the chapter currently being reviewed.
 

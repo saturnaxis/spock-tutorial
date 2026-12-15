@@ -1,5 +1,5 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.2.4
+### From Celestial Mechanics to SPOCK · v0.2.6
 
 A practical starting guide for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
@@ -17,7 +17,7 @@ A practical starting guide for first-year graduate students exploring [Tamayo et
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.2.4"
+git commit -m "Set up Jupyter Book preview v0.2.6"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -57,7 +57,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.2.4 — Short descriptive title
+## v0.2.6 — Short descriptive title
 
 *2026-12-15*
 
@@ -97,3 +97,5 @@ Run `python scripts/resonance/regenerate.py` at the repository root. The script 
 ## Reproduce Chapter 7
 
 Run `python scripts/chaos/regenerate.py` in the repository root to rebuild the five baseline histories, independent outcomes, nine-shadow comparison and classifier activity from the notebook. Re-execute the notebook for the timestep, seed, shadow and IAS15 comparisons. Rebuild the book afterward. Expect chaotic encounter times to depend on floating-point arithmetic. Record the platform and REBOUND version when comparing results.
+
+The [video index](Video_audit.md) lists seven optional videos in Chapters 3–7. Expand **Watch here** on the hosted site or use the YouTube links in the notebooks. Video playback requires internet access. Local previews may require the direct link.

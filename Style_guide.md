@@ -2,7 +2,7 @@
 
 *Planetary Stability with Machine Learning · From Celestial Mechanics to SPOCK*
 
-Use this guide before drafting a chapter and again when reviewing the rendered book. The reference is [Chapter 1 — Predicting the future of planetary systems](book/Chapter_1/predicting-stability.ipynb), with the plotting-only visibility rule introduced in v0.1.8. When a style choice changes, update this guide and the changelog in the same iteration.
+Use this guide before drafting a chapter and again when reviewing the rendered book. The reference is [Chapter 1 — Predicting the future of planetary systems](book/Chapter_1/predicting-stability.ipynb), with the visibility rules in Section 6. When a style choice changes, update this guide and the changelog in the same iteration.
 
 ## 1. Compare a draft with Chapter 1
 
@@ -14,7 +14,7 @@ Use this guide before drafting a chapter and again when reviewing the rendered b
 | The function `survival_label` and its assertions | A visible implementation and tests of the boundary cases |
 | “Move the horizon” | A browser experiment with a Python equivalent and a specific question |
 | “How SPOCK uses the simulation library” | A direct connection to a decision made in the paper |
-| “Applying the result to your system” | A practical interpretation and advice on reporting your result |
+| “Apply the result to your system” | A practical interpretation and advice on reporting your result |
 | “Sources and code” | Direct links to a relevant paper section and a specific implementation |
 
 Write a **detailed starting guide** for someone using SPOCK for the first time. Demonstrate a real task, explain the physics that makes the steps meaningful and show how to interpret the result. Let the task determine the length.
@@ -29,6 +29,36 @@ Assume introductory mechanics, Kepler’s laws and basic Python. Introduce speci
 - Give an instruction, a variable to change and a result to inspect. For example, “Halve `dt`, keep the integration horizon fixed and predict the change in step count.”
 - Distinguish the paper’s conclusions, your own numerical results and the student’s hypotheses. Name the assumptions behind each conclusion.
 - Keep author instructions in this guide, the README and roadmap. Never put chapter-development status, release plans, build instructions, editorial prompts or instructor directions on published pages. Describe short topic outlines honestly on the guide map.
+
+### Keep one voice across chapters
+
+Write as a researcher working alongside a student. Use **you** for a choice the reader can make and **we** for a calculation you carry out together. Name the authors when reporting a published result. Give the subject of the sentence a job, for example, “The integration stopped after 63 samples.”
+
+- Start with the system and the decision. Give the reader the numbers needed to make a prediction. Avoid a second introduction listing learning objectives.
+- List only the packages used. Follow the order Python, REBOUND with the tested version, NumPy, Matplotlib and ipywidgets. Separate names with middle dots. Keep machine-dependent timings in the experiment.
+- Use an action heading for a procedure and a question heading for an interpretation. Preserve existing section IDs used by browser controls, links and tests. Match the vocabulary on the controls.
+- Ask for one comparison before giving its answer. Use a short **Try it.** blockquote for the action. Explain the result in ordinary prose after the activity. Put units on the control and name the variable held fixed.
+- Answer the opening question with a measured value, state the limit of the inference and name the next measurement. For example, “The two fits have the same period ratio. Only the 90° fit librates during the 2,000 orbits we followed. How rapidly do nearby trajectories separate?”
+- Carry one system between chapters when possible. Restate enough inputs for a reader opening a single notebook. Identify the changed parameter when a new example departs from that system.
+
+### Move from mechanics to a numerical test
+
+Begin with the physical question. Where the Hamiltonian clarifies the mechanism, name the canonical variables, state the approximation and show the derivative or change of variables that produces the working equation. Explain when it fails. Label the axes of a scaled model separately from those of a measured trajectory.
+
+Use a diagram to show the geometry that the equation hides. Tell readers which arrow, contour or direction to follow. Pair it with a limit or invariant they can check in code. In Chapter 5, distinguish a mode from a planet. In Chapter 6, distinguish the small-angle frequency from a measured libration period. In Chapter 7, distinguish the eigenvalues of a constant generator from finite-time stretching along a changing trajectory.
+
+### Make the strength of the evidence clear
+
+Use **inner orbits** for elapsed time divided by the initial inner period. Define the output cadence separately from the timestep. Keep these quantities distinct throughout the narrative.
+
+| Question | Evidence to report |
+| --- | --- |
+| What did the short run show? | Measurement interval, statistic, sampling and missing values |
+| Did an encounter occur? | Event definition, first detection, requested horizon and actual stopping time |
+| Did the numerical test converge? | Quantity compared, resolution, independent method if available and any disagreement |
+| What did the classifier learn? | Feature, prediction horizon, test population, decision threshold and denominator of each rate |
+
+Treat a late change in MEGNO as evidence to investigate. The reference at 2 describes a limiting behavior. A short record alone cannot supply an encounter label. When a result changes with numerical resolution, state which conclusion survives and which remains uncertain. Identify hypothetical sample counts separately from published rates.
 
 ## 3. Assemble the notebook
 
@@ -187,14 +217,30 @@ Use a JavaScript control when students benefit from changing a parameter repeate
 
 1. Ask students to predict a response before they move the control.
 2. Give controls units, an initial value, a useful range and a way to restore the reference case. Provide exact presets when a slider cannot resolve a critical boundary.
-3. Keep scripts and styles in `_static/` and register them in the root `_config.yml`. Scope selectors to the activity. Exit quietly on unrelated pages. Check the rendered section ID after renaming a heading.
+3. Keep book assets in `_static/`. For generated activities, maintain the source template and regeneration script in `scripts/`, use a chapter-specific marker in Markdown and register the embedding extension from `_ext/` in the root `_config.yml`. Scope selectors to the activity. Exit quietly on unrelated pages. Check the rendered section ID after renaming a heading.
 4. Support keyboard operation, readable labels and narrow screens. Report numerical results in text. Keep the browser activity usable without a Python kernel.
 5. Provide a Python equivalent with matching defaults and a saved result. Tell students whether changing a browser control affects notebook state.
 6. Compare both implementations at the default and boundary values. For [the horizon activity](_static/horizon.js), run C survives through 40,000,000 orbits and becomes unknown at 40,000,001. A change to the example records must reach both implementations.
 
+### Audit the page for duplication
+
+Use one visible representation for each teaching task. Keep a conceptual diagram visible when it explains a different relationship from the interactive. If a static output shows the same data and question as a browser control, retain it in an output dropdown. Keep the Python controls in their own source dropdown and omit the live widget output in the compiled book. Section 6 gives the exact tags. Retain useful outputs in standalone notebooks.
+
+For saved trajectories, recompute summary statistics from the selected prefix. An incomplete window gets a missing result. Never use samples after a detected encounter. Reveal the independent outcome separately and close it when the reader changes the case or interval. For an activity based on published rates, show the chosen operating point, population and denominators. A table works well for comparing exact counts.
+
+### Optional videos
+ 
+Use the Chapter 6 example for a video with multiple excerpts. Keep a single expandable player per video, store the clip boundaries in `_ext/videos.json` and add direct notebook links under the marker. Update [the video index](Video_audit.md) when the selection changes.
+
+Recommend a video only when it adds a useful view of the current calculation. Identify the creator, topic, relevant segment and one specific thing to watch. Follow it with a question about the chapter’s example. Distinguish a demonstration in another physical system from direct evidence for the planetary example.
+
+Keep all calculations and explanations usable without playback. Prefer one optional link at the point of use. For an approved embed, use a responsive player with a descriptive title, no autoplay and a direct link that also works in Colab. Check playback permissions, captions, narrow layouts and the fallback before release. Avoid duplicating an animation or displacing a working activity. Record any unverified timing or playback in the editorial review.
+
 ## 9. Cite the science and the software
 
-Link the source where the idea first appears. Close with a short reading list that identifies what to look for in each source. Use ordinary Markdown links in notebooks so references work in Colab. Maintain [references.bib](references.bib) for book citations. Verify titles, authors, dates, DOIs and figure numbers against the version you use.
+For *Solar System Dynamics*, use a plain-text reference at the point of use. Write **Murray & Dermott (see Chapter 7)** for secular perturbations, **Murray & Dermott (see Chapter 8)** for resonances and **Murray & Dermott (see Chapter 9)** for chaos. These chapter numbers belong to the book. Do not link publisher or purchase pages. Explain the idea in the tutorial so the reader can follow it without the book. Avoid a second citation in the closing list when it adds no information.
+
+For articles and software, link the source where the idea first appears. Close with a short reading list that identifies what to look for in each source. Use ordinary Markdown links in notebooks so references work in Colab. Maintain [references.bib](references.bib) for book citations. Verify titles, authors, dates, DOIs and figure numbers against the version you use.
 
 - Start with [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) and the [supplied manuscript version](https://arxiv.org/abs/2007.06521v2). Identify the relevant figure, table, equation or methods subsection.
 - Cite the primary dynamics and numerical methods literature where used. Explain which result supports the calculation.
@@ -243,10 +289,12 @@ The local book build uses saved outputs. A successful HTML build alone does not 
 - [ ] A student can follow the derivation, predict a result and check it numerically.
 - [ ] Claims distinguish observed inputs, synthetic examples and published results.
 - [ ] The chapter runs from a fresh kernel with no hidden dependencies.
-- [ ] Each plot has readable labels and an interpretation. Only plotting code collapses.
+- [ ] Each plot has readable labels and an interpretation. Only plotting and widget setup code collapses. Repeated static output opens separately.
 - [ ] Prompts remain blockquotes. Tips, notes and cautions render correctly.
 - [ ] The browser activity and Python calculation agree at the tested values.
 - [ ] Headings, chapter numbers, references, navigation and Colab links work.
+- [ ] Read the opening, activity prompts and closing alongside the adjacent chapters. Check names, units, cross-references and the handoff to the next question.
+- [ ] Optional media has a specific purpose. Book references follow Section 9.
 - [ ] The local HTML build passes with warnings treated as errors.
 - [ ] Record any untested live services or unresolved issues in the handoff.
 
