@@ -1,6 +1,6 @@
 # Guide map
 
-Start with **Chapter 1** to interpret survival labels and **Chapter 2** to budget a survey. Run the three-planet simulation in **Chapter 3** to measure your own timing. Explore the effect of spacing and orbital phase in **Chapter 4**. Measure eccentricity exchange in **Chapter 5**. Chapters 6–16 are short topic outlines. Use them to identify the next question relevant to your system.
+Start with **Chapter 1** to interpret survival labels and **Chapter 2** to budget a survey. Run the three-planet simulation in **Chapter 3** to measure your own timing. Explore the effect of spacing and orbital phase in **Chapter 4**. Measure eccentricity exchange in **Chapter 5**. Test for 3:2 libration in **Chapter 6**. Chapters 7–16 are short topic outlines. Use them to identify the next question relevant to your system.
 
 ## I · The planetary stability problem
 

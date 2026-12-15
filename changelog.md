@@ -2,6 +2,12 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.2.2 — Chapter 6 — Mean-motion resonances
+
+*2026-12-14*
+
+Explore 24 REBOUND trajectories near 3:2. Compare critical angles, mean conjunctions and sampled distances at fixed period ratio. Two finer integrations check the phase comparison. The notebook and offline activity share the same cases and windows.
+
  
 ## v0.2.1 — Chapter 5 — Secular dynamics and eccentricity exchange
 

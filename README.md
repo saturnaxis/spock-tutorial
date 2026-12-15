@@ -1,11 +1,11 @@
 # Planetary Stability with Machine Learning
-### From Celestial Mechanics to SPOCK · v0.2.1
+### From Celestial Mechanics to SPOCK · v0.2.2
 
 A practical starting guide for first-year graduate students exploring [Tamayo et al. (2020)](https://arxiv.org/abs/2007.06521v2). How can ten measurements from a short integration help predict survival over a billion orbits?
 
 [Overview](home.md) · [Orbital clocks notebook](Preamble/flight-check.ipynb) · [Guide map](Preamble/map.md) · [Development roadmap](ROADMAP.md) · [Changelog](changelog.md) · [Chapter style guide](Style_guide.md) · [Unit 2 development map](Unit_2_development_map.md)
 
-[Chapter 1](book/Chapter_1/predicting-stability.ipynb), [Chapter 2](book/Chapter_2/computational-cost.ipynb), [Chapter 3](book/Chapter_3/rebound.ipynb), [Chapter 4](book/Chapter_4/planet-packing.ipynb), [Chapter 5](book/Chapter_5/secular-dynamics.ipynb) and the Orbital clocks preamble are ready to run. Chapters 6–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
+[Chapter 1](book/Chapter_1/predicting-stability.ipynb), [Chapter 2](book/Chapter_2/computational-cost.ipynb), [Chapter 3](book/Chapter_3/rebound.ipynb), [Chapter 4](book/Chapter_4/planet-packing.ipynb), [Chapter 5](book/Chapter_5/secular-dynamics.ipynb), [Chapter 6](book/Chapter_6/mean-motion-resonances.ipynb) and the Orbital clocks preamble are ready to run. Chapters 7–16 remain outlines. The original [SPOCK software](https://github.com/dtamayo/spock) remains a separate project.
 
 ## Publish the preview
 
@@ -17,7 +17,7 @@ A practical starting guide for first-year graduate students exploring [Tamayo et
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.2.1"
+git commit -m "Set up Jupyter Book preview v0.2.2"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -57,7 +57,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.2.1 — Short descriptive title
+## v0.2.2 — Short descriptive title
 
 *2026-12-15*
 
@@ -89,3 +89,7 @@ Run `python scripts/packing/regenerate.py` from the repository root with NumPy a
 ## Reproduce Chapter 5
 
 Run `python scripts/secular/regenerate.py` at the repository root to refresh both browser activities from the notebook calculations. Run the notebook to refresh its static plots before rebuilding.
+
+## Reproduce Chapter 6
+
+Run `python scripts/resonance/regenerate.py` at the repository root. The script executes the notebook's marked science cells, including the two finer runs, and embeds the 24 baseline records in the browser activity. The scan uses full-record minimum distances. Angle histories use the selected window at four samples per inner orbit. Run the notebook separately to refresh its static figures.

@@ -6,7 +6,7 @@ The unit follows a researcher deciding how much can be inferred from a compact s
 
 ## Release sequence
  
-Chapter 4 ships in v0.2.0. Chapter 5 follows in v0.2.1. Chapter 6 is next.
+Chapter 4 ships in v0.2.0. Chapter 5 follows in v0.2.1. Chapter 6 follows in v0.2.2. Chapter 7 is next.
 
 | Planned tag | Standalone chapter | What the reader can take away |
 | --- | --- | --- |
