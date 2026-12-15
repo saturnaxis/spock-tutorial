@@ -80,3 +80,11 @@ html article .admonition.watch-video > :not(.admonition-title) {
 #horizon-lab button[aria-pressed=true]{background:#006966;color:white;border-color:#006966}
 #horizon-lab .summary {background:#00857813;padding:.65rem .8rem;border-left:3px solid #008579;border-top:none;border-radius:0 7px 7px 0}
 #horizon-lab :focus-visible {outline:3px solid #9872d3;outline-offset:2px}
+
+/* Keep room for the book title and navigation on smaller screens. */
+.bd-sidebar-primary .navbar-brand.logo img {
+    width: 112px;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}

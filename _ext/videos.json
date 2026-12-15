@@ -56,5 +56,21 @@
     "title": "Toward a Theory of How Chaos Drives Dynamical Instabilities and Shapes Compact Exoplanet Systems",
     "author": "Daniel Tamayo · University of Arizona TAP",
     "clips": []
+  },
+  "azjtZpI6TJg": {
+    "title": "Importance sampling and rare events",
+    "author": "Charlotte Moser",
+    "clips": []
+  },
+  "7_XK7mGMm1E": {
+    "title": "Introduction to survival data and censoring",
+    "author": "Stanford Online",
+    "clips": [
+      {
+        "label": "Survival analysis",
+        "start": 168,
+        "end": 810
+      }
+    ]
   }
 }

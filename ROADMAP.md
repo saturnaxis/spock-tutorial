@@ -12,6 +12,16 @@ Each unit owns one minor version. Each completed chapter gets its own release wi
 | v1.0.0 | Reviewed guide | Verified environments and Zenodo release |
 
 ## Current unit
+ 
+Unit III starts with sample design. Chapter 9 attaches integration outcomes to the saved system identifiers.
+
+| Release | Chapter |
+| --- | --- |
+| v0.3.0 | 8 · [Designing a training population](book/Chapter_8/training-population.ipynb) · complete |
+| v0.3.1 | 9 · [Building a library of labeled integrations](book/Chapter_9/stability-labels.ipynb) · complete |
+| v0.3.2 | Chapters 8–9 · Sampling, family splits, encounter detection, survival estimation and measured survey costs · complete |
+
+## Unit II
 
 See the [Unit 2 development map](Unit_2_development_map.md) for experiments, proposed interactives, scientific references and chapter-level validation.
 
@@ -36,7 +46,7 @@ Before 1.0.0, verify author names, ORCIDs, reuse permissions, licenses and scien
 
 ## Release checklist for every iteration
 
-Push the complete version and its changelog together. See the [release workflow instructions](README.md#automatic-github-releases).
+Push the complete version and its changelog together. See the [release workflow instructions](MAINTAINERS.md#automatic-github-releases).
 
 1. Prepend a descriptive version heading, italicized date and one-paragraph summary to [changelog.md](changelog.md) before distributing the update. Summarize what changed, any fixes, and actions readers or maintainers need to take. Keep earlier entries intact.
 2. For a numbered release, match the version in the changelog, README, home.md and CITATION.cff. Record unversioned changes under an Unreleased heading until the next release.

@@ -136,6 +136,16 @@ Order planets outward at the initial epoch. State the reference frame, angle con
 - Identify synthetic examples before displaying them. A reduced classroom horizon changes the target. State what a student-built classifier predicts and which population it was tested on.
 - Keep future outcomes out of input features. Separate related configurations when splitting training and evaluation data. Explain the difference between a classification score, a calibrated probability and a measured lifetime.
 
+### Designing a simulation library
+
+Name the target population and the distribution used to draw systems. List the variable that is uniform, its bounds and units, any correlations and any rejection criteria. Derive the effect of changing coordinates. Show the expected coverage alongside a seeded realization and give the denominator. A sampling window around a commensurability has no dynamical meaning until an orbital test establishes one.
+
+Separate the published experiment from the reduced example. State which parts can be reproduced with the saved records. Include stable system and family identifiers, sampling provenance, units, epoch and coordinate convention. Keep related realizations in the same partition. Exclude identifiers, design choices, split flags and outcomes from physical feature columns. Test a round trip from a saved row to the physical inputs. Keep systems without integrations unlabeled.
+
+For activities that compare samples, hold the underlying random numbers fixed when varying one assumption. Give the browser and notebook the same draws, show how to regenerate them, and test both the smallest and largest sample. A coverage map and a survival map answer different questions. Name what the colors measure.
+
+Keep the README focused on the reader’s first experiment, chapter choices, local setup and saved data. Put deployment and release procedures in MAINTAINERS.md. For labeled runs, state the detector, time unit, deadline convention, policy for failures and the number of comparable systems. Compare matched identifiers when testing numerical sensitivity. Keep synthetic boundary tests and compact demonstrations separate from the survey.
+
 ## 6. Write readable, reusable Python
 
 **Do not impose an 80-column limit.** Allow variable definitions, function signatures and calls to use the available width. Keep a coherent expression on one line when it reads naturally. If it becomes difficult to scan, name an intermediate result or break at a logical boundary. Inspect the expanded cell in the book.
@@ -213,7 +223,7 @@ Follow the figure with a Markdown interpretation. For this example, doubling the
 
 ## 8. Add interactivity when it teaches a relationship
 
-Use the shared `_static/lab-ui.css` and `_static/lab-ui.js` for embedded browser activities. Keep Reset in the heading. Pair numerical sliders with a visible value and units. Use a checkbox for a single switch, labeled radio buttons for a few alternatives and a select menu for a longer list. Preserve visible keyboard focus.
+Use the shared `scripts/labs/lab-ui.css` and `scripts/labs/lab-ui.js` for embedded browser activities. Keep iframe-only scripts and styles under `scripts/labs` and copy them to the HTML output at build time so Jupyter Book does not load them on every chapter page. Keep Reset in the heading. Pair numerical sliders with a visible value and units. Use a checkbox for a single switch, labeled radio buttons for a few alternatives and a select menu for a longer list. Preserve visible keyboard focus.
 
 Give related plots equal space and stack them on narrow screens. Use a common scale for direct comparisons and explain partial units. Verify the embedded layout at phone and desktop widths, including after a reset or a change in output height.
 
@@ -225,6 +235,8 @@ Use a JavaScript control when students benefit from changing a parameter repeate
 4. Support keyboard operation, readable labels and narrow screens. Report numerical results in text. Keep the browser activity usable without a Python kernel.
 5. Provide a Python equivalent with matching defaults and a saved result. Tell students whether changing a browser control affects notebook state.
 6. Compare both implementations at the default and boundary values. For [the horizon activity](_static/horizon.js), run C survives through 40,000,000 orbits and becomes unknown at 40,000,001. A change to the example records must reach both implementations.
+
+For incomplete observations, distinguish observed events, assigned follow-up limits and numerical failures. Label synthetic populations, identify the risk set and mark unsupported estimates explicitly. A planner based on repeated measurements must report the number of independent inputs and identify the cost assumptions.
 
 ### Audit the page for duplication
 

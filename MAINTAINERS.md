@@ -1,0 +1,108 @@
+# Maintaining the tutorial
+
+## Publish the preview
+
+1. Create an empty public GitHub repository. Extract the ZIP and open the folder containing README.md and _config.yml. Keep the hidden .github directory.
+2. In that directory run the commands below, replacing OWNER and REPO.
+3. Under **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. If the first deployment ran before Pages was enabled, rerun **Check and publish book** under Actions.
+4. Open the deployment URL. Select **Orbital clocks → rocket icon → Colab** and run all cells. Expect approximately 274 years, 27.4 million years and a ratio of 100,000.
+
+```bash
+git init -b main
+git add .
+git commit -m "Set up Jupyter Book preview v0.3.2"
+git remote add origin https://github.com/OWNER/REPO.git
+git push -u origin main
+```
+
+GitHub Actions configures launch links for your repository on main. Pull requests build without publishing. This edition uses the classic Sphinx Book Theme and requires no Node.js or Jupyter Book 2.
+
+## Preview with an existing Jupyter Book 1.0.4 installation
+
+Activate your usual book environment. From this directory run
+
+```bash
+jupyter-book --version
+jupyter-book build . --all
+```
+
+Open [the generated homepage](_build/html/index.html) locally. To change the default saturnaxis/spock-tutorial URL, run `python scripts/configure.py OWNER/REPO` with your actual public repository name, then rebuild. The notebook must exist on main for Colab to load it.
+
+## Optional isolated environment
+
+From this folder, run
+
+```bash
+conda env create -f environment.yml
+conda activate spock-classic
+jupyter-book build . --all
+conda deactivate
+```
+
+This creates a separate Python 3.12 environment with seven pinned book components. The build displays saved notebook outputs. To update them, run all cells in JupyterLab, save, and rebuild. GitHub refreshes notebook outputs in its temporary checkout and checks the HTML build with warnings treated as errors. The archived notebook remains runnable independently in Colab.
+
+## Before release
+
+Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses for the text and code. The preview has no DOI. See [citation guidance](Preamble/cite.md).
+
+## Automatic GitHub releases
+
+Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
+
+```markdown
+## v0.3.2 — Short descriptive title
+
+*2026-12-15*
+
+Summarize the main change and its impact on readers.
+
+### Changed
+
+- Describe the change here.
+```
+
+Use the actual version and date. The workflow creates the tag at the checked commit and publishes a GitHub release with the text up to the next level-two heading. GitHub supplies source archives. Existing releases stay unchanged. A tag without a release stops the job for review. No earlier versions are backfilled.
+
+Use a top heading of `## Unreleased` while uploading work in stages. Replace it with the numbered heading on the final push. Pull requests never publish. To retry, run **Check and publish book** on main from Actions. Only the release job requests contents write access through GitHub's built-in token. Pages and releases run independently after checks pass.
+
+## Interactive scaling experiments
+
+Run the normal root build. The local Sphinx extension writes five standalone pages under `_build/html/_static/scaling/` and embeds them in Chapter 2. The activities work without a kernel, including in a locally extracted HTML preview. No Node.js build step is needed. Use a clean build after changing activity placement.
+
+For Python controls, install the requirements in your notebook environment and run Chapter 2 in Jupyter or Colab with widgets enabled. The sliders call Python functions and require a running kernel. The automated notebook check sets `SPOCK_STATIC_BUILD=1` to leave widget displays out of the static outputs. The HTML generator runs separately from notebook execution.
+
+## Chapter 3 trajectory data
+
+Install the requirements for REBOUND 4.4.10. From the repository root run `python scripts/rebound_data/regenerate.py` after editing the example's initial conditions or numerical methods. It executes the trusted notebook cells with `trajectory_source` metadata and writes the two JSON records used in the static build. Commit those records with the notebook. The browser selects saved samples. Colab computes new samples from the code cells.
+
+## Reproduce the Chapter 4 survey
+
+Run `python scripts/packing/regenerate.py` from the repository root with NumPy and REBOUND 4.4.10 installed. It executes the notebook cells marked `packing_source` and writes the 36 survey runs and 12 timestep checks to `scripts/packing/records.json`. It also verifies the four encounter times and pairs at Δ = 3 and saves star-relative trajectories in `scripts/packing/replay.json`. If you change the experiment, rerun and save the notebook with `SPOCK_STATIC_BUILD=1` for static figures, then rebuild the book. The HTML activities use the saved records without a kernel.
+
+## Reproduce Chapter 5
+
+Run `python scripts/secular/regenerate.py` at the repository root to refresh both browser activities from the notebook calculations. Run the notebook to refresh its static plots before rebuilding.
+
+## Reproduce Chapter 6
+
+Run `python scripts/resonance/regenerate.py` at the repository root. The script executes the notebook's marked science cells, including the two finer runs, and embeds the 24 baseline records in the browser activity. The scan uses full-record minimum distances. Angle histories use the selected window at four samples per inner orbit. Run the notebook separately to refresh its static figures.
+
+## Reproduce Chapter 7
+
+Run `python scripts/chaos/regenerate.py` in the repository root to rebuild the five baseline histories, independent outcomes, nine-shadow comparison and classifier activity from the notebook. Re-execute the notebook for the timestep, seed, shadow and IAS15 comparisons. Rebuild the book afterward. Expect chaotic encounter times to depend on floating-point arithmetic. Record the platform and REBOUND version when comparing results.
+
+The [video index](Video_audit.md) lists the nine inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
+
+## Reproduce Chapter 8
+
+Run [Designing a training population](book/Chapter_8/training-population.ipynb) in a writable folder. The notebook writes `initial-conditions-s2020.jsonl` with 100 families and 200 systems and checks their periods in REBOUND. Save that file for Chapter 9. The two designs share family identifiers. No stability outcomes have been assigned.
+
+Run `python scripts/population/regenerate.py` at the repository root to rebuild the browser arrays from the notebook’s setup and sampler. The book ships with the first 1,000 ratio pairs per design. The first 100 per design match the default notebook export. Rebuild the book after changing the sampler. The release used NumPy 2.3.5 and REBOUND 4.4.10.
+
+## Reproduce Chapter 9
+
+Run [Chapter 9](book/Chapter_9/stability-labels.ipynb) with REBOUND 4.4.10, Python 3.12 and NumPy 2.3.5. Compare the output folder `library-s2020` with [the four reference files](data/library-s2020). The HTML build reads the compact inputs and outcomes from that reference folder. Review event times, family IDs and changed labels before replacing the reference files together. Keep the demo inputs in increasing ID order and the six phases per ratio in ascending order. On different hardware, late chaotic events can shift. Review the chapter text and browser defaults after a change. Keep the Orbital Vulcan assets in `_static`. The book title and additional icon links are set by `_ext/book_icons.py`.
+
+## Unit III browser checks
+
+The classic build uses `_ext/unit3_labs.py` to export the archived durations and embed the activities in `_static/unit3.html`. Browser calculations live in `scripts/labs/unit3.js`. The two access points for the measured planner share one implementation. The new sampling and survival examples use the same deterministic sequence in Python and JavaScript. Keep the stream parameters, horizon boundaries and normalization identical. At the defaults expect 30 split families, 38 unknown synthetic outcomes and 240 budgeted runs. Compare against the live notebook after changing a default.

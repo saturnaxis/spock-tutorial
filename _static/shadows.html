@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:14px;background:#f0f6f7;color:#12374a;font:15px/1.4 system-ui}header{display:flex;gap:10px;align-items:end;flex-wrap:wrap}select,button{display:block;font:inherit;border:1px solid #91acb2;background:white;color:inherit;padding:6px 10px;border-radius:5px}button{cursor:pointer;background:#173e52;color:white}canvas{background:white;width:100%;height:230px;border-radius:6px;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #bed1d5}td:first-child,th:first-child{text-align:left}p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:#006866;padding:6px 0}
 </style>
-<link rel="stylesheet" href="lab-ui.css"><body class="compact"><header class="lab-head"><h2>7.2 · Compare encounter deadlines</h2></header><header><label>Deadline · <output id="show"></output> orbits<br><input type="range" min="0" max="4000" step="25" id="deadline"></label><label>Phase offset × 10⁻¹⁰ rad<select id="offset"></select></label><button id="reset">Reset</button></header>
+<link rel="stylesheet" href="labs/lab-ui.css"><body class="compact"><header class="lab-head"><h2>7.2 · Compare encounter deadlines</h2></header><header><label>Deadline · <output id="show"></output> orbits<br><input type="range" min="0" max="4000" step="25" id="deadline"></label><label>Phase offset × 10⁻¹⁰ rad<select id="offset"></select></label><button id="reset">Reset</button></header>
 <p>Orange = encounter by deadline · Teal = later · Rings = selected pair</p>
 <canvas aria-label="Encounter times of nine neighboring systems for three integrator settings"></canvas>
 <table><thead><tr><th>Method</th><th>Events</th><th>Baseline</th><th>Shadow</th></tr></thead><tbody></tbody></table>
@@ -40,4 +40,4 @@ function draw(){
 }
 function reset(){el('deadline').value=1000;el('offset').value=1;draw()}
 document.oninput=draw;window.onresize=draw;el('reset').onclick=reset;reset()
-</script><script src="lab-ui.js"></script></body></html>
+</script><script src="labs/lab-ui.js"></script></body></html>

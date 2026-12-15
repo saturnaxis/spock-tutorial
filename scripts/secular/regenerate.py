@@ -13,7 +13,7 @@ def series(z):
     return [abs(x).round(7).tolist() for x in (z[:,0],z[:,1],z[:,1]-z[:,0],(9*z[:,0]+15*z[:,1])/24)]
 data=[[series(d[k]) for k in keys] for keys in ['bc','ef']]
 def page(key,controls,script):
-    Path('_static/'+key+'.html').write_text('''<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><link rel="stylesheet" href="lab-ui.css"><body class="compact"><header class="lab-head"><h2 id="labtitle"></h2><button id="reset">Reset</button></header><header>'''+controls+'''</header><p id="readout" aria-live="polite"></p><canvas width="1280" height="660"></canvas><script>
+    Path('_static/'+key+'.html').write_text('''<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><link rel="stylesheet" href="labs/lab-ui.css"><body class="compact"><header class="lab-head"><h2 id="labtitle"></h2><button id="reset">Reset</button></header><header>'''+controls+'''</header><p id="readout" aria-live="polite"></p><canvas width="1280" height="660"></canvas><script>
 const ctx=document.querySelector('canvas').getContext('2d'),el=id=>document.getElementById(id)
 ctx.scale(2,2);ctx.font="16px system-ui"
 function line(x,y,u,v,color,w=2){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
@@ -31,7 +31,7 @@ el("reset").onclick=()=>{
   else{el("window").value=10000;el("system").selectedIndex=0;el("q").selectedIndex=0}
   refresh()
 }
-document.oninput=refresh;refresh()</script><script src="lab-ui.js"></script></body>''')
+document.oninput=refresh;refresh()</script><script src="labs/lab-ui.js"></script></body>''')
 page('angle','<label>Periapse angle · <output id="limit"></output> <input id="angle" type="range" min="0" max="180" value="110"></label>',"""
 function draw(){
 let a=+el('angle').value,t=a*Math.PI/180,x=125*Math.cos(t),y=-125*Math.sin(t),u=(450+15*x)/24,v=15*y/24

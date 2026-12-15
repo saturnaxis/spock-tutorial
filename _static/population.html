@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sampling planetary systems</title>
+<link rel="stylesheet" href="labs/lab-ui.css">
+<style>
+#layers{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+#layers label{display:flex;align-items:center;gap:6px;font-size:14px;min-height:32px;cursor:pointer}
+#maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:610px){#maps{grid-template-columns:1fr}}
+figure{margin:14px 0 0;background:white;border:1px solid #dae4ec;border-radius:10px;padding:10px;text-align:center}
+canvas{width:100%;aspect-ratio:1;display:block}
+fieldset{margin:12px 0 0;padding:0;border:none}
+legend{margin-bottom:6px}
+#track{background:#006b70;height:21px;border-radius:5px;overflow:hidden;margin:14px 0 6px}
+#miss{background:#bd491b;height:100%}
+#legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{font-size:14px}
+</style>
+<body class="compact">
+<div class="lab-head"><h2></h2><button id="reset">Reset</button></div>
+<form>
+<div id="controls">
+<label>Systems per sample <output for="n"></output><input id="n" type="range" min="10" max="1000" step="10" value="100" aria-label="Systems per sample"></label>
+<label>Half-width <output for="w"></output><input id="w" type="range" min="1" max="20" value="1" aria-label="Half-width in period ratio"></label>
+</div>
+<fieldset><legend>Required near 3:2</legend><div class="segments">
+<label><input type="radio" name="pairs" value="1" checked><span>Inner pair</span></label>
+<label><input type="radio" name="pairs" value="2"><span>Both pairs</span></label>
+</div></fieldset></form>
+<section><div id="track"><div id="miss"></div></div><div id="legend"></div></section>
+<div id="maps"></div>
+<div id="readout" aria-live="polite"></div>
+<script src="labs/population-data.js"></script><script src="labs/population.js"></script><script src="labs/lab-ui.js"></script>
+</body></html>

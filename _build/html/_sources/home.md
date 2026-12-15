@@ -1,7 +1,7 @@
 # Planetary Stability with Machine Learning
 
 *From celestial mechanics to SPOCK*  
-**A practical starting guide · v0.2.9**
+**A practical starting guide · v0.3.2**
 
 Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?
 
@@ -31,4 +31,6 @@ The simulation library lets many researchers reuse the computational work of ass
 6. [Predict eccentricity exchange](book/Chapter_5/secular-dynamics.ipynb) and compare the predicted period with direct integrations.
 7. [Test for resonance](book/Chapter_6/mean-motion-resonances.ipynb) by comparing two orbits with the same period ratio and different initial phases.
 8. [Measure the growth of nearby orbits](book/Chapter_7/chaos.ipynb) and check which encounter forecasts survive a change in numerical method.
-9. Use the [guide map](Preamble/map.md) to find a topic or [open the source code](Preamble/cite.md) to trace the calculation.
+9. [Design a training population](book/Chapter_8/training-population.ipynb) and measure how often a survey misses the 3:2 commensurability.
+10. [Build a labeled library](book/Chapter_9/stability-labels.ipynb) and compare individual encounter outcomes after halving the timestep.
+11. Use the [guide map](Preamble/map.md) to find a topic or [open the source code](Preamble/cite.md) to trace the calculation.

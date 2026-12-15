@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:14px;background:#f0f6f7;color:#12374a;font:15px/1.4 system-ui}header{display:flex;gap:10px;align-items:end;flex-wrap:wrap}select,button{display:block;font:inherit;border:1px solid #91acb2;background:white;color:inherit;padding:6px 10px;border-radius:5px}button{cursor:pointer;background:#173e52;color:white}canvas{background:white;width:100%;height:230px;border-radius:6px;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #bed1d5}td:first-child,th:first-child{text-align:left}p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:#006866;padding:6px 0}
 </style>
-<link rel="stylesheet" href="lab-ui.css"><body class="compact"><header class="lab-head"><h2>7.1 · Measure a short trajectory</h2></header><header><label>System or ratio<select id="case"></select></label><label>Window (inner orbits)<select id="span"><option>200</option><option>500</option><option>1000</option><option>2000</option><option>4000</option></select></label><button id="reset">Reset</button></header>
+<link rel="stylesheet" href="labs/lab-ui.css"><body class="compact"><header class="lab-head"><h2>7.1 · Measure a short trajectory</h2></header><header><label>System or ratio<select id="case"></select></label><label>Window (inner orbits)<select id="span"><option>200</option><option>500</option><option>1000</option><option>2000</option><option>4000</option></select></label><button id="reset">Reset</button></header>
 <canvas aria-label="Time-averaged MEGNO against elapsed inner orbits"></canvas>
 <p id="info" aria-live="polite"></p>
 <table><thead><tr><th>Orbits</th><th>Late median</th><th>Scatter</th></tr></thead><tbody></tbody></table>
@@ -44,4 +44,4 @@ function draw(){
 function change(){document.querySelector('details').open=false;draw()}
 function reset(){el('case').selectedIndex=1;el('span').value='1000';change()}
 document.querySelector('details').ontoggle=size;window.onresize=draw;document.onchange=change;el('reset').onclick=reset;reset()
-</script><script src="lab-ui.js"></script></body></html>
+</script><script src="labs/lab-ui.js"></script></body></html>

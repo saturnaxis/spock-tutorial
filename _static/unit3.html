@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation library experiments</title><link rel="stylesheet" href="labs/lab-ui.css">
+<style>
+#charts{margin-top:12px;display:grid;gap:10px}
+#charts.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+article{border:1px solid #dbe5eb;background:white;border-radius:9px;padding:10px;min-width:0}
+article svg{max-width:610px}
+#charts.grid article{text-align:center}
+#charts.grid svg{max-width:380px}
+#charts strong{display:block;font-size:1.15rem;color:#006466}
+.row{display:grid;grid-template-columns:minmax(106px,auto) 1fr 55px;align-items:center;gap:8px;font-size:14px;margin:10px 0}
+.track{height:14px;background:#e6edf2;border-radius:3px;overflow:hidden}
+.track div{height:100%}
+#charts.stats{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+#charts.stats article{font-size:14px}
+#charts.stats article:last-child{grid-column:1/-1}
+#charts.flyby{grid-template-columns:repeat(3,minmax(0,1fr))}
+#charts.planner{grid-template-columns:repeat(2,minmax(0,1fr))}
+#charts.planner article:nth-child(5){grid-column:1/-1}
+#charts.flyby article:not(:last-child){text-align:center}
+#charts.flyby svg{max-width:480px}
+@media(max-width:410px){#charts.flyby{gap:4px}#charts.flyby article{padding:6px 2px;font-size:13px}}
+@media(min-width:810px){#charts.planner{grid-template-columns:repeat(5,minmax(0,1fr))}#charts.planner article:nth-child(5){grid-column:auto}}
+#buttons:empty{display:none}
+@media(min-width:760px){#controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<body class="compact"><div class="lab-head"><h2></h2><button id="reset">Reset</button></div>
+<form id="controls"></form><div id="buttons"></div>
+<div id="charts"></div><div id="readout" aria-live="polite"></div><div id="key"></div>
+<script src="labs/durations.js"></script><script src="labs/unit3.js"></script><script src="labs/lab-ui.js"></script></body></html>

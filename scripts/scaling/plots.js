@@ -122,3 +122,9 @@ function draw(){
 }
 $("controls").addEventListener("input",draw);
 draw();
+if(lab.key==="budget"){
+    const switchMode=document.createElement("button");
+    switchMode.textContent="Use Chapter 9 stopping times";
+    switchMode.onclick=()=>location.replace("../unit3.html?planner&from=budget");
+    $("buttons").append(switchMode);
+}

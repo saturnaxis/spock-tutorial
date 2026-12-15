@@ -7,6 +7,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" sizes="32x32" href="_static/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="_static/apple-touch-icon.png">
 
     <title>Planetary Stability with Machine Learning &#8212; Planetary Stability with Machine Learning</title>
   
@@ -35,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=2d32d046" />
+    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=30603592" />
     <link rel="stylesheet" type="text/css" href="_static/lab-ui.css?v=7bfab1e6" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
@@ -64,6 +66,7 @@
     <script src="_static/lab-size.js?v=dd01580f"></script>
     <script src="_static/lab-ui.js?v=9070b966"></script>
     <script src="_static/lesson-video.js?v=95232293"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Getting started" href="Preamble/start.html" />
@@ -154,6 +157,14 @@
   
   
   
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt=""/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt=""/>`);</script>
   
   
     <p class="title logo__title">Planetary Stability with Machine Learning</p>
@@ -428,7 +439,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>A practical starting guide · v0.2.9</strong></p>
+<strong>A practical starting guide · v0.3.2</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
 <p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="Preamble/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
 <div class="admonition note">
@@ -469,6 +480,8 @@ document.write(`
 <li><p><a class="reference internal" href="book/Chapter_5/secular-dynamics.html"><span class="std std-doc">Predict eccentricity exchange</span></a> and compare the predicted period with direct integrations.</p></li>
 <li><p><a class="reference internal" href="book/Chapter_6/mean-motion-resonances.html"><span class="std std-doc">Test for resonance</span></a> by comparing two orbits with the same period ratio and different initial phases.</p></li>
 <li><p><a class="reference internal" href="book/Chapter_7/chaos.html"><span class="std std-doc">Measure the growth of nearby orbits</span></a> and check which encounter forecasts survive a change in numerical method.</p></li>
+<li><p><a class="reference internal" href="book/Chapter_8/training-population.html"><span class="std std-doc">Design a training population</span></a> and measure how often a survey misses the 3:2 commensurability.</p></li>
+<li><p><a class="reference internal" href="book/Chapter_9/stability-labels.html"><span class="std std-doc">Build a labeled library</span></a> and compare individual encounter outcomes after halving the timestep.</p></li>
 <li><p>Use the <a class="reference internal" href="Preamble/map.html"><span class="std std-doc">guide map</span></a> to find a topic or <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">open the source code</span></a> to trace the calculation.</p></li>
 </ol>
 </section>

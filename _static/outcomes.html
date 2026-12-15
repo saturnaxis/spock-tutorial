@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encounter records</title>
+<link rel="stylesheet" href="labs/lab-ui.css">
+<style>
+canvas{width:100%;height:280px}
+table{border-collapse:collapse;width:100%;text-align:center}
+td,th{padding:8px;border-bottom:1px solid #d8e3e9}
+th{color:#173349}
+.changed{background:#fff0dc;color:#873508;font-weight:650}
+#controls label select{display:block;width:100%;margin-top:4px}
+#notes{margin:10px 0 0;font-size:14px}
+#quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+@media(max-width:410px){#quick:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}}
+</style>
+<body class="compact">
+<header class="lab-head"><h2></h2><button id="reset">Reset</button></header>
+<form>
+<div id="controls">
+<label>Horizon (inner orbits)<output for="h"></output><input id="h" type="range" aria-label="Horizon in inner orbits" min="1" max="501" value="100"></label>
+<fieldset><legend>Steps per orbit</legend><div class="segments">
+<label><input type="radio" name="steps" value="50" checked><span>50</span></label>
+<label><input type="radio" name="steps" value="100"><span>100</span></label>
+</div></fieldset>
+<label id="choose">Adjacent period ratio<select id="ratio"><option>1.06</option><option>1.08</option><option>1.10</option><option selected>1.12</option></select></label>
+</div></form>
+<div id="quick"></div>
+<div id="readout" aria-live="polite"></div>
+<canvas role="img" aria-label="Surviving fraction at each whole inner orbit through orbit 500"></canvas>
+<table><thead><tr><th>Phase</th><th>50 steps/orbit</th><th>100 steps/orbit</th></tr></thead><tbody></tbody></table>
+<p id="notes"></p>
+<script src="labs/outcomes-data.js"></script><script src="labs/outcomes.js"></script><script src="labs/lab-ui.js"></script>
+</body></html>

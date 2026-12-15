@@ -2,6 +2,24 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.3.2 — Sampling and survival experiments
+
+*2026-12-15*
+
+Explore how the sampling coordinate affects a survey, keep family members together, test encounter detectors and compare survival estimates under incomplete observation. Chapter 8 adds resonance layers to the coverage map. The Chapter 2 survey planner now offers the measured stopping times from Chapter 9. Two Watch videos introduce importance sampling and survival analysis. Rebuild the HTML book for the new controls. The archived integrations are unchanged.
+
+## v0.3.1 — Building a library of labeled integrations
+
+*2026-12-15*
+
+Chapter 9 records the outcomes of 200 survey integrations and compares two timesteps for 24 compact examples. Two interactive figures explore horizon changes and paired outcomes. Run the notebook to create a local copy of the library or open the reference files under data/library-s2020. The README now guides readers through the notebooks and data. Publishing instructions moved to MAINTAINERS.md. The green Orbital Vulcan logo appears in the book navigation. The HTML build includes PNG and ICO favicons and an Apple touch icon. Rebuild the book to apply the new branding.
+
+## v0.3.0 — Designing a training population
+
+*2026-12-15*
+
+Chapter 8 opens Unit III with a survey budget calculator and paired maps of broad and 3:2-focused samples. The notebook saves 200 unlabeled configurations, keeps related systems together and checks all 600 periods in REBOUND. The style guide now covers sampling distributions, family partitions and reproducible initial conditions. Rebuild the book and run Chapter 8 to save the input file for Chapter 9. Shared interactive assets now load only within their frames. No new dependencies are required.
+
 ## v0.2.9 — Interactive controls and orbital gap comparison
 
 *2026-12-15*

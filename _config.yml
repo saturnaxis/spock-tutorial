@@ -1,4 +1,5 @@
 title: Planetary Stability with Machine Learning
+logo: _static/logo.png
 author: Billy Quarles
 copyright: "2026"
 only_build_toc_files: true
@@ -8,6 +9,8 @@ exclude_patterns:
   - .github
   - "**.ipynb_checkpoints"
   - README.md
+  - MAINTAINERS.md
+  - data
   - ROADMAP.md
   - Style_guide.md
   - Video_audit.md
@@ -37,19 +40,25 @@ launch_buttons:
   colab_url: https://colab.research.google.com
   binderhub_url: ""
 html:
+  favicon: _static/favicon.ico
   use_repository_button: true
   use_issues_button: true
   use_edit_page_button: false
   home_page_in_navbar: true
 sphinx:
-  extra_extensions: [callouts, scaling_labs, orbit_labs, packing_labs, resonance_labs, chaos_labs, sphinxcontrib.youtube, video_labs]
+  extra_extensions: [book_icons, lab_assets, callouts, scaling_labs, orbit_labs, packing_labs, resonance_labs, chaos_labs, population_labs, outcome_labs, unit3_labs, sphinxcontrib.youtube, video_labs]
   local_extensions:
+    book_icons: ./_ext/
+    lab_assets: ./_ext/
     callouts: ./_ext/
     scaling_labs: ./_ext/
     orbit_labs: ./_ext/
     packing_labs: ./_ext/
     resonance_labs: ./_ext/
     chaos_labs: ./_ext/
+    population_labs: ./_ext/
+    outcome_labs: ./_ext/
+    unit3_labs: ./_ext/
     video_labs: ./_ext/
   config:
     language: en

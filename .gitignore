@@ -4,3 +4,5 @@ _build/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+/book/Chapter_8/initial-conditions-*.jsonl
+/book/Chapter_9/library-s2020/

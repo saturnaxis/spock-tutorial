@@ -1,6 +1,6 @@
-# Videos in Chapters 3–7
+# Videos in Chapters 3–9
 
-*Editorial record · 15 December 2026 · v0.2.8*
+*Editorial record · 15 December 2026 · v0.3.2*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -13,6 +13,8 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 6 | [The pendulum phase portrait](https://www.youtube.com/watch?v=U4IM7HFzcuY) | Dr. Shane Ross | Libration and rotation · 5:09–6:32 / Saddle and separatrix · 8:02–9:06 |
 | 7 | [Lyapunov exponents and sensitive dependence](https://www.youtube.com/watch?v=22VVVn1zPdM) | Dr. Shane Ross | Stretching and the spectrum · 3:41–5:45 |
 | 7 | [Toward a Theory of How Chaos Drives Dynamical Instabilities and Shapes Compact Exoplanet Systems](https://www.youtube.com/watch?v=on-6cF8DHcw) | Daniel Tamayo · University of Arizona TAP | Full video |
+| 8 | [Importance sampling and rare events](https://www.youtube.com/watch?v=azjtZpI6TJg) | Charlotte Moser | Full video |
+| 9 | [Introduction to survival data and censoring](https://www.youtube.com/watch?v=7_XK7mGMm1E) | Stanford Online | 2:48–13:30 |
 
 ## Maintenance
 
