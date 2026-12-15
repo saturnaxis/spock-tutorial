@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>shadows</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#f0f6f7;color:#12374a;font:15px/1.4 system-ui}header{display:flex;gap:10px;align-items:end;flex-wrap:wrap}select,button{display:block;font:inherit;border:1px solid #91acb2;background:white;color:inherit;padding:6px 10px;border-radius:5px}button{cursor:pointer;background:#173e52;color:white}canvas{background:white;width:100%;height:230px;border-radius:6px;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #bed1d5}td:first-child,th:first-child{text-align:left}p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:#006866;padding:6px 0}
+</style>
+<header><label>Deadline · <output id="show"></output> orbits<br><input type="range" min="0" max="4000" step="25" id="deadline"></label><label>Phase offset × 10⁻¹⁰ rad<select id="offset"></select></label><button id="reset">Reset</button></header>
+<p>Orange = encounter by deadline · Teal = later · Rings = selected pair</p>
+<canvas aria-label="Encounter times of nine neighboring systems for three integrator settings"></canvas>
+<table><thead><tr><th>Method</th><th>Events</th><th>Base</th><th>Shadow</th></tr></thead><tbody></tbody></table>
+<p id="result" aria-live="polite"></p>
+<script>
+const data=DATA_HERE, el=id=>document.getElementById(id),names=['WHFast 128','WHFast 256','IAS15']
+for(let i=-4;i<=4;i++)if(i)el('offset').add(new Option(i>0?'+'+i:i,i))
+function draw(){
+ let h=+el('deadline').value,k=4+(+el('offset').value),canvas=document.querySelector('canvas'),w=canvas.clientWidth
+ canvas.width=w*2;canvas.height=460
+ let c=canvas.getContext('2d'),X=t=>18+t*(w-45)/4000
+ c.scale(2,2);c.font='12px system-ui'
+ el('show').textContent=h
+ c.strokeStyle='#203d54';c.setLineDash([4,3]);c.beginPath();c.moveTo(X(h),4);c.lineTo(X(h),190);c.stroke();c.setLineDash([])
+ let rows='',split=[]
+ data.forEach((ts,i)=>{
+ let y=33+i*62
+ c.fillStyle='#173e52';c.fillText(names[i],6,y-18)
+ let hit=t=>t!==null&&t<=h
+ ts.forEach((t,j)=>{
+ let x=X(t??4000),v=y+3.3*(j-4)+4
+ c.fillStyle=hit(t)?'#ad490c':'#007573'
+ c.beginPath();if(t===null){c.moveTo(x,v-4);c.lineTo(x+5,v);c.lineTo(x,v+4)}else c.arc(x,v,3,0,2*Math.PI);c.fill()
+ if(j===4||j===k){c.beginPath();c.arc(x,v,6,0,2*Math.PI);c.stroke()}
+ })
+ if(hit(ts[4])!==hit(ts[k]))split.push(names[i])
+ rows+='<tr><td>'+names[i]+'</td><td>'+ts.filter(hit).length+'/9</td><td>'+Number(!hit(ts[4]))+'</td><td>'+Number(!hit(ts[k]))+'</td></tr>'
+ })
+ c.fillStyle='#173e52';c.textAlign='center'
+ for(let i=0;i<=4000;i+=1000)c.fillText(i,X(i),202)
+ c.fillText('First detection (inner orbits)',w/2,222)
+ document.querySelector('tbody').innerHTML=rows
+ el('result').textContent='1 = survived through deadline · 0 = encounter. '+(split.length?'Labels differ for '+split.join(', ')+'.':'Both labels agree within each method.')
+ parent.postMessage({kind:'scaling-height',height:document.body.offsetHeight},'*')
+}
+function reset(){el('deadline').value=1000;el('offset').value=1;draw()}
+document.oninput=draw;window.onresize=draw;el('reset').onclick=reset;reset()
+</script></html>

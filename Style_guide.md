@@ -125,7 +125,8 @@ Order planets outward at the initial epoch. State the reference frame, angle con
 | Definitions, calculations, simulations and tests | Visible | No hiding tag |
 | Text, tables and numerical summaries | Visible | No hiding tag |
 | Python interactive with a browser counterpart | Collapsed code, Python output omitted | `hide-input`, `hide-output`, `remove-output` |
-| Static plot | Collapsed, figure visible | `hide-input` |
+| Static plot duplicating a browser activity | Separate collapsed code and output dropdowns | `hide-input`, `hide-output` |
+| Standalone static plot | Collapsed code, figure visible | `hide-input` |
 | Markdown, conclusions and examples | Visible | No hiding tag |
 
 If a cell computes a physical result and plots it, **split it**. Keep the computation visible. Put the following tag in the plotting cell’s metadata, preserving other unrelated metadata.
@@ -134,7 +135,7 @@ If a cell computes a physical result and plots it, **split it**. Keep the comput
 {"tags": ["hide-input"]}
 ```
 
-A function that only defines a plotting helper stays visible. Tag the cell that actually displays the plot. Keep static figures and numerical results visible. For a Python interactive paired with a browser activity, use all three tags listed above. In Jupyter Book 1, `remove-output` suppresses the output dropdown that `hide-output` alone would leave. Verify that the browser activity and **Show code cell source** remain available, with no duplicate Python output. Preserve saved outputs in the notebook.
+A function that only defines a plotting helper stays visible. Tag the cell that actually displays the plot. Keep standalone static figures and numerical results visible. When an activity reproduces a static plot, show the activity by default and keep the saved plot in the output dropdown. Omit `remove-output` from that static cell so readers can expand the figure independently of its source. For a Python interactive paired with a browser activity, use all three tags listed above. In Jupyter Book 1, `remove-output` suppresses the output dropdown that `hide-output` alone would leave. Verify that the browser activity and **Show code cell source** remain available, with no duplicate Python output. Preserve saved outputs in the notebook.
 
 ## 7. Make figures readable at book width
 

@@ -2,9 +2,23 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.2.4 — Chapter 7 — From chaos indicators to classifier performance
+
+*2026-12-15*
+
+Compute the two Table 1 chaos features on 80 requested epochs. Compare labels across nine shadow trajectories and explore the published classifier rates for resonant and random test sets. Rebuild the book for all three activities. Duplicate static plots are available through output dropdowns.
+
+## v0.2.3 — Hamiltonian mechanics and Chapter 7
+
+*2026-12-15*
+
+Chapters 5 and 6 derive secular modes and resonant libration from Hamiltonian mechanics. Chapter 7 connects eigenvalues, tangent maps and Lyapunov exponents to MEGNO. Compare five diagnostic histories with separate outcomes, then test nine nearby initial conditions at two WHFast resolutions and with IAS15. Rebuild the book to include the new diagrams and interactive record.
+
 ## v0.2.2 — Chapter 6 — Mean-motion resonances
 
 *2026-12-14*
+
+Figures 5.1, 5.2 and 6.1 now open with the interactive view. Expand the output beneath each activity to see its saved plots.
 
 Explore 24 REBOUND trajectories near 3:2. Compare critical angles, mean conjunctions and sampled distances at fixed period ratio. Two finer integrations check the phase comparison. The notebook and offline activity share the same cases and windows.
 

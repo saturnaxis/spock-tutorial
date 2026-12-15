@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEGNO and encounter time</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#f0f6f7;color:#12374a;font:15px/1.4 system-ui}header{display:flex;gap:10px;align-items:end;flex-wrap:wrap}select,button{display:block;font:inherit;border:1px solid #91acb2;background:white;color:inherit;padding:6px 10px;border-radius:5px}button{cursor:pointer;background:#173e52;color:white}canvas{background:white;width:100%;height:230px;border-radius:6px;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #bed1d5}td:first-child,th:first-child{text-align:left}p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:#006866;padding:6px 0}
+</style>
+<header><label>Period ratio<select id="case"></select></label><label>Inner orbits<select id="span"><option>200</option><option>500</option><option>1000</option><option>2000</option><option>4000</option></select></label><button id="reset">Reset</button></header>
+<canvas aria-label="Time-averaged MEGNO against elapsed inner orbits"></canvas>
+<p id="info" aria-live="polite"></p>
+<table><thead><tr><th>Orbits</th><th>Late median</th><th>Scatter</th></tr></thead><tbody></tbody></table>
+<details><summary>Reveal independent encounter record</summary><p id="event"></p></details>
+<script>
+const cases=CHAOS_DATA,el=id=>document.getElementById(id)
+cases.forEach((v,i)=>el('case').add(new Option(v.name,i)))
+function stats(z,time){
+ let y=z.filter(p=>p[0]<=time).map(p=>p[1])
+ if(!y.length||z.filter(p=>p[0]<=time).at(-1)[0]!==time)return ["missing","missing"]
+ let a=y.slice(-Math.max(1,Math.floor(y.length/10))).sort((a,b)=>a-b),j=Math.floor(a.length/2)
+ let median=(a[j]+a[Math.floor((a.length-1)/2)])/2
+ let b=y.slice(Math.floor(y.length/5)),mean=b.reduce((x,y)=>x+y)/b.length
+ return [median.toFixed(2),Math.sqrt(b.reduce((s,x)=>s+(x-mean)**2,0)/b.length).toFixed(2)]
+}
+function size(){parent.postMessage({kind:'scaling-height',height:document.body.offsetHeight},'*')}
+function draw(){
+ const d=cases[el('case').selectedIndex],end=+el('span').value,z=d.points.filter(p=>p[0]<=end)
+ const canvas=document.querySelector('canvas'),w=canvas.clientWidth
+ canvas.width=w*2;canvas.height=460
+ const c=canvas.getContext('2d');c.scale(2,2);c.font='12px system-ui'
+ const top=Math.max(3,Math.max(...z.map(p=>p[1]))*1.1),X=t=>36+(w-61)*t/end,Y=y=>185-149*y/top
+ c.fillStyle='#d7eff0';c.fillRect(36,36,X(200)-36,149)
+ c.fillStyle='#13364a';c.fillText('Time-averaged MEGNO',10,20)
+ c.textAlign='center'
+ for(let i=0;i<5;i++){
+  let y=top*i/4;c.fillStyle='#cbdce1';c.fillRect(36,Y(y),w-61,1)
+  c.fillStyle='#143747';c.fillText(y.toFixed(1),17,Y(y)+4);c.fillText(end*i/4,X(end*i/4),202)
+ }
+ c.fillText('Elapsed inner orbits',w/2,222)
+ c.strokeStyle='#854a9f';c.setLineDash([5,4]);c.beginPath();c.moveTo(36,Y(2));c.lineTo(X(end),Y(2));c.stroke()
+ c.strokeStyle='#007573';c.setLineDash([]);c.lineWidth=2;c.beginPath()
+ z.forEach(([t,y])=>c.lineTo(X(t),Y(y)));c.stroke()
+ el('info').textContent='First 200 orbits shaded · dashed line at 2 · '+z.length+' samples through orbit '+z.at(-1)[0]+(z.at(-1)[0]<end?' · incomplete window':'')
+ document.querySelector('tbody').innerHTML=[...new Set([200,end])].map(t=>'<tr><td>'+t+'</td><td>'+stats(z,t).join('</td><td>')+'</td></tr>').join('')
+ el('event').textContent=d.event[0]==='encounter'?'First detected separation below 0.002 AU at '+d.event[1].toFixed(2)+' inner orbits (baseline step).':'t_max reached at 30,000 inner orbits. No encounter detected through this horizon.'
+ size()
+}
+function change(){document.querySelector('details').open=false;draw()}
+function reset(){el('case').selectedIndex=1;el('span').value='1000';change()}
+document.querySelector('details').ontoggle=size;window.onresize=draw;document.onchange=change;el('reset').onclick=reset;reset()
+</script></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rates</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#f0f6f7;color:#12374a;font:15px/1.4 system-ui}header{display:flex;gap:10px;align-items:end;flex-wrap:wrap}select,button{display:block;font:inherit;border:1px solid #91acb2;background:white;color:inherit;padding:6px 10px;border-radius:5px}button{cursor:pointer;background:#173e52;color:white}canvas{background:white;width:100%;height:230px;border-radius:6px;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #bed1d5}td:first-child,th:first-child{text-align:left}p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:#006866;padding:6px 0}
+</style>
+<style>th,td{font-size:14px;padding:5px 2px}#gain{font-weight:600;color:#00665f}table{background:white}td:first-child,th:first-child{padding-left:6px}</style>
+<header><label>Test population<select id="population"><option>Resonant</option><option>Random</option></select></label>
+<label>True survivors · <output id="fraction"></output><br><input id="percent" type="range" min="10" max="90" step="10"></label><button id="reset">Reset</button></header>
+<p id="counts"></p>
+<table><thead><tr><th>Model</th><th>Stable kept</th><th>Unstable kept</th><th>Impurity</th></tr></thead><tbody></tbody></table>
+<p id="gain" aria-live="polite"></p><p>Impurity = unstable systems kept ÷ all systems kept. Both models admit 10% of the unstable systems.</p>
+<script>
+const data=DATA_HERE,el=id=>document.getElementById(id)
+function draw(){
+ let r=data[el('population').value],n=+el('percent').value*10,bad=(1000-n)/10
+ el('fraction').textContent=n/10+'%'
+ el('counts').textContent=n+' stable and '+(1000-n)+' unstable systems · hypothetical sample'
+ document.querySelector('tbody').innerHTML=r.map((t,i)=>{
+ let good=Math.round(t*n)
+ return '<tr><td>'+['MEGNO only','SPOCK'][i]+'</td><td>'+good+' ('+Math.round(t*100)+'%)</td><td>'+bad+'</td><td>'+(100*bad/(good+bad)).toFixed(1)+'%</td></tr>'
+ }).join('')
+ el('gain').textContent='SPOCK retains '+Math.round(n*(r[1]-r[0]))+' more survivors at the same false-positive rate.'
+ parent.postMessage({kind:'scaling-height',height:document.body.offsetHeight},'*')
+}
+function reset(){el('population').selectedIndex=0;el('percent').value=50;draw()}
+document.oninput=draw;window.onresize=draw;el('reset').onclick=reset;reset()
+</script></html>
