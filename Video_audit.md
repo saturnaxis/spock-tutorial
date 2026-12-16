@@ -1,6 +1,6 @@
-# Videos in Chapters 3–13
+# Videos in Chapters 3–14
 
-*Editorial record · 16 December 2026 · v0.4.12*
+*Editorial record · 16 December 2026 · v0.5.1*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -26,10 +26,16 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 13 | [ROC and AUC, Clearly Explained!](https://www.youtube.com/watch?v=4jRBRDbJemM) | Josh Starmer · StatQuest | Full video · operating points |
 | 13 | [Probability Calibration Workshop · Lesson 1](https://www.youtube.com/watch?v=QUXfYgGlwtU) | Brian Lucena | Full lesson · group frequencies |
 | 13 | [Bootstrapping Main Ideas!!!](https://www.youtube.com/watch?v=Xz0x-8-cgaQ) | Josh Starmer · StatQuest | Full lesson · resampling with replacement |
+| 14 | [Predicting the long-term stability of compact multi-planet systems](https://vimeo.com/441687327) | Daniel Tamayo | Original SPOCK experiment |
+| 14 | [Video 2 · Adding particles](https://www.youtube.com/watch?v=FoTwDtAeJyk) | REBOUND YouTube Tutorials | 15:31 · Jacobi coordinates and primary selection |
+
+## Chapter 14 selections
+
+The opening presentation discusses SPOCK directly and avoids repeating the chaos seminar in Chapter 7. The REBOUND lesson focuses on initial conditions. Figure 14.4 covers the package call itself. Both videos have direct links and the calculation is self-contained. The REBOUND channel listing supplies its runtime. Playback permissions, captions and the Vimeo runtime remain unverified.
 
 ## Duration and accessibility review
 
-The build contains 20 optional lessons. Each has an attributed topic, a prompt, a named player inside a visible Watch box and a direct link. The chapter text and saved experiments can be used without playback. The clip lengths below come from the configured start and end seconds. They exclude advertising. For the 15 full lessons, the player supplies the runtime. Full durations, caption accuracy, transcripts and live embedding permissions remain unverified.
+The build contains 22 optional lessons. Each has an attributed topic, a prompt, a named player inside a visible Watch box and a direct link. The chapter text and saved experiments can be used without playback. The clip lengths below come from the configured start and end seconds. They exclude advertising. For the 17 full lessons, the player supplies the runtime. Full durations, caption accuracy, transcripts and live embedding permissions remain unverified.
 
 | Chapter | Excerpt | Length |
 | --- | --- | --- |
@@ -46,6 +52,6 @@ The opening clock now has one visible browser plot and a collapsed Python versio
 
 ## Maintenance
 
-The source reader translates notebook video markers to MyST YouTube directives at build time. The sphinxcontrib-youtube extension renders the responsive frames using www.youtube.com. No dropdown or JavaScript is required to display a player. The browser can request content from YouTube as you scroll. Keep the direct notebook links and _ext/videos.json synchronized.
+The source reader translates notebook video markers to MyST YouTube or Vimeo directives at build time. The sphinxcontrib-youtube extension renders the responsive frames using www.youtube.com or player.vimeo.com. No dropdown or JavaScript is required to display a player. The browser can request content from YouTube as you scroll. Keep the direct notebook links and _ext/videos.json synchronized.
 
 Use an HTTPS site for playback tests. Local file previews may lack an HTTP referrer. If the player does not recognize a Premium account, open the direct link in the signed-in browser profile. The book cannot control YouTube authentication, captions or ads.

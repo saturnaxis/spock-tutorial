@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.4.12"
+git commit -m "Set up Jupyter Book preview v0.5.1"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.4.12 — Short descriptive title
+## v0.5.1 — Short descriptive title
 
 *2026-12-15*
 
@@ -136,3 +136,7 @@ Each plot cell has an ordered list of descriptions in `metadata.plot_alt`. The p
 Run `python scripts/chaos/separation.py` with REBOUND 4.4.10 to refresh the Chapter 7 paired curves after changing the system factory. The mode explorer uses the dimensionless two-mode model. The static planetary calculation includes a distinct angular momentum budget.
 
 After refreshing the training and validation archives, run `python scripts/validation/explorers.py` to rebuild the pipeline, split, precision, bootstrap and mass views. Rebuild the book and run `python scripts/check_media.py` from the source root to check the 13 chapters against the video registry and the cross-chapter links. This checks the generated markup only. Check live captions and embedding on the published site.
+
+For Chapter 14 follow [the replay instructions](data/package/README.md). Rebuild from a clean checkout or remove the legacy root _static/lab-ui.css and _static/lab-ui.js before building. Copying new files over an old release can leave those global styles active.
+
+Chapter 14 uses scripts/labs/package.js for Figures 14.2–14.4. If the package version changes, compare the equal-mass timing equation with get_min_secT_trio and check both clocks for every archived ratio. The integration window controls never change saved predictions. For Vimeo entries include the platform field in the video registry and use an On Vimeo link in the notebook.

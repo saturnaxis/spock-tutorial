@@ -2,7 +2,7 @@ import json,re
 from pathlib import Path
 videos=json.loads(Path('_ext/videos.json').read_text())
 seen=[]
-for i in range(1,14):
+for i in range(1,15):
  page=next(Path(f'_build/html/book/Chapter_{i}').glob('*.html')).read_text()
  assert '<!-- explore:' not in page
  assert page.count('name="lesson-')==page.count('class="watch-video')
@@ -12,7 +12,7 @@ for i in range(1,14):
  for key in re.findall('name="lesson-([^"]+)"',page):
   v=videos[key]
   assert re.search('<iframe title="[^"]+" name="lesson-'+key+'"',page)
-  assert 'watch?v='+key in page or 'youtu.be/'+key in page
+  assert 'watch?v='+key in page or 'youtu.be/'+key in page or 'https://vimeo.com/'+key in page
   assert v['author'] and v['title']
   for c in v['clips']:assert c['end']>c['start']>=0
   seen.append(key)

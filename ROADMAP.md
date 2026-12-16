@@ -11,7 +11,7 @@ Each unit owns one minor version. Each completed chapter gets its own release wi
 | v0.5.x | V · Research applications | Chapters 14–16 |
 | v1.0.0 | Reviewed guide | Verified environments and Zenodo release |
 
-## Current unit
+## Unit IV
  
 Unit IV begins with measurements from a short orbit history. Chapter 11 combines two measurements in a decision tree and examines how its predictions change after refitting. Chapter 12 compares a boosted classifier with spacing rules on a larger population split by family. Chapter 13 tests those predictions on reserved families and doubles the planet masses to probe transfer.
 
@@ -30,7 +30,15 @@ Unit IV begins with measurements from a short orbit history. Chapter 11 combines
 | v0.4.10 | Worked examples in computational cost, numerical diagnostics and dynamical foundations · complete |
 | v0.4.11 | Mode superposition, tangent growth and normalized units · complete |
 | v0.4.12 | Simulation library and statistical interpretation · complete |
-| v0.5.0 | 14 · Inside the SPOCK package · planned |
+
+## Unit V · Research applications
+
+| Release | Chapter |
+| --- | --- |
+| v0.5.0 | 14 · [Inside the SPOCK package](book/Chapter_14/spock-source.ipynb) · complete |
+| v0.5.1 | 14 · Trio membership, integration windows, classifier walkthrough and probability bounds · complete |
+| v0.5.2 | 15 · Constraining Kepler-431 · planned |
+| v0.5.3 | 16 · Kepler-307 and the limits of prediction · planned |
 
 ## Unit III
  

@@ -25,10 +25,11 @@ def directives(app, name, source):
             if clips:
                 params += '&start={start}&end={end}'.format(**clips[0])
             fence = chr(96)*3
-            block = f'{fence}{{youtube}} {key}\n:width: 100%\n:url_parameters: {params}\n{fence}'
+            platform = info.get('platform', 'youtube')
+            block = f'{fence}{{{platform}}} {key}\n:width: 100%\n:url_parameters: {params}\n{fence}'
             # Wrap only this video's title, attribution, question, player and links.
             start = text.rfind('**Optional video · ', 0, text.index(marker))
-            links = text.find('On YouTube · ', text.index(marker))
+            links = text.find('On Vimeo · ' if platform == 'vimeo' else 'On YouTube · ', text.index(marker))
             if start < 0 or links < 0:
                 raise ValueError(f'{name}: missing title or direct links for {key}')
             stop = text.find('\n',links)
@@ -57,7 +58,7 @@ def annotate(app, name, template, context, doctree):
         target = 'lesson-' + key
         attrs = f'title="{title}" name="{target}" loading="lazy"'
         return match.group().replace('<iframe ',f'<iframe {attrs} ',1)
-    body = re.sub(r'<iframe [^>]*src="https://www\.youtube\.com/embed/([\w-]+)[^>]*>',label,context.get('body',''))
+    body = re.sub(r'<iframe [^>]*src="https://(?:www\.youtube\.com/embed|player\.vimeo\.com/video)/([\w-]+)[^>]*>',label,context.get('body',''))
     for key,info in videos.items():
         if len(info['clips'])<2 or f'name="lesson-{key}"' not in body:
             continue

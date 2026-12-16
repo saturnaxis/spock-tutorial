@@ -136,3 +136,5 @@ if(['journey','splits','precision','bootstrap','masses'].includes(key))script('e
   report.innerHTML=count+' rows · <b>Brier '+score.toFixed(4)+'</b> · '+bins[bin(score)]+' draws in this bin. Middle 95% of 2,000 draws · '+q(.025).toFixed(4)+' to '+q(.975).toFixed(4)+'.'
  })
 })
+if(key==='trios')script('traces',()=>script('trios',()=>{}))
+if(['architecture','window','walk'].includes(key))script('traces',()=>script('package',()=>{}))

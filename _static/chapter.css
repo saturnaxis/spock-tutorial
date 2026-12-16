@@ -101,3 +101,16 @@ div.math mjx-container[display="true"] {
         max-width: 108rem;
     }
 }
+
+/* Keep the icon intrinsic and give the query the remaining space. */
+.bd-search > .fa-magnifying-glass,
+.search-button-field > .fa-magnifying-glass {
+    flex: 0 0 auto;
+    width: 1em;
+}
+.bd-search > input[type="search"] { min-width: 0; flex: 1 1 auto; }
+@media (min-width: 88rem) {
+    .search-button__wrapper.show .search-button__search-container {
+        max-width: 62.5rem;
+    }
+}

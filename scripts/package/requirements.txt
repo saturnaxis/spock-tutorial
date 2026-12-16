@@ -1,0 +1,10 @@
+# Install separately from the tutorial environment.
+spock==2.1.1
+rebound==4.4.10
+reboundx==4.6.0
+celmech==1.5.8
+xgboost==2.1.4
+scikit-learn==1.5.2
+pandas==2.3.3
+ipython
+matplotlib

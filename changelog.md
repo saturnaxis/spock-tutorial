@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.5.1 — Follow a SPOCK prediction
+
+*2026-12-16*
+
+Chapter 14 adds three browser activities. Map adjacent trios onto feature rows, compare the secular window with the original fixed window and follow seven saved configurations through predict_stable. The notebook calculates Fréchet bounds and distinguishes the early-stop override from a small positive score. Two optional Watch lessons cover the original classifier and the choice of orbital coordinates. The standard book environment and archived predictions are unchanged.
+
+## v0.5.0 — Inside the SPOCK package
+
+*2026-12-16*
+
+Chapter 14 opens the research applications unit with seven four-planet integrations. Inspect the two trio clocks, eleven features, class scores and early-stop rule in SPOCK 2.1.1. The notebook stores the seven runs in a compact, collapsed setup cell. Use the separate package environment only to regenerate them. The sidebar and search overlay now use intrinsic icon sizes. The wide search overlay expands to 62.5rem. Remove the old root _static/lab-ui.css and _static/lab-ui.js files when updating an existing checkout.
+
 ## v0.4.12 — From a planetary system to a validated prediction
 
 *2026-12-16*

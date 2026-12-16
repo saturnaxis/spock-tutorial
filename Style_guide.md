@@ -423,3 +423,17 @@ When a derivation changes representation, carry a concrete example through the c
 ## Shared experiments
 
 Identify the population when a chapter changes samples. Reuse a real identifier within the same population and show where an early stop prevents a prediction. Keep outcomes separate from inputs. Label normalized clocks, empirical rates and hypothetical rates explicitly. Retain distinct plots when they answer different questions. For video excerpts calculate the viewing time from the configured bounds. Only list a full runtime when verified.
+
+## Package examples and search controls
+
+Pin the traced package release and record the measurement window, feature order and any early exit. Use a separate environment for incompatible dependencies. Provide saved results in the notebook and use the same records for interactive figures. Describe what a short calculation actually measured.
+
+Place scripts and styles used only by interactive frames in scripts/labs. The build copies them to _static/labs. A stylesheet in the root _static directory can affect every chapter. Scope SVG rules to the intended figure. Check the search icon, sidebar, keyboard shortcut, mobile field and wide overlay after changing shared styles.
+
+## Dictionary layout in notebooks
+
+Keep short dictionaries on one line. Group related entries on a line when a longer mapping needs a break. Reserve vertical layouts for cases where they make the calculation easier to follow. Keep large data records in readable files under data/. When standalone execution requires a copy, generate a compact, lossless snapshot in a collapsed setup cell. Preserve key order and numeric precision. Check the expanded cell as well as the collapsed preview.
+
+## Package walkthroughs
+
+Separate adjustable analytical estimates from saved numerical predictions. Identify where the code checks for an early stop and where it applies the result. Keep probability bounds conditional on the assumptions needed to interpret a score. For Vimeo presentations use the same visible Watch box and Sphinx video extension with a direct Vimeo link.

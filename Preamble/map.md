@@ -1,6 +1,6 @@
 # Guide map
 
-Chapters 1–13 are available. The last three entries are outlines for future chapters.
+Chapters 1–14 are available. The last two entries are outlines for future chapters.
 
 | I want to… | Start here | What runs where |
 | --- | --- | --- |
@@ -37,9 +37,9 @@ Chapters 1–13 are available. The last three entries are outlines for future ch
 12. [Training a stability classifier](../book/Chapter_12/training.ipynb) — fit a boosted classifier and compare simpler baselines.
 13. [Validating stability predictions](../book/Chapter_13/validation.ipynb) — assess calibration and performance on new populations.
 
-## V · Research applications (planned)
+## V · Research applications
 
-14. [Inside the SPOCK package](../book/Chapter_14/spock-source.ipynb) — trace a prediction through the official package.
+14. [Inside the SPOCK package](../book/Chapter_14/spock-source.ipynb) — trace a four-planet prediction through the official package and compare the two trio clocks.
 15. [Constraining Kepler-431](../book/Chapter_15/kepler-431.ipynb) — investigate eccentricity constraints.
 16. [Kepler-307 and the limits of prediction](../book/Chapter_16/limitations.ipynb) — examine Kepler-307 and identify follow-up integrations.
 

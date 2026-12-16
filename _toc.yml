@@ -33,9 +33,11 @@ parts:
   - file: book/Chapter_11/decision-trees
   - file: book/Chapter_12/training
   - file: book/Chapter_13/validation
-- caption: Research applications (planned)
+- caption: Research applications
   numbered: true
   chapters:
   - file: book/Chapter_14/spock-source
   - file: book/Chapter_15/kepler-431
+    title: Constraining Kepler-431 (planned)
   - file: book/Chapter_16/limitations
+    title: Kepler-307 and the limits of prediction (planned)

@@ -2,6 +2,8 @@
 
 You can follow a planetary system from its initial orbits to a stability prediction without installing anything. The examples assume introductory mechanics, Kepler’s laws and, for the notebooks, basic Python. The [glossary](glossary.md) collects the symbols and explains where their meanings change.
 
+Chapter 14 includes the package results in its notebook. If you want to generate new predictions with SPOCK 2.1.1, use a separate environment following the [package instructions](https://github.com/saturnaxis/spock-tutorial/blob/main/data/package/README.md). Installing that release in the book environment can downgrade XGBoost.
+
 ## Try one experiment in the browser
 
 Open [Move the horizon](../book/Chapter_1/predicting-stability.ipynb#move-the-horizon). The slider begins at one billion inner orbits. Select **C endpoint**. The open circle at 40 million orbits marks the last observation of C. Now select **C + 1 orbit**. The label changes to *Unknown* because the extra orbit falls outside the record.
