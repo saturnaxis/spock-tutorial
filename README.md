@@ -2,7 +2,7 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.4.9**
+**From Celestial Mechanics to SPOCK · v0.4.10**
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
 

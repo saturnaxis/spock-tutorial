@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.4.9"
+git commit -m "Set up Jupyter Book preview v0.4.10"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.4.9 — Short descriptive title
+## v0.4.10 — Short descriptive title
 
 *2026-12-15*
 

@@ -2,6 +2,12 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.4.10 — From orbital clocks to chaos
+
+*2026-12-16*
+
+Chapters 2 and 3 connect a single-core runtime to a survey estimate and distinguish numerical error from orbital spacing. Chapter 5 works through two modes and their beat. Chapter 6 opens with two equal period ratios and follows the pendulum from small oscillations to the separatrix. Chapter 7 links the saved experiments and the derivation, with an example of uncertainty in position and momentum. The integrations and saved data are unchanged.
+
 ## v0.4.9 — Exploring the guide without installation
 
 *2026-12-16*

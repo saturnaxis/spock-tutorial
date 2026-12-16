@@ -415,3 +415,7 @@ When the physics admits a scale-free description, name the reference mass, lengt
 ## Access and independent use
 
 Give a direct link to a saved example before any setup instructions. Identify what works in the browser, what needs a Python runtime and what involves a larger survey. Introduce new notation where it first appears and add an entry to the glossary when the same symbol has several roles. Use a specific numerical comparison or a physical trend in each plot description. Store descriptions in the plot cell’s plot_alt metadata in display order. Keep controls keyboard accessible and expose values in physical or normalized units even when the slider uses a logarithm.
+
+## Worked examples in mechanics
+
+When a derivation changes representation, carry a concrete example through the change. Identify what each row or component represents, show one multiplication explicitly and interpret the result in orbital terms. Label any dimensionless example and distinguish its numbers from measured frequencies. Give a numerical indication of where an approximation breaks down. Link directly to existing saved experiments when readers can explore the same question there.
