@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.4.2"
+git commit -m "Set up Jupyter Book preview v0.4.5"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -39,7 +39,7 @@ jupyter-book build . --all
 conda deactivate
 ```
 
-This creates a separate Python 3.12 environment with seven pinned book components. The build displays saved notebook outputs. To update them, run all cells in JupyterLab, save, and rebuild. GitHub refreshes notebook outputs in its temporary checkout and checks the HTML build with warnings treated as errors. The archived notebook remains runnable independently in Colab.
+This creates a separate Python 3.11 environment with seven pinned book components. The build displays saved notebook outputs. To update them, run all cells in JupyterLab, save, and rebuild. GitHub refreshes notebook outputs in its temporary checkout and checks the HTML build with warnings treated as errors. The archived notebook remains runnable independently in Colab.
 
 ## Before release
 
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.4.2 — Short descriptive title
+## v0.4.5 — Short descriptive title
 
 *2026-12-15*
 
@@ -91,7 +91,7 @@ Run `python scripts/resonance/regenerate.py` at the repository root. The script 
 
 Run `python scripts/chaos/regenerate.py` in the repository root to rebuild the five baseline histories, independent outcomes, nine-shadow comparison and classifier activity from the notebook. Re-execute the notebook for the timestep, seed, shadow and IAS15 comparisons. Rebuild the book afterward. Expect chaotic encounter times to depend on floating-point arithmetic. Record the platform and REBOUND version when comparing results.
 
-The [video index](Video_audit.md) lists the fifteen inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
+The [video index](Video_audit.md) lists the seventeen inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
 
 ## Reproduce Chapter 8
 
@@ -114,3 +114,7 @@ Run `python scripts/features/regenerate.py` from the root with the trusted Chapt
 ## Reproduce Chapter 11
 
 Run the Chapter 11 notebook and refresh its saved outputs. Run `python scripts/trees/regenerate.py` from the repository root to execute the trusted tree-core cells and refresh the browser data. Rebuild the book and check that the default depth-two tree fits nine systems and correctly classifies three when each is held out in turn. Treat this comparison as a sensitivity exercise.
+
+## Reproduce Chapter 12
+
+See [the compact experiment](data/training/README.md). Run the trusted notebook in a writable folder, then run `python scripts/training/export.py` before building. Check the selected 30 rounds, two development errors and model reload. Keep the reserved families outside fitting and model selection.

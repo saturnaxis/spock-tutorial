@@ -1,0 +1,30 @@
+{
+  "features": [
+    "EMcrossnear",
+    "EMfracstdnear",
+    "EPstdnear",
+    "MMRstrengthnear",
+    "EMcrossfar",
+    "EMfracstdfar",
+    "EPstdfar",
+    "MMRstrengthfar",
+    "MEGNO",
+    "MEGNOstd"
+  ],
+  "rate": 0.3,
+  "rounds": 30,
+  "fit_families": [
+    0,
+    59
+  ],
+  "development_families": [
+    60,
+    77
+  ],
+  "window": 100,
+  "horizon": 500,
+  "steps_per_orbit": 50,
+  "positive": "t_max reached",
+  "xgboost": "3.2.0",
+  "sha256_lf": "e4f15d1a405d82f09563b24b75f26d93e2401007c0c4f51752f0dabe9cdc653f"
+}

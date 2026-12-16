@@ -2,6 +2,24 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.4.5 — Log loss and leaf corrections
+
+*2026-12-15*
+
+Chapter 12 adds three interactive figures for individual log loss, regularized leaf updates and a comparison of four predictions for each development system. A DataCamp Watch lesson accompanies the loss calculation. The learning curves and odds trace are now Figures 12.3 and 12.4. Rebuild the book to refresh the interactive assets.
+
+## v0.4.4 — Chapter 12 setup and Python compatibility
+
+*2026-12-15*
+
+The first two Chapter 12 inputs now open in separate dropdowns. The sample count stays visible. The environment and build workflow use Python 3.11. The notebook and saved classifier use XGBoost 3.2.0.
+
+## v0.4.3 — Training a stability classifier
+
+*2026-12-15*
+
+Chapter 12 trains XGBoost on a new 480-system experiment and compares constant, spacing and boosted predictions. Two interactive figures trace development loss and individual score updates. The release includes the measurements, fitted trees, recipe and StatQuest classification video. Refresh the environment for XGBoost before running the notebook.
+
 ## v0.4.2 — Classification with decision trees
 
 *2026-12-15*

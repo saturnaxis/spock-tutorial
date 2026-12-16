@@ -13,14 +13,17 @@ Each unit owns one minor version. Each completed chapter gets its own release wi
 
 ## Current unit
  
-Unit IV begins with measurements from a short orbit history. Chapter 11 combines two measurements in a decision tree and examines how its predictions change after refitting.
+Unit IV begins with measurements from a short orbit history. Chapter 11 combines two measurements in a decision tree and examines how its predictions change after refitting. Chapter 12 compares a boosted classifier with spacing rules on a larger population split by family.
 
 | Release | Chapter |
 | --- | --- |
 | v0.4.0 | 10 · [Physically motivated features](book/Chapter_10/feature-engineering.ipynb) · complete |
 | v0.4.1 | Chapter 10 · Statistical summaries and five Watch videos · complete |
 | v0.4.2 | 11 · [Classification with decision trees](book/Chapter_11/decision-trees.ipynb) · complete |
-| v0.4.3 | 12 · Training a stability classifier · planned |
+| v0.4.3 | 12 · [Training a stability classifier](book/Chapter_12/training.ipynb) · complete |
+| v0.4.4 | 12 · Collapsible setup and XGBoost 3.2.0 · complete |
+| v0.4.5 | 12 · Log loss, leaf corrections and four-model comparison · complete |
+| v0.4.6 | 13 · Validating stability predictions · planned |
 
 ## Unit III
  

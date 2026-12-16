@@ -1,6 +1,6 @@
-# Videos in Chapters 3–11
+# Videos in Chapters 3–12
 
-*Editorial record · 15 December 2026 · v0.4.2*
+*Editorial record · 15 December 2026 · v0.4.5*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -21,6 +21,8 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 10 | [How a single extreme value changes the mean and median](https://www.youtube.com/watch?v=7iYXTUbFBFQ) | Sulock Math | 1:00–6:27 |
 | 10 | [Choosing a measurement window](https://www.youtube.com/watch?v=CiATem2LwC0) | Soledad Galli · Train in Data | Full video |
 | 11 | [Decision and Classification Trees, Clearly Explained](https://www.youtube.com/watch?v=_L39rN6gz7Y) | Josh Starmer · StatQuest | Full video · [Gini impurity at 3:16](https://youtu.be/_L39rN6gz7Y?t=196) |
+| 12 | [How Do We Measure Success?](https://www.youtube.com/watch?v=1OBKnGfwIjI) | DataCamp | Full video · log loss |
+| 12 | [XGBoost Part 2 (of 4) — Classification](https://www.youtube.com/watch?v=8b1JEDvenQU) | Josh Starmer · StatQuest | Full video |
 
 ## Maintenance
 

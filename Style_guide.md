@@ -397,3 +397,7 @@ Plan future tags in [ROADMAP.md](ROADMAP.md), outside the changelog. Only the cu
 ## Classification examples
 
 State the prediction window, outcome horizon and positive class before fitting a model. Show how ties are resolved and identify choices made after inspecting the sample. Distinguish fitted scores, sensitivity to individual rows and performance on independent families. Pair class colors with shapes or text and link each decision path to its region in feature space.
+
+### Linked classifier activities
+
+Use the same system identifiers, outcome convention and full-precision predictions throughout a chapter. Round only for display. For a worked error, give the observed outcome and the probability assigned to that outcome. Label the optimum and applied correction separately with distinct markers. Keep supporting lessons in visible Watch admonitions and include a direct link in the notebook. Check figure references in the text, controls and README after renumbering.
