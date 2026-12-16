@@ -4,6 +4,7 @@ parts:
 - caption: Preamble
   chapters:
   - file: Preamble/start
+  - file: Preamble/glossary
   - file: Preamble/flight-check
   - file: Preamble/map
   - file: Preamble/cite
@@ -32,7 +33,7 @@ parts:
   - file: book/Chapter_11/decision-trees
   - file: book/Chapter_12/training
   - file: book/Chapter_13/validation
-- caption: Research applications
+- caption: Research applications (planned)
   numbered: true
   chapters:
   - file: book/Chapter_14/spock-source

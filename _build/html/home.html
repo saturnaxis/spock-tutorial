@@ -60,9 +60,9 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="_static/mathjax/es5/tex-mml-chtml.js?v=cadf963e"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'home';</script>
-    <script src="_static/horizon.js?v=c477626f"></script>
+    <script src="_static/horizon.js?v=7d016b7e"></script>
     <script src="_static/lab-size.js?v=dd01580f"></script>
     <script src="_static/lab-ui.js?v=9070b966"></script>
     <script src="_static/lesson-video.js?v=95232293"></script>
@@ -194,6 +194,7 @@
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preamble</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="Preamble/start.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/glossary.html">Notation and glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/flight-check.html">Orbital clocks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/map.html">Guide map</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/cite.html">Sources and citation</a></li>
@@ -223,7 +224,7 @@
 <li class="toctree-l1"><a class="reference internal" href="book/Chapter_12/training.html">12. Training a stability classifier</a></li>
 <li class="toctree-l1"><a class="reference internal" href="book/Chapter_13/validation.html">13. Validating stability predictions</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Research applications</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Research applications (planned)</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="book/Chapter_14/spock-source.html">14. Inside the SPOCK package</a></li>
 <li class="toctree-l1"><a class="reference internal" href="book/Chapter_15/kepler-431.html">15. Constraining Kepler-431</a></li>
@@ -423,8 +424,10 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-in-one-orbit">What changes in one orbit?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-question">Choose a question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-spock-makes-a-prediction">How SPOCK makes a prediction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-long-integrations-go">Where the long integrations go</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-with-a-system-you-can-explore">Start with a system you can explore</a></li>
 </ul>
             </nav>
         </div>
@@ -439,13 +442,48 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>A practical starting guide · v0.4.7</strong></p>
+<strong>A practical starting guide · v0.4.9</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
+<section id="what-changes-in-one-orbit">
+<h2>What changes in one orbit?<a class="headerlink" href="#what-changes-in-one-orbit" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="book/Chapter_1/predicting-stability.html#move-the-horizon"><span class="std std-ref">Open the six encounter records</span></a>. Select <strong>C endpoint</strong>, then <strong>C + 1 orbit</strong>. The record stays fixed. Why does its label change?</p>
+<p>At 40 million orbits, C has reached the requested deadline without a detected encounter. Ask for one more orbit and the integration ends too soon to answer. <strong>Unknown</strong> means we ran out of evidence.</p>
+<p>This experiment runs in your browser without an account or a Python installation.</p>
+</section>
+<section id="choose-a-question">
+<h2>Choose a question<a class="headerlink" href="#choose-a-question" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>If you’re curious about…</p></th>
+<th class="head"><p>A place to start</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>How many years a billion orbits represent</p></td>
+<td><p><a class="reference internal" href="Preamble/flight-check.html"><span class="std std-doc">Orbital clocks</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How two planets can share the same period ratio and behave differently</p></td>
+<td><p><a class="reference internal" href="book/Chapter_6/mean-motion-resonances.html#figure-6-1-when-does-a-swing-become-a-turn"><span class="std std-ref">Swing or turn?</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>How much computing time a survey needs</p></td>
+<td><p><a class="reference internal" href="book/Chapter_2/computational-cost.html#budget-a-survey"><span class="std std-ref">Budget a survey</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How much confidence to place in a prediction</p></td>
+<td><p><a class="reference internal" href="book/Chapter_13/validation.html"><span class="std std-doc">Test a classifier</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference internal" href="Preamble/map.html"><span class="std std-doc">Browse all chapters</span></a> · <a class="reference internal" href="Preamble/glossary.html"><span class="std std-doc">Look up a symbol</span></a> · <a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Run a notebook</span></a> · <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">Find the paper and code</span></a></p>
+</section>
+<section id="how-spock-makes-a-prediction">
+<h2>How SPOCK makes a prediction<a class="headerlink" href="#how-spock-makes-a-prediction" title="Link to this heading">#</a></h2>
 <p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="Preamble/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Running SPOCK today.</strong> The updated <code class="docutils literal notranslate"><span class="pre">FeatureClassifier</span></code> chooses its measurement window from the planets’ secular evolution. The <span class="math notranslate nohighlight">\(10^4\)</span>-orbit window above belongs to the 2020 study. Both versions address survival through <span class="math notranslate nohighlight">\(10^9\)</span> inner orbits. <a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Compare the two windows in Chapter 1</span></a>.</p>
 </div>
+</section>
 <section id="where-the-long-integrations-go">
 <h2>Where the long integrations go<a class="headerlink" href="#where-the-long-integrations-go" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -468,26 +506,6 @@ document.write(`
 </table>
 </div>
 <p>The simulation library lets many researchers reuse the computational work of assigning outcomes. Its coverage also sets limits on what we can infer. A model tested on compact, low-mass planets needs further validation before we apply it to a different population.</p>
-</section>
-<section id="start-with-a-system-you-can-explore">
-<h2>Start with a system you can explore<a class="headerlink" href="#start-with-a-system-you-can-explore" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Set up your notebook</span></a> and run <a class="reference internal" href="Preamble/flight-check.html"><span class="std std-doc">Orbital clocks</span></a> to convert the prediction horizon into years.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Follow the worked example</span></a> to compare orbital geometries, change the measurement window and interpret six encounter records.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_2/computational-cost.html"><span class="std std-doc">Budget a survey</span></a> to see how early encounters and timestep choices change the cost of testing 1,000 systems.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_3/rebound.html"><span class="std std-doc">Run REBOUND</span></a> to follow three planets, check the numerical error and replace the example timing with a measurement.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_4/planet-packing.html"><span class="std std-doc">Compare planetary spacings</span></a> and see how the starting orbital phases affect the time to a close encounter.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_5/secular-dynamics.html"><span class="std std-doc">Predict eccentricity exchange</span></a> and compare the predicted period with direct integrations.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_6/mean-motion-resonances.html"><span class="std std-doc">Test for resonance</span></a> by comparing two orbits with the same period ratio and different initial phases.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_7/chaos.html"><span class="std std-doc">Measure the growth of nearby orbits</span></a> and check which encounter forecasts survive a change in numerical method.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_8/training-population.html"><span class="std std-doc">Design a training population</span></a> and measure how often a survey misses the 3:2 commensurability.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_9/stability-labels.html"><span class="std std-doc">Build a labeled library</span></a> and compare individual encounter outcomes after halving the timestep.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_10/feature-engineering.html"><span class="std std-doc">Measure ten features</span></a> and identify the samples behind each measurement.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_11/decision-trees.html"><span class="std std-doc">Trace a decision tree</span></a> and compare its predictions before and after holding out each system.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_12/training.html"><span class="std std-doc">Train a boosted classifier</span></a> and compare its predictions with a rule based on spacing.</p></li>
-<li><p><a class="reference internal" href="book/Chapter_13/validation.html"><span class="std std-doc">Validate the predictions</span></a> on reserved families and repeat the experiment with twice the planet mass.</p></li>
-<li><p>Use the <a class="reference internal" href="Preamble/map.html"><span class="std std-doc">guide map</span></a> to find a topic or <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">open the source code</span></a> to trace the calculation.</p></li>
-</ol>
 </section>
 <div class="toctree-wrapper compound">
 </div>
@@ -558,8 +576,10 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-in-one-orbit">What changes in one orbit?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-question">Choose a question</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-spock-makes-a-prediction">How SPOCK makes a prediction</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-the-long-integrations-go">Where the long integrations go</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-with-a-system-you-can-explore">Start with a system you can explore</a></li>
 </ul>
   </nav></div>
 

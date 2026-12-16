@@ -25,6 +25,8 @@ Unit IV begins with measurements from a short orbit history. Chapter 11 combines
 | v0.4.5 | 12 · Log loss, leaf corrections and four-model comparison · complete |
 | v0.4.6 | 13 · [Validating stability predictions](book/Chapter_13/validation.ipynb) · complete |
 | v0.4.7 | 13 · Worked validation examples and [media audit](Chapter_13_audit.md) · complete |
+| v0.4.8 | 4 and 6 · Normalized orbits and an interactive pendulum · complete |
+| v0.4.9 | Browser-first entry, glossary, offline math and plot descriptions · complete |
 | v0.5.0 | 14 · Inside the SPOCK package · planned |
 
 ## Unit III

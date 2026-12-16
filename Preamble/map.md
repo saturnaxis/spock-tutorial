@@ -1,6 +1,16 @@
 # Guide map
 
-Start with **Chapter 1** to interpret survival labels and **Chapter 2** to budget a survey. Run the three-planet simulation in **Chapter 3** to measure your own timing. Explore the effect of spacing and orbital phase in **Chapter 4**. Measure eccentricity exchange in **Chapter 5**. Test for 3:2 libration in **Chapter 6**. Connect the mode calculation in **Chapter 5** to Lyapunov exponents and MEGNO in **Chapter 7**. Design matched populations in **Chapter 8** and reconstruct the starting orbits. Save and audit encounter labels in **Chapter 9**. Build ten predictors from short integrations in **Chapter 10**. Fit a decision tree and test its sensitivity to individual systems in **Chapter 11**. Compare a boosted classifier with a spacing rule in **Chapter 12**. Test ranking and calibration on new families in **Chapter 13**. Chapters 14–16 are short topic outlines. Use them to identify the next question relevant to your system.
+Chapters 1–13 are available. The last three entries are outlines for future chapters.
+
+| I want to… | Start here | What runs where |
+| --- | --- | --- |
+| Interpret a survival label | [Move the horizon](../book/Chapter_1/predicting-stability.ipynb#move-the-horizon) | Browser |
+| Time an integration | [Follow three planets](../book/Chapter_3/rebound.ipynb) | Saved run in the browser, local timing in Python |
+| Explore orbital dynamics | [Normalize a system](../book/Chapter_4/planet-packing.ipynb) | Browser or notebook |
+| Build a simulation library | [Draw a population](../book/Chapter_8/training-population.ipynb) | Python for new files |
+| Inspect the trained classifier | [Validate the saved model](../book/Chapter_13/validation.ipynb) | Browser figures or Python with archived data |
+
+[Notation and glossary](glossary.md) · [Setup and troubleshooting](start.md) · [Sources](cite.md)
 
 ## I · The planetary stability problem
 
@@ -10,9 +20,9 @@ Start with **Chapter 1** to interpret survival labels and **Chapter 2** to budge
 
 ## II · Dynamical foundations
 
-4. [Planet packing and Hill stability](../book/Chapter_4/planet-packing.ipynb) — compare mutual Hill spacing with survival times.
+4. [Planet packing and Hill stability](../book/Chapter_4/planet-packing.ipynb) — choose a natural scale for mass, distance and time, then compare Hill spacings.
 5. [Secular dynamics and eccentricity exchange](../book/Chapter_5/secular-dynamics.ipynb) — interpret eccentricity vectors and exchange.
-6. [Mean-motion resonances](../book/Chapter_6/mean-motion-resonances.ipynb) — distinguish libration from circulation.
+6. [Mean-motion resonances](../book/Chapter_6/mean-motion-resonances.ipynb) — connect a pendulum swing to the resonant angle of a planet pair.
 7. [Chaos and predictability](../book/Chapter_7/chaos.ipynb) — compare MEGNO with encounter times.
 
 ## III · Building a simulation library
@@ -27,7 +37,7 @@ Start with **Chapter 1** to interpret survival labels and **Chapter 2** to budge
 12. [Training a stability classifier](../book/Chapter_12/training.ipynb) — fit a boosted classifier and compare simpler baselines.
 13. [Validating stability predictions](../book/Chapter_13/validation.ipynb) — assess calibration and performance on new populations.
 
-## V · Research applications
+## V · Research applications (planned)
 
 14. [Inside the SPOCK package](../book/Chapter_14/spock-source.ipynb) — trace a prediction through the official package.
 15. [Constraining Kepler-431](../book/Chapter_15/kepler-431.ipynb) — investigate eccentricity constraints.

@@ -46,8 +46,9 @@ html:
   use_edit_page_button: false
   home_page_in_navbar: true
 sphinx:
-  extra_extensions: [book_icons, lab_assets, callouts, scaling_labs, orbit_labs, packing_labs, resonance_labs, chaos_labs, population_labs, outcome_labs, unit3_labs, feature_labs, tree_labs, training_labs, validation_labs, sphinxcontrib.youtube, video_labs]
+  extra_extensions: [plot_descriptions, book_icons, lab_assets, callouts, scaling_labs, orbit_labs, packing_labs, resonance_labs, chaos_labs, population_labs, outcome_labs, unit3_labs, feature_labs, tree_labs, training_labs, validation_labs, sphinxcontrib.youtube, video_labs]
   local_extensions:
+    plot_descriptions: ./_ext/
     book_icons: ./_ext/
     lab_assets: ./_ext/
     callouts: ./_ext/
@@ -66,6 +67,8 @@ sphinx:
     video_labs: ./_ext/
   config:
     language: en
+    myst_heading_anchors: 3
+    mathjax_path: mathjax/es5/tex-mml-chtml.js
     myst_words_per_minute: 150
     html_static_path: ["_static"]
     html_js_files: ["horizon.js", "lab-size.js"]

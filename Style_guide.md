@@ -405,3 +405,13 @@ Use the same system identifiers, outcome convention and full-precision predictio
 ### Validation figures
 
 Name the positive class and report counts alongside rates. State which families were reserved and which choices were fixed before evaluation. Mark undefined ratios explicitly. Plot calibration points at the mean predicted score of each populated bin and include the count. Distinguish comparisons on all eligible systems from comparisons restricted to matched starts.
+
+## Independent exploration
+
+Write for a student investigating a physical question on their own. Let the reader choose whether to examine a derivation, change a parameter, run Python or follow a reference. Open with a puzzle or a concrete system. Omit learning objectives, expected educational outcomes, prescribed routes and completion checklists from student pages. Keep computational assumptions and numerical reference values where they help a reader diagnose their own calculation.
+
+When the physics admits a scale-free description, name the reference mass, length and clock. Derive the value of G in the chosen units. Show how to recover a dimensional example and identify extra physics that would break the scaling. In a mechanical analogy, connect the plotted variable to the orbital quantity and say what the analogy leaves out.
+
+## Access and independent use
+
+Give a direct link to a saved example before any setup instructions. Identify what works in the browser, what needs a Python runtime and what involves a larger survey. Introduce new notation where it first appears and add an entry to the glossary when the same symbol has several roles. Use a specific numerical comparison or a physical trend in each plot description. Store descriptions in the plot cell’s plot_alt metadata in display order. Keep controls keyboard accessible and expose values in physical or normalized units even when the slider uses a logarithm.

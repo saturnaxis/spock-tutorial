@@ -2,11 +2,15 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.4.7**
+**From Celestial Mechanics to SPOCK · v0.4.9**
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
 
 This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–13 are complete. The [guide map](Preamble/map.md) also describes the planned chapters on research applications.
+
+**[Open the tutorial](https://saturnaxis.github.io/spock-tutorial/home.html)** · [Getting started](Preamble/start.md) · [Glossary](Preamble/glossary.md)
+
+[Try the browser experiment](https://saturnaxis.github.io/spock-tutorial/book/Chapter_1/predicting-stability.html#move-the-horizon). Select **C endpoint** and **C + 1 orbit**. The same record gives two different answers when the requested deadline changes. No installation or account is needed.
 
 ## Start with one orbit
 
@@ -14,7 +18,7 @@ This guide assumes introductory mechanics, Kepler’s laws and basic Python. You
 2. In the HTML book, choose the rocket menu and select **Colab**. If you downloaded the notebook, open [Google Colab](https://colab.research.google.com/) and choose **File → Upload notebook**.
 3. Choose **Runtime → Run all**. You should find about 27.4 million years. Double the period and rerun the notebook. Which times change by the same factor?
 
-If you have the HTML preview ZIP, extract it and open `index.html`. The interactive figures work without a running Python kernel. A browser slider changes the displayed example. To change a calculation or save new results, edit and rerun the Python cells.
+If you have the HTML preview ZIP, extract it and open `index.html`. Equations and browser figures work offline after extraction. Videos, external links and Colab require internet access. A browser slider changes the displayed example. To change a calculation or save new results, edit and rerun the Python cells.
 
 ## Choose a question
 
@@ -55,6 +59,8 @@ You can also inspect the [saved library](data/library-s2020/README.md) directly.
 **The horizon matters.** All 200 survey systems reached 500 inner orbits. Their survival through a billion orbits remains unknown. Use the 24 compact examples to explore timestep sensitivity. Keep those examples separate when evaluating the survey.
 
 ## Explore the interactive figures
+
+In Chapter 4, double every orbital period. The semimajor axes grow, yet the gaps in mutual Hill radii stay fixed. In Figure 6.1, compare launch speeds of 1.95 and 2.05. Follow the purple markers to see where a swing becomes a full turn.
 
 In Chapter 8, enable **Nonadjacent** in Figure 8.2 and follow the curved resonance lines. Compare sampling coordinates in Figure 8.3, then try splitting the same families by row in Figure 8.4.
 

@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.4.7"
+git commit -m "Set up Jupyter Book preview v0.4.9"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.4.7 — Short descriptive title
+## v0.4.9 — Short descriptive title
 
 *2026-12-15*
 
@@ -77,6 +77,8 @@ Install the requirements for REBOUND 4.4.10. From the repository root run `pytho
 
 ## Reproduce the Chapter 4 survey
 
+The record fields use normalized units. The array axes_over_a1 replaces axes_AU. Compare the normalized G and the timestep before comparing trajectories. Roundoff and integration resolution can change individual chaotic outcomes.
+
 Run `python scripts/packing/regenerate.py` from the repository root with NumPy and REBOUND 4.4.10 installed. It executes the notebook cells marked `packing_source` and writes the 36 survey runs and 12 timestep checks to `scripts/packing/records.json`. It also verifies the four encounter times and pairs at Δ = 3 and saves star-relative trajectories in `scripts/packing/replay.json`. If you change the experiment, rerun and save the notebook with `SPOCK_STATIC_BUILD=1` for static figures, then rebuild the book. The HTML activities use the saved records without a kernel.
 
 ## Reproduce Chapter 5
@@ -84,6 +86,8 @@ Run `python scripts/packing/regenerate.py` from the repository root with NumPy a
 Run `python scripts/secular/regenerate.py` at the repository root to refresh both browser activities from the notebook calculations. Run the notebook to refresh its static plots before rebuilding.
 
 ## Reproduce Chapter 6
+
+Figure 6.1 uses scripts/labs/pendulum.js and the notebook function swing. Both take 800 fourth-order steps per small-amplitude period and use the analytic separatrix at speed 2. Check speeds 1.95 and 2.05 on either side of this boundary. Figure 6.2 is the independent REBOUND experiment.
 
 Run `python scripts/resonance/regenerate.py` at the repository root. The script executes the notebook's marked science cells, including the two finer runs, and embeds the 24 baseline records in the browser activity. The scan uses full-record minimum distances. Angle histories use the selected window at four samples per inner orbit. Run the notebook separately to refresh its static figures.
 
@@ -122,3 +126,9 @@ See [the compact experiment](data/training/README.md). Run the trusted notebook 
 ## Reproduce Chapter 13
 
 Follow the [validation data notes](data/validation/README.md). Check the untouched Chapter 12 model and 73 eligible systems before interpreting scores. Rebuild after exporting the curves. The controls should show undefined precision for an empty shortlist and the calibration table should omit empty bins.
+
+## Offline rendering and accessibility
+
+The Sphinx build copies the MathJax 3.2.2 distribution from `scripts/vendor/mathjax` to `_static/mathjax` via lab_assets. The bundled ES5 tree retains the tex-mml-chtml entry point, support modules, fonts, package metadata and Apache license. A replacement must preserve these relative paths. Do not put these scripts in the globally discovered JavaScript directory.
+
+Each plot cell has an ordered list of descriptions in `metadata.plot_alt`. The plot_descriptions extension transfers them to generated images after notebook execution. Keep the order synchronized with the outputs. Build with warnings treated as errors. Extract the preview, disable network access and check the equations, Chapter 1 endpoint controls, internal links and the glossary.

@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.4.9 — Exploring the guide without installation
+
+*2026-12-16*
+
+The homepage opens with a browser experiment. Getting started covers personal computing, larger surveys and troubleshooting. A linked glossary collects the notation and the guide map marks planned chapters. The HTML preview includes MathJax, saved plot descriptions and corrected horizon instructions. The two Chapter 5 activities declare their language and document titles.
+
+## v0.4.8 — Normalized orbits and the pendulum model
+
+*2026-12-16*
+
+Chapter 4 uses the stellar mass, inner semimajor axis and inner period as units throughout its calculations and five figures. Regenerated integrations change some chaotic encounter records. Chapter 6 links a pendulum, phase portrait and continuous angle in Figure 6.1. The planetary scan is now Figure 6.2. The style guide emphasizes independent exploration.
+
 ## v0.4.7 — Interpreting validation results
 
 *2026-12-16*

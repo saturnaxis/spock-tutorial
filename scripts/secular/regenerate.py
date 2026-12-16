@@ -13,7 +13,8 @@ def series(z):
     return [abs(x).round(7).tolist() for x in (z[:,0],z[:,1],z[:,1]-z[:,0],(9*z[:,0]+15*z[:,1])/24)]
 data=[[series(d[k]) for k in keys] for keys in ['bc','ef']]
 def page(key,controls,script):
-    Path('_static/'+key+'.html').write_text('''<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><link rel="stylesheet" href="labs/lab-ui.css"><body class="compact"><header class="lab-head"><h2 id="labtitle"></h2><button id="reset">Reset</button></header><header>'''+controls+'''</header><p id="readout" aria-live="polite"></p><canvas width="1280" height="660"></canvas><script>
+    title = "Relative eccentricity and apsidal angle" if key == "angle" else "Eccentricity history of a pair or trio"
+    Path('_static/'+key+'.html').write_text('''<!doctype html><html lang="en"><meta charset=utf-8><title>'''+title+'''</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;color:#18334b;background:#f3f8fa;margin:0;padding:12px;text-align:center}input{vertical-align:middle;accent-color:teal}select{font:inherit}canvas{width:100%;max-width:640px}</style><link rel="stylesheet" href="labs/lab-ui.css"><body class="compact"><header class="lab-head"><h2 id="labtitle"></h2><button id="reset">Reset</button></header><header>'''+controls+'''</header><p id="readout" aria-live="polite"></p><canvas width="1280" height="660"></canvas><script>
 const ctx=document.querySelector('canvas').getContext('2d'),el=id=>document.getElementById(id)
 ctx.scale(2,2);ctx.font="16px system-ui"
 function line(x,y,u,v,color,w=2){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendulum and resonance</title><link rel="stylesheet" href="labs/lab-ui.css">
+<style>
+#pair{display:grid;grid-template-columns: .85fr 1.15fr;gap:8px;align-items:center}
+svg{border-radius:9px;max-width:none}#plot{margin-top:8px}#buttons button{flex:auto}
+#status{font-weight:650;color:#006967}#options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+@media(max-width:530px){#pair{grid-template-columns:1fr}#rod{max-width:235px;margin:auto;width:100%}}
+</style>
+<body class="compact"><div class="lab-head"><h2>6.1 · Swing or turn?</h2><button id="reset">Reset</button></div>
+<div id="controls"><label>Launch speed v₀<output id="speedVal"></output><input id="speed" type="range" min="0" max="2.8" step=".05" value="1.95"></label>
+<label>Time / T₀<output id="timeVal"></output><input id="time" type="range" min="0" max="3" step=".001" value="0"></label></div>
+<div id="buttons"><button data-v=".30">0.30</button><button data-v="1.95">1.95</button><button data-v="2">2.00</button><button data-v="2.05">2.05</button><button id="play">Play</button></div>
+<div id="options"><label><input type="checkbox" id="harmonic"> Harmonic comparison</label><span id="status" aria-live="polite"></span></div>
+<div id="pair"><div id="rod"></div><div id="phase"></div></div>
+<div id="plot"></div><div id="readout"></div><div id="key">The purple markers show the same instant. Orange dashes in the phase portrait mark the separatrix. One T₀ is a small swing’s period.</div>
+<script src="labs/pendulum.js"></script><script src="labs/lab-ui.js"></script></body></html>
