@@ -94,3 +94,10 @@ div.math mjx-container[display="true"] {
     padding-top: 0.35em;
     padding-bottom: 0.35em;
 }
+
+/* Expand the book layout on wide screens */
+@media (min-width: 88rem) {
+    .bd-page-width {
+        max-width: 108rem;
+    }
+}
