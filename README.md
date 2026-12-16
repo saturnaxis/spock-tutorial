@@ -2,11 +2,11 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.4.5**
+**From Celestial Mechanics to SPOCK · v0.4.7**
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
 
-This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–12 are complete. The [guide map](Preamble/map.md) also describes the planned chapters on validation and applications.
+This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–13 are complete. The [guide map](Preamble/map.md) also describes the planned chapters on research applications.
 
 ## Start with one orbit
 
@@ -32,6 +32,7 @@ If you have the HTML preview ZIP, extract it and open `index.html`. The interact
 | How do ten measurements summarize a short orbit history? | [10 · Physically motivated features](book/Chapter_10/feature-engineering.ipynb) |
 | How does a decision tree combine two measurements? | [11 · Classification with decision trees](book/Chapter_11/decision-trees.ipynb) |
 | Can short integrations improve on a spacing rule? | [12 · Training a stability classifier](book/Chapter_12/training.ipynb) |
+| Does a score of 0.8 mean eight systems in ten survive? | [13 · Validating stability predictions](book/Chapter_13/validation.ipynb) |
 
 ## Run locally
 
@@ -64,6 +65,8 @@ In Chapter 10, follow the outer pair’s resonance strength in Figure 10.2. Excl
 In Chapter 11, trace demo-18 through the tree. Increase the minimum number of systems per leaf from one to two. Which predictions change when you hold each system out in turn?
 
 In Chapter 12, vary the penalty in Figure 12.2 and watch the leaf correction shrink. Then compare the learning curves at rates 0.03 and 0.30. Use **Next error** in Figure 12.4 to trace a missed prediction. The notebook saves the model and training settings in `compact-model`.
+
+In Chapter 13, raise the threshold from 0.5 to 0.9. Compare the systems kept with the encounters admitted. Then square the scores in Figure 13.3 to see how calibration can change while the ranking stays fixed.
 
 ## Read further
 

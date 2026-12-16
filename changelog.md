@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.4.7 — Interpreting validation results
+
+*2026-12-16*
+
+Chapter 13 now counts survivor–encounter pairs, checks the evidence near a score of 0.8, follows one family bootstrap draw and separates the effects of prevalence and classifier performance. A paired example traces f78-4 across both mass settings. The interactive and video audit identifies potential additions.
+
+## v0.4.6 — Validating stability predictions
+
+*2026-12-16*
+
+Chapter 13 completes Unit IV. The frozen Chapter 12 classifier predicts outcomes for reserved families and a second set of integrations with twice the planet mass. Three interactive figures explore threshold decisions, ROC and precision–recall curves, and calibration. The release includes a family bootstrap, a StatQuest Watch lesson and reproducible score tables.
+
 ## v0.4.5 — Log loss and leaf corrections
 
 *2026-12-15*

@@ -13,7 +13,7 @@ Each unit owns one minor version. Each completed chapter gets its own release wi
 
 ## Current unit
  
-Unit IV begins with measurements from a short orbit history. Chapter 11 combines two measurements in a decision tree and examines how its predictions change after refitting. Chapter 12 compares a boosted classifier with spacing rules on a larger population split by family.
+Unit IV begins with measurements from a short orbit history. Chapter 11 combines two measurements in a decision tree and examines how its predictions change after refitting. Chapter 12 compares a boosted classifier with spacing rules on a larger population split by family. Chapter 13 tests those predictions on reserved families and doubles the planet masses to probe transfer.
 
 | Release | Chapter |
 | --- | --- |
@@ -23,7 +23,9 @@ Unit IV begins with measurements from a short orbit history. Chapter 11 combines
 | v0.4.3 | 12 · [Training a stability classifier](book/Chapter_12/training.ipynb) · complete |
 | v0.4.4 | 12 · Collapsible setup and XGBoost 3.2.0 · complete |
 | v0.4.5 | 12 · Log loss, leaf corrections and four-model comparison · complete |
-| v0.4.6 | 13 · Validating stability predictions · planned |
+| v0.4.6 | 13 · [Validating stability predictions](book/Chapter_13/validation.ipynb) · complete |
+| v0.4.7 | 13 · Worked validation examples and [media audit](Chapter_13_audit.md) · complete |
+| v0.5.0 | 14 · Inside the SPOCK package · planned |
 
 ## Unit III
  

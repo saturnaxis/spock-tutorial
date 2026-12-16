@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.4.5"
+git commit -m "Set up Jupyter Book preview v0.4.7"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.4.5 — Short descriptive title
+## v0.4.7 — Short descriptive title
 
 *2026-12-15*
 
@@ -91,7 +91,7 @@ Run `python scripts/resonance/regenerate.py` at the repository root. The script 
 
 Run `python scripts/chaos/regenerate.py` in the repository root to rebuild the five baseline histories, independent outcomes, nine-shadow comparison and classifier activity from the notebook. Re-execute the notebook for the timestep, seed, shadow and IAS15 comparisons. Rebuild the book afterward. Expect chaotic encounter times to depend on floating-point arithmetic. Record the platform and REBOUND version when comparing results.
 
-The [video index](Video_audit.md) lists the seventeen inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
+The [video index](Video_audit.md) lists the eighteen inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
 
 ## Reproduce Chapter 8
 
@@ -118,3 +118,7 @@ Run the Chapter 11 notebook and refresh its saved outputs. Run `python scripts/t
 ## Reproduce Chapter 12
 
 See [the compact experiment](data/training/README.md). Run the trusted notebook in a writable folder, then run `python scripts/training/export.py` before building. Check the selected 30 rounds, two development errors and model reload. Keep the reserved families outside fitting and model selection.
+
+## Reproduce Chapter 13
+
+Follow the [validation data notes](data/validation/README.md). Check the untouched Chapter 12 model and 73 eligible systems before interpreting scores. Rebuild after exporting the curves. The controls should show undefined precision for an empty shortlist and the calibration table should omit empty bins.

@@ -401,3 +401,7 @@ State the prediction window, outcome horizon and positive class before fitting a
 ### Linked classifier activities
 
 Use the same system identifiers, outcome convention and full-precision predictions throughout a chapter. Round only for display. For a worked error, give the observed outcome and the probability assigned to that outcome. Label the optimum and applied correction separately with distinct markers. Keep supporting lessons in visible Watch admonitions and include a direct link in the notebook. Check figure references in the text, controls and README after renumbering.
+
+### Validation figures
+
+Name the positive class and report counts alongside rates. State which families were reserved and which choices were fixed before evaluation. Mark undefined ratios explicitly. Plot calibration points at the mean predicted score of each populated bin and include the count. Distinguish comparisons on all eligible systems from comparisons restricted to matched starts.

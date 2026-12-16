@@ -1,6 +1,6 @@
-# Videos in Chapters 3–12
+# Videos in Chapters 3–13
 
-*Editorial record · 15 December 2026 · v0.4.5*
+*Editorial record · 16 December 2026 · v0.4.7*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -23,6 +23,11 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 11 | [Decision and Classification Trees, Clearly Explained](https://www.youtube.com/watch?v=_L39rN6gz7Y) | Josh Starmer · StatQuest | Full video · [Gini impurity at 3:16](https://youtu.be/_L39rN6gz7Y?t=196) |
 | 12 | [How Do We Measure Success?](https://www.youtube.com/watch?v=1OBKnGfwIjI) | DataCamp | Full video · log loss |
 | 12 | [XGBoost Part 2 (of 4) — Classification](https://www.youtube.com/watch?v=8b1JEDvenQU) | Josh Starmer · StatQuest | Full video |
+| 13 | [ROC and AUC, Clearly Explained!](https://www.youtube.com/watch?v=4jRBRDbJemM) | Josh Starmer · StatQuest | Full video · operating points |
+
+## Chapter 13 recommendations
+
+See the [interactive and video audit](Chapter_13_audit.md) for proposed additions. Only the ROC lesson is currently embedded in Chapter 13.
 
 ## Maintenance
 
