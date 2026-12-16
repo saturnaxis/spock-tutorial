@@ -88,3 +88,9 @@ html article .admonition.watch-video > :not(.admonition-title) {
     height: auto;
     margin-inline: auto;
 }
+
+/* Prevent MathJax from clipping displayed equations */
+div.math mjx-container[display="true"] {
+    padding-top: 0.35em;
+    padding-bottom: 0.35em;
+}
