@@ -1,6 +1,6 @@
 # Videos in Chapters 3–13
 
-*Editorial record · 16 December 2026 · v0.4.7*
+*Editorial record · 16 December 2026 · v0.4.12*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -24,10 +24,25 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 12 | [How Do We Measure Success?](https://www.youtube.com/watch?v=1OBKnGfwIjI) | DataCamp | Full video · log loss |
 | 12 | [XGBoost Part 2 (of 4) — Classification](https://www.youtube.com/watch?v=8b1JEDvenQU) | Josh Starmer · StatQuest | Full video |
 | 13 | [ROC and AUC, Clearly Explained!](https://www.youtube.com/watch?v=4jRBRDbJemM) | Josh Starmer · StatQuest | Full video · operating points |
+| 13 | [Probability Calibration Workshop · Lesson 1](https://www.youtube.com/watch?v=QUXfYgGlwtU) | Brian Lucena | Full lesson · group frequencies |
+| 13 | [Bootstrapping Main Ideas!!!](https://www.youtube.com/watch?v=Xz0x-8-cgaQ) | Josh Starmer · StatQuest | Full lesson · resampling with replacement |
 
-## Chapter 13 recommendations
+## Duration and accessibility review
 
-See the [interactive and video audit](Chapter_13_audit.md) for proposed additions. Only the ROC lesson is currently embedded in Chapter 13.
+The build contains 20 optional lessons. Each has an attributed topic, a prompt, a named player inside a visible Watch box and a direct link. The chapter text and saved experiments can be used without playback. The clip lengths below come from the configured start and end seconds. They exclude advertising. For the 15 full lessons, the player supplies the runtime. Full durations, caption accuracy, transcripts and live embedding permissions remain unverified.
+
+| Chapter | Excerpt | Length |
+| --- | --- | --- |
+| 4 | Hill radius | 2:11 |
+| 6 | Libration and rotation | 1:23 |
+| 6 | Second pendulum excerpt | 1:04 |
+| 7 | Lyapunov exponents | 2:04 |
+| 9 | Survival data | 10:42 |
+| 10 | Mean and median under an extreme value | 5:27 |
+
+## Chapters 1–13 consistency review
+
+The opening clock now has one visible browser plot and a collapsed Python version. Chapters 2–4 separate compute cost, integration errors and encounter definitions. Chapters 5–7 retain distinct calculations alongside the new controls. Chapters 8–11 distinguish the 200 initial conditions, the small demonstration and the compact sample. Chapters 12–13 use the same 100-orbit feature window, 500-orbit deadline and family split. Scores use survival as the positive class. Early encounters have no score.
 
 ## Maintenance
 

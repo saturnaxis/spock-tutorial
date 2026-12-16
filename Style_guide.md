@@ -419,3 +419,7 @@ Give a direct link to a saved example before any setup instructions. Identify wh
 ## Worked examples in mechanics
 
 When a derivation changes representation, carry a concrete example through the change. Identify what each row or component represents, show one multiplication explicitly and interpret the result in orbital terms. Label any dimensionless example and distinguish its numbers from measured frequencies. Give a numerical indication of where an approximation breaks down. Link directly to existing saved experiments when readers can explore the same question there.
+
+## Shared experiments
+
+Identify the population when a chapter changes samples. Reuse a real identifier within the same population and show where an early stop prevents a prediction. Keep outcomes separate from inputs. Label normalized clocks, empirical rates and hypothetical rates explicitly. Retain distinct plots when they answer different questions. For video excerpts calculate the viewing time from the configured bounds. Only list a full runtime when verified.

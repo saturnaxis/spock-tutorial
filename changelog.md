@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.4.12 — From a planetary system to a validated prediction
+
+*2026-12-16*
+
+Chapters 8–13 trace a reserved start through two integrations, ten features, a fitted tree and validation. A family view shows the three sample partitions. Chapter 13 adds bootstrap, mass and precision experiments and Watch lessons on calibration and resampling. The release includes an updated media audit.
+
+## v0.4.11 — Two views of orbital dynamics
+
+*2026-12-16*
+
+Chapters 5 and 7 add a normal-mode explorer and synchronized views of planet separation and tangent growth. Chapters 5–7 connect the clocks, distances and perturbation norms to Chapter 4. The existing planetary mode plot retains its distinct angular momentum budget.
+
 ## v0.4.10 — From orbital clocks to chaos
 
 *2026-12-16*

@@ -2,6 +2,10 @@
 
 16 December 2026 · v0.4.7
 
+## Implementation in v0.4.12
+
+Figures 13.4–13.6 implement all three recommendations. The calibration and bootstrap lessons now appear in Watch boxes. The original proposal follows for context.
+
 ## Recommended additions
 
 The strongest addition is a family bootstrap activity. The current notebook gives the first draw and the final range, but a reader cannot yet follow the calculation from one draw to the distribution. For video, prioritize the calibration lesson. It addresses the question that opens the chapter.

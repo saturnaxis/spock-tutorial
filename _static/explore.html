@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital experiments</title>
+<style>
+*{box-sizing:border-box}body{margin:2px;font:16px/1.45 system-ui;color:#17354a;background:#f6f9fa;border:1px solid #aac1ca;border-radius:12px;padding:clamp(10px,2vw,20px)}
+header,form,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font-size:1.12rem;margin-bottom:12px}
+label{flex:auto;font-weight:600}button,select{font:inherit;color:inherit;border:1px solid #78959f;background:white;border-radius:6px;padding:6px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{background:#115968;color:white}
+:focus-visible{outline:3px solid #904c00;outline-offset:2px}
+input[type=range]{display:block;width:100%;accent-color:#006e70;min-height:28px;margin:0}
+#viz{margin:12px 0;background:white;border-radius:8px;padding:8px}
+svg{display:block;width:100%;max-height:324px;margin:auto}svg text{font:15px system-ui;fill:#17354a}
+output{display:block;font-variant-numeric:tabular-nums;border-top:1px solid #abc2ca;padding-top:10px}
+strong,b{color:#065f65}small{font-size:.9rem}p{margin:6px 0}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:4px;border-bottom:1px solid #dae4e7}
+</style>
+<header><b></b><button id="reset">Reset</button></header>
+<form></form><div id="viz"></div><output aria-live="polite"></output>
+<script src="labs/explore.js"></script></html>

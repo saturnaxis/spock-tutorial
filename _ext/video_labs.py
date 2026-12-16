@@ -38,8 +38,10 @@ def directives(app, name, source):
             title = heading.strip().removeprefix('**Optional video · ').removesuffix('**')
             author, content = body.split('\n',1)
             outer = chr(96)*4
+            lengths = [divmod(c["end"]-c["start"],60) for c in clips]
+            duration = ("Excerpt lengths · " + " and ".join(f"{m}:{s:02d}" for m,s in lengths)) if clips else "Full video · duration in the player"
             callout = (f'{outer}{{admonition}} Watch · {title}\n:class: watch-video\n\n'
-                       f'**{author.strip()}**\n\n{content.strip().replace(marker,block)}\n\n{outer}')
+                       f'**{author.strip()}** · {duration}\n\n{content.strip().replace(marker,block)}\n\n{outer}')
             text = text[:start] + callout + text[stop:]
         cell['source'] = text.splitlines(keepends=True)
     source[0] = json.dumps(book,ensure_ascii=False)

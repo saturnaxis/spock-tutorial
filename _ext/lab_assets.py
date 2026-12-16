@@ -11,4 +11,16 @@ def copy_assets(app):
 
 def setup(app):
     app.connect("builder-inited", copy_assets)
+    app.connect("html-page-context", insert_labs)
     return {"parallel_read_safe": True}
+
+
+def insert_labs(app, name, template, context, doctree):
+    import re
+    def frame(match):
+        key, title = match.groups()
+        return (f'<iframe class="scaling-lab" title="{title}" '
+                f'src="../../_static/explore.html?{key}" '
+                'style="width:100%;height:clamp(645px,calc(800px - 20vw),740px);border:0"></iframe>')
+    if 'body' in context:
+        context['body'] = re.sub(r'<!-- explore:(\w+) (.+?) -->', frame, context['body'])

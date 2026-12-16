@@ -28,7 +28,8 @@ Unit IV begins with measurements from a short orbit history. Chapter 11 combines
 | v0.4.8 | 4 and 6 · Normalized orbits and an interactive pendulum · complete |
 | v0.4.9 | Browser-first entry, glossary, offline math and plot descriptions · complete |
 | v0.4.10 | Worked examples in computational cost, numerical diagnostics and dynamical foundations · complete |
-| v0.4.11 | Simulation library and statistical interpretation · planned |
+| v0.4.11 | Mode superposition, tangent growth and normalized units · complete |
+| v0.4.12 | Simulation library and statistical interpretation · complete |
 | v0.5.0 | 14 · Inside the SPOCK package · planned |
 
 ## Unit III

@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.4.10"
+git commit -m "Set up Jupyter Book preview v0.4.12"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.4.10 — Short descriptive title
+## v0.4.12 — Short descriptive title
 
 *2026-12-15*
 
@@ -132,3 +132,7 @@ Follow the [validation data notes](data/validation/README.md). Check the untouch
 The Sphinx build copies the MathJax 3.2.2 distribution from `scripts/vendor/mathjax` to `_static/mathjax` via lab_assets. The bundled ES5 tree retains the tex-mml-chtml entry point, support modules, fonts, package metadata and Apache license. A replacement must preserve these relative paths. Do not put these scripts in the globally discovered JavaScript directory.
 
 Each plot cell has an ordered list of descriptions in `metadata.plot_alt`. The plot_descriptions extension transfers them to generated images after notebook execution. Keep the order synchronized with the outputs. Build with warnings treated as errors. Extract the preview, disable network access and check the equations, Chapter 1 endpoint controls, internal links and the glossary.
+
+Run `python scripts/chaos/separation.py` with REBOUND 4.4.10 to refresh the Chapter 7 paired curves after changing the system factory. The mode explorer uses the dimensionless two-mode model. The static planetary calculation includes a distinct angular momentum budget.
+
+After refreshing the training and validation archives, run `python scripts/validation/explorers.py` to rebuild the pipeline, split, precision, bootstrap and mass views. Rebuild the book and run `python scripts/check_media.py` from the source root to check the 13 chapters against the video registry and the cross-chapter links. This checks the generated markup only. Check live captions and embedding on the published site.
