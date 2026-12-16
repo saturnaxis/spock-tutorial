@@ -1,0 +1,225 @@
+system_id,run_id,horizon_orbits,survival_label,status
+s2020-0000-broad,s2020-0000-broad-H500-S50,500,1,t_max reached
+s2020-0000-focused,s2020-0000-focused-H500-S50,500,1,t_max reached
+s2020-0001-broad,s2020-0001-broad-H500-S50,500,1,t_max reached
+s2020-0001-focused,s2020-0001-focused-H500-S50,500,1,t_max reached
+s2020-0002-broad,s2020-0002-broad-H500-S50,500,1,t_max reached
+s2020-0002-focused,s2020-0002-focused-H500-S50,500,1,t_max reached
+s2020-0003-broad,s2020-0003-broad-H500-S50,500,1,t_max reached
+s2020-0003-focused,s2020-0003-focused-H500-S50,500,1,t_max reached
+s2020-0004-broad,s2020-0004-broad-H500-S50,500,1,t_max reached
+s2020-0004-focused,s2020-0004-focused-H500-S50,500,1,t_max reached
+s2020-0005-broad,s2020-0005-broad-H500-S50,500,1,t_max reached
+s2020-0005-focused,s2020-0005-focused-H500-S50,500,1,t_max reached
+s2020-0006-broad,s2020-0006-broad-H500-S50,500,1,t_max reached
+s2020-0006-focused,s2020-0006-focused-H500-S50,500,1,t_max reached
+s2020-0007-broad,s2020-0007-broad-H500-S50,500,1,t_max reached
+s2020-0007-focused,s2020-0007-focused-H500-S50,500,1,t_max reached
+s2020-0008-broad,s2020-0008-broad-H500-S50,500,1,t_max reached
+s2020-0008-focused,s2020-0008-focused-H500-S50,500,1,t_max reached
+s2020-0009-broad,s2020-0009-broad-H500-S50,500,1,t_max reached
+s2020-0009-focused,s2020-0009-focused-H500-S50,500,1,t_max reached
+s2020-0010-broad,s2020-0010-broad-H500-S50,500,1,t_max reached
+s2020-0010-focused,s2020-0010-focused-H500-S50,500,1,t_max reached
+s2020-0011-broad,s2020-0011-broad-H500-S50,500,1,t_max reached
+s2020-0011-focused,s2020-0011-focused-H500-S50,500,1,t_max reached
+s2020-0012-broad,s2020-0012-broad-H500-S50,500,1,t_max reached
+s2020-0012-focused,s2020-0012-focused-H500-S50,500,1,t_max reached
+s2020-0013-broad,s2020-0013-broad-H500-S50,500,1,t_max reached
+s2020-0013-focused,s2020-0013-focused-H500-S50,500,1,t_max reached
+s2020-0014-broad,s2020-0014-broad-H500-S50,500,1,t_max reached
+s2020-0014-focused,s2020-0014-focused-H500-S50,500,1,t_max reached
+s2020-0015-broad,s2020-0015-broad-H500-S50,500,1,t_max reached
+s2020-0015-focused,s2020-0015-focused-H500-S50,500,1,t_max reached
+s2020-0016-broad,s2020-0016-broad-H500-S50,500,1,t_max reached
+s2020-0016-focused,s2020-0016-focused-H500-S50,500,1,t_max reached
+s2020-0017-broad,s2020-0017-broad-H500-S50,500,1,t_max reached
+s2020-0017-focused,s2020-0017-focused-H500-S50,500,1,t_max reached
+s2020-0018-broad,s2020-0018-broad-H500-S50,500,1,t_max reached
+s2020-0018-focused,s2020-0018-focused-H500-S50,500,1,t_max reached
+s2020-0019-broad,s2020-0019-broad-H500-S50,500,1,t_max reached
+s2020-0019-focused,s2020-0019-focused-H500-S50,500,1,t_max reached
+s2020-0020-broad,s2020-0020-broad-H500-S50,500,1,t_max reached
+s2020-0020-focused,s2020-0020-focused-H500-S50,500,1,t_max reached
+s2020-0021-broad,s2020-0021-broad-H500-S50,500,1,t_max reached
+s2020-0021-focused,s2020-0021-focused-H500-S50,500,1,t_max reached
+s2020-0022-broad,s2020-0022-broad-H500-S50,500,1,t_max reached
+s2020-0022-focused,s2020-0022-focused-H500-S50,500,1,t_max reached
+s2020-0023-broad,s2020-0023-broad-H500-S50,500,1,t_max reached
+s2020-0023-focused,s2020-0023-focused-H500-S50,500,1,t_max reached
+s2020-0024-broad,s2020-0024-broad-H500-S50,500,1,t_max reached
+s2020-0024-focused,s2020-0024-focused-H500-S50,500,1,t_max reached
+s2020-0025-broad,s2020-0025-broad-H500-S50,500,1,t_max reached
+s2020-0025-focused,s2020-0025-focused-H500-S50,500,1,t_max reached
+s2020-0026-broad,s2020-0026-broad-H500-S50,500,1,t_max reached
+s2020-0026-focused,s2020-0026-focused-H500-S50,500,1,t_max reached
+s2020-0027-broad,s2020-0027-broad-H500-S50,500,1,t_max reached
+s2020-0027-focused,s2020-0027-focused-H500-S50,500,1,t_max reached
+s2020-0028-broad,s2020-0028-broad-H500-S50,500,1,t_max reached
+s2020-0028-focused,s2020-0028-focused-H500-S50,500,1,t_max reached
+s2020-0029-broad,s2020-0029-broad-H500-S50,500,1,t_max reached
+s2020-0029-focused,s2020-0029-focused-H500-S50,500,1,t_max reached
+s2020-0030-broad,s2020-0030-broad-H500-S50,500,1,t_max reached
+s2020-0030-focused,s2020-0030-focused-H500-S50,500,1,t_max reached
+s2020-0031-broad,s2020-0031-broad-H500-S50,500,1,t_max reached
+s2020-0031-focused,s2020-0031-focused-H500-S50,500,1,t_max reached
+s2020-0032-broad,s2020-0032-broad-H500-S50,500,1,t_max reached
+s2020-0032-focused,s2020-0032-focused-H500-S50,500,1,t_max reached
+s2020-0033-broad,s2020-0033-broad-H500-S50,500,1,t_max reached
+s2020-0033-focused,s2020-0033-focused-H500-S50,500,1,t_max reached
+s2020-0034-broad,s2020-0034-broad-H500-S50,500,1,t_max reached
+s2020-0034-focused,s2020-0034-focused-H500-S50,500,1,t_max reached
+s2020-0035-broad,s2020-0035-broad-H500-S50,500,1,t_max reached
+s2020-0035-focused,s2020-0035-focused-H500-S50,500,1,t_max reached
+s2020-0036-broad,s2020-0036-broad-H500-S50,500,1,t_max reached
+s2020-0036-focused,s2020-0036-focused-H500-S50,500,1,t_max reached
+s2020-0037-broad,s2020-0037-broad-H500-S50,500,1,t_max reached
+s2020-0037-focused,s2020-0037-focused-H500-S50,500,1,t_max reached
+s2020-0038-broad,s2020-0038-broad-H500-S50,500,1,t_max reached
+s2020-0038-focused,s2020-0038-focused-H500-S50,500,1,t_max reached
+s2020-0039-broad,s2020-0039-broad-H500-S50,500,1,t_max reached
+s2020-0039-focused,s2020-0039-focused-H500-S50,500,1,t_max reached
+s2020-0040-broad,s2020-0040-broad-H500-S50,500,1,t_max reached
+s2020-0040-focused,s2020-0040-focused-H500-S50,500,1,t_max reached
+s2020-0041-broad,s2020-0041-broad-H500-S50,500,1,t_max reached
+s2020-0041-focused,s2020-0041-focused-H500-S50,500,1,t_max reached
+s2020-0042-broad,s2020-0042-broad-H500-S50,500,1,t_max reached
+s2020-0042-focused,s2020-0042-focused-H500-S50,500,1,t_max reached
+s2020-0043-broad,s2020-0043-broad-H500-S50,500,1,t_max reached
+s2020-0043-focused,s2020-0043-focused-H500-S50,500,1,t_max reached
+s2020-0044-broad,s2020-0044-broad-H500-S50,500,1,t_max reached
+s2020-0044-focused,s2020-0044-focused-H500-S50,500,1,t_max reached
+s2020-0045-broad,s2020-0045-broad-H500-S50,500,1,t_max reached
+s2020-0045-focused,s2020-0045-focused-H500-S50,500,1,t_max reached
+s2020-0046-broad,s2020-0046-broad-H500-S50,500,1,t_max reached
+s2020-0046-focused,s2020-0046-focused-H500-S50,500,1,t_max reached
+s2020-0047-broad,s2020-0047-broad-H500-S50,500,1,t_max reached
+s2020-0047-focused,s2020-0047-focused-H500-S50,500,1,t_max reached
+s2020-0048-broad,s2020-0048-broad-H500-S50,500,1,t_max reached
+s2020-0048-focused,s2020-0048-focused-H500-S50,500,1,t_max reached
+s2020-0049-broad,s2020-0049-broad-H500-S50,500,1,t_max reached
+s2020-0049-focused,s2020-0049-focused-H500-S50,500,1,t_max reached
+s2020-0050-broad,s2020-0050-broad-H500-S50,500,1,t_max reached
+s2020-0050-focused,s2020-0050-focused-H500-S50,500,1,t_max reached
+s2020-0051-broad,s2020-0051-broad-H500-S50,500,1,t_max reached
+s2020-0051-focused,s2020-0051-focused-H500-S50,500,1,t_max reached
+s2020-0052-broad,s2020-0052-broad-H500-S50,500,1,t_max reached
+s2020-0052-focused,s2020-0052-focused-H500-S50,500,1,t_max reached
+s2020-0053-broad,s2020-0053-broad-H500-S50,500,1,t_max reached
+s2020-0053-focused,s2020-0053-focused-H500-S50,500,1,t_max reached
+s2020-0054-broad,s2020-0054-broad-H500-S50,500,1,t_max reached
+s2020-0054-focused,s2020-0054-focused-H500-S50,500,1,t_max reached
+s2020-0055-broad,s2020-0055-broad-H500-S50,500,1,t_max reached
+s2020-0055-focused,s2020-0055-focused-H500-S50,500,1,t_max reached
+s2020-0056-broad,s2020-0056-broad-H500-S50,500,1,t_max reached
+s2020-0056-focused,s2020-0056-focused-H500-S50,500,1,t_max reached
+s2020-0057-broad,s2020-0057-broad-H500-S50,500,1,t_max reached
+s2020-0057-focused,s2020-0057-focused-H500-S50,500,1,t_max reached
+s2020-0058-broad,s2020-0058-broad-H500-S50,500,1,t_max reached
+s2020-0058-focused,s2020-0058-focused-H500-S50,500,1,t_max reached
+s2020-0059-broad,s2020-0059-broad-H500-S50,500,1,t_max reached
+s2020-0059-focused,s2020-0059-focused-H500-S50,500,1,t_max reached
+s2020-0060-broad,s2020-0060-broad-H500-S50,500,1,t_max reached
+s2020-0060-focused,s2020-0060-focused-H500-S50,500,1,t_max reached
+s2020-0061-broad,s2020-0061-broad-H500-S50,500,1,t_max reached
+s2020-0061-focused,s2020-0061-focused-H500-S50,500,1,t_max reached
+s2020-0062-broad,s2020-0062-broad-H500-S50,500,1,t_max reached
+s2020-0062-focused,s2020-0062-focused-H500-S50,500,1,t_max reached
+s2020-0063-broad,s2020-0063-broad-H500-S50,500,1,t_max reached
+s2020-0063-focused,s2020-0063-focused-H500-S50,500,1,t_max reached
+s2020-0064-broad,s2020-0064-broad-H500-S50,500,1,t_max reached
+s2020-0064-focused,s2020-0064-focused-H500-S50,500,1,t_max reached
+s2020-0065-broad,s2020-0065-broad-H500-S50,500,1,t_max reached
+s2020-0065-focused,s2020-0065-focused-H500-S50,500,1,t_max reached
+s2020-0066-broad,s2020-0066-broad-H500-S50,500,1,t_max reached
+s2020-0066-focused,s2020-0066-focused-H500-S50,500,1,t_max reached
+s2020-0067-broad,s2020-0067-broad-H500-S50,500,1,t_max reached
+s2020-0067-focused,s2020-0067-focused-H500-S50,500,1,t_max reached
+s2020-0068-broad,s2020-0068-broad-H500-S50,500,1,t_max reached
+s2020-0068-focused,s2020-0068-focused-H500-S50,500,1,t_max reached
+s2020-0069-broad,s2020-0069-broad-H500-S50,500,1,t_max reached
+s2020-0069-focused,s2020-0069-focused-H500-S50,500,1,t_max reached
+s2020-0070-broad,s2020-0070-broad-H500-S50,500,1,t_max reached
+s2020-0070-focused,s2020-0070-focused-H500-S50,500,1,t_max reached
+s2020-0071-broad,s2020-0071-broad-H500-S50,500,1,t_max reached
+s2020-0071-focused,s2020-0071-focused-H500-S50,500,1,t_max reached
+s2020-0072-broad,s2020-0072-broad-H500-S50,500,1,t_max reached
+s2020-0072-focused,s2020-0072-focused-H500-S50,500,1,t_max reached
+s2020-0073-broad,s2020-0073-broad-H500-S50,500,1,t_max reached
+s2020-0073-focused,s2020-0073-focused-H500-S50,500,1,t_max reached
+s2020-0074-broad,s2020-0074-broad-H500-S50,500,1,t_max reached
+s2020-0074-focused,s2020-0074-focused-H500-S50,500,1,t_max reached
+s2020-0075-broad,s2020-0075-broad-H500-S50,500,1,t_max reached
+s2020-0075-focused,s2020-0075-focused-H500-S50,500,1,t_max reached
+s2020-0076-broad,s2020-0076-broad-H500-S50,500,1,t_max reached
+s2020-0076-focused,s2020-0076-focused-H500-S50,500,1,t_max reached
+s2020-0077-broad,s2020-0077-broad-H500-S50,500,1,t_max reached
+s2020-0077-focused,s2020-0077-focused-H500-S50,500,1,t_max reached
+s2020-0078-broad,s2020-0078-broad-H500-S50,500,1,t_max reached
+s2020-0078-focused,s2020-0078-focused-H500-S50,500,1,t_max reached
+s2020-0079-broad,s2020-0079-broad-H500-S50,500,1,t_max reached
+s2020-0079-focused,s2020-0079-focused-H500-S50,500,1,t_max reached
+s2020-0080-broad,s2020-0080-broad-H500-S50,500,1,t_max reached
+s2020-0080-focused,s2020-0080-focused-H500-S50,500,1,t_max reached
+s2020-0081-broad,s2020-0081-broad-H500-S50,500,1,t_max reached
+s2020-0081-focused,s2020-0081-focused-H500-S50,500,1,t_max reached
+s2020-0082-broad,s2020-0082-broad-H500-S50,500,1,t_max reached
+s2020-0082-focused,s2020-0082-focused-H500-S50,500,1,t_max reached
+s2020-0083-broad,s2020-0083-broad-H500-S50,500,1,t_max reached
+s2020-0083-focused,s2020-0083-focused-H500-S50,500,1,t_max reached
+s2020-0084-broad,s2020-0084-broad-H500-S50,500,1,t_max reached
+s2020-0084-focused,s2020-0084-focused-H500-S50,500,1,t_max reached
+s2020-0085-broad,s2020-0085-broad-H500-S50,500,1,t_max reached
+s2020-0085-focused,s2020-0085-focused-H500-S50,500,1,t_max reached
+s2020-0086-broad,s2020-0086-broad-H500-S50,500,1,t_max reached
+s2020-0086-focused,s2020-0086-focused-H500-S50,500,1,t_max reached
+s2020-0087-broad,s2020-0087-broad-H500-S50,500,1,t_max reached
+s2020-0087-focused,s2020-0087-focused-H500-S50,500,1,t_max reached
+s2020-0088-broad,s2020-0088-broad-H500-S50,500,1,t_max reached
+s2020-0088-focused,s2020-0088-focused-H500-S50,500,1,t_max reached
+s2020-0089-broad,s2020-0089-broad-H500-S50,500,1,t_max reached
+s2020-0089-focused,s2020-0089-focused-H500-S50,500,1,t_max reached
+s2020-0090-broad,s2020-0090-broad-H500-S50,500,1,t_max reached
+s2020-0090-focused,s2020-0090-focused-H500-S50,500,1,t_max reached
+s2020-0091-broad,s2020-0091-broad-H500-S50,500,1,t_max reached
+s2020-0091-focused,s2020-0091-focused-H500-S50,500,1,t_max reached
+s2020-0092-broad,s2020-0092-broad-H500-S50,500,1,t_max reached
+s2020-0092-focused,s2020-0092-focused-H500-S50,500,1,t_max reached
+s2020-0093-broad,s2020-0093-broad-H500-S50,500,1,t_max reached
+s2020-0093-focused,s2020-0093-focused-H500-S50,500,1,t_max reached
+s2020-0094-broad,s2020-0094-broad-H500-S50,500,1,t_max reached
+s2020-0094-focused,s2020-0094-focused-H500-S50,500,1,t_max reached
+s2020-0095-broad,s2020-0095-broad-H500-S50,500,1,t_max reached
+s2020-0095-focused,s2020-0095-focused-H500-S50,500,1,t_max reached
+s2020-0096-broad,s2020-0096-broad-H500-S50,500,1,t_max reached
+s2020-0096-focused,s2020-0096-focused-H500-S50,500,1,t_max reached
+s2020-0097-broad,s2020-0097-broad-H500-S50,500,1,t_max reached
+s2020-0097-focused,s2020-0097-focused-H500-S50,500,1,t_max reached
+s2020-0098-broad,s2020-0098-broad-H500-S50,500,1,t_max reached
+s2020-0098-focused,s2020-0098-focused-H500-S50,500,1,t_max reached
+s2020-0099-broad,s2020-0099-broad-H500-S50,500,1,t_max reached
+s2020-0099-focused,s2020-0099-focused-H500-S50,500,1,t_max reached
+demo-00,demo-00-H500-S50,500,0,encounter
+demo-01,demo-01-H500-S50,500,0,encounter
+demo-02,demo-02-H500-S50,500,0,encounter
+demo-03,demo-03-H500-S50,500,0,encounter
+demo-04,demo-04-H500-S50,500,0,encounter
+demo-05,demo-05-H500-S50,500,0,encounter
+demo-06,demo-06-H500-S50,500,0,encounter
+demo-07,demo-07-H500-S50,500,0,encounter
+demo-08,demo-08-H500-S50,500,0,encounter
+demo-09,demo-09-H500-S50,500,0,encounter
+demo-10,demo-10-H500-S50,500,0,encounter
+demo-11,demo-11-H500-S50,500,0,encounter
+demo-12,demo-12-H500-S50,500,0,encounter
+demo-13,demo-13-H500-S50,500,0,encounter
+demo-14,demo-14-H500-S50,500,0,encounter
+demo-15,demo-15-H500-S50,500,0,encounter
+demo-16,demo-16-H500-S50,500,0,encounter
+demo-17,demo-17-H500-S50,500,0,encounter
+demo-18,demo-18-H500-S50,500,1,t_max reached
+demo-19,demo-19-H500-S50,500,1,t_max reached
+demo-20,demo-20-H500-S50,500,0,encounter
+demo-21,demo-21-H500-S50,500,0,encounter
+demo-22,demo-22-H500-S50,500,0,encounter
+demo-23,demo-23-H500-S50,500,1,t_max reached

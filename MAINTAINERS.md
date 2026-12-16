@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.3.2"
+git commit -m "Set up Jupyter Book preview v0.4.2"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.3.2 — Short descriptive title
+## v0.4.2 — Short descriptive title
 
 *2026-12-15*
 
@@ -91,7 +91,7 @@ Run `python scripts/resonance/regenerate.py` at the repository root. The script 
 
 Run `python scripts/chaos/regenerate.py` in the repository root to rebuild the five baseline histories, independent outcomes, nine-shadow comparison and classifier activity from the notebook. Re-execute the notebook for the timestep, seed, shadow and IAS15 comparisons. Rebuild the book afterward. Expect chaotic encounter times to depend on floating-point arithmetic. Record the platform and REBOUND version when comparing results.
 
-The [video index](Video_audit.md) lists the nine inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
+The [video index](Video_audit.md) lists the fifteen inline players. Install the updated requirements before building. The classic Sphinx build uses `sphinxcontrib.youtube` in standard mode. The notebook links open directly on YouTube. Test sign-in and playback on the deployed HTTPS site.
 
 ## Reproduce Chapter 8
 
@@ -106,3 +106,11 @@ Run [Chapter 9](book/Chapter_9/stability-labels.ipynb) with REBOUND 4.4.10, Pyth
 ## Unit III browser checks
 
 The classic build uses `_ext/unit3_labs.py` to export the archived durations and embed the activities in `_static/unit3.html`. Browser calculations live in `scripts/labs/unit3.js`. The two access points for the measured planner share one implementation. The new sampling and survival examples use the same deterministic sequence in Python and JavaScript. Keep the stream parameters, horizon boundaries and normalization identical. At the defaults expect 30 split families, 38 unknown synthetic outcomes and 240 budgeted runs. Compare against the live notebook after changing a default.
+
+## Reproduce Chapter 10
+
+Run `python scripts/features/regenerate.py` from the root with the trusted Chapter 10 notebook. Verify the [feature audit and example join](data/features/README.md). Refresh the saved notebook outputs in a clean working directory. The classic build copies the histories and audit counts into the offline HTML preview. Recheck the reported numbers and both window lengths after any changes. The optional parity check described in the feature script directory uses the reference implementation separately from the book environment.
+
+## Reproduce Chapter 11
+
+Run the Chapter 11 notebook and refresh its saved outputs. Run `python scripts/trees/regenerate.py` from the repository root to execute the trusted tree-core cells and refresh the browser data. Rebuild the book and check that the default depth-two tree fits nine systems and correctly classifies three when each is held out in turn. Treat this comparison as a sensitivity exercise.

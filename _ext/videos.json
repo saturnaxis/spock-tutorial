@@ -72,5 +72,41 @@
         "end": 810
       }
     ]
+  },
+  "ABV2YS9jbzE": {
+    "title": "From raw data to physical features",
+    "author": "MathWorks · MATLAB",
+    "clips": []
+  },
+  "SzZ6GpcfoQY": {
+    "title": "Mean, variance and standard deviation",
+    "author": "Josh Starmer · StatQuest",
+    "clips": []
+  },
+  "9QtL7m3YS9I": {
+    "title": "Feature Engineering for Time Series Forecasting",
+    "author": "Kishan Manani · PyData London 2022",
+    "clips": []
+  },
+  "7iYXTUbFBFQ": {
+    "title": "How a single extreme value changes the mean and median",
+    "author": "Sulock Math",
+    "clips": [
+      {
+        "label": "Resistance · 1:00–6:27",
+        "start": 60,
+        "end": 387
+      }
+    ]
+  },
+  "CiATem2LwC0": {
+    "title": "Choosing a measurement window",
+    "author": "Soledad Galli · Train in Data",
+    "clips": []
+  },
+  "_L39rN6gz7Y": {
+    "title": "Decision and Classification Trees, Clearly Explained",
+    "author": "Josh Starmer · StatQuest",
+    "clips": []
   }
 }

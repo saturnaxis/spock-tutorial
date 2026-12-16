@@ -13,6 +13,17 @@ Each unit owns one minor version. Each completed chapter gets its own release wi
 
 ## Current unit
  
+Unit IV begins with measurements from a short orbit history. Chapter 11 combines two measurements in a decision tree and examines how its predictions change after refitting.
+
+| Release | Chapter |
+| --- | --- |
+| v0.4.0 | 10 · [Physically motivated features](book/Chapter_10/feature-engineering.ipynb) · complete |
+| v0.4.1 | Chapter 10 · Statistical summaries and five Watch videos · complete |
+| v0.4.2 | 11 · [Classification with decision trees](book/Chapter_11/decision-trees.ipynb) · complete |
+| v0.4.3 | 12 · Training a stability classifier · planned |
+
+## Unit III
+ 
 Unit III starts with sample design. Chapter 9 attaches integration outcomes to the saved system identifiers.
 
 | Release | Chapter |

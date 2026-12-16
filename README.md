@@ -2,11 +2,11 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.3.2**
+**From Celestial Mechanics to SPOCK · v0.4.2**
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
 
-This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–9 are complete. The [guide map](Preamble/map.md) also describes the planned chapters on features, training, validation and applications.
+This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–11 are complete. The [guide map](Preamble/map.md) also describes the planned chapters on training, validation and applications.
 
 ## Start with one orbit
 
@@ -29,6 +29,8 @@ If you have the HTML preview ZIP, extract it and open `index.html`. The interact
 | Does chaotic motion predict an encounter? | [7 · Chaos and predictability](book/Chapter_7/chaos.ipynb) |
 | Which configurations might a survey miss? | [8 · Designing a training population](book/Chapter_8/training-population.ipynb) |
 | How do I turn integrations into reliable labels? | [9 · Building a library of labeled integrations](book/Chapter_9/stability-labels.ipynb) |
+| How do ten measurements summarize a short orbit history? | [10 · Physically motivated features](book/Chapter_10/feature-engineering.ipynb) |
+| How does a decision tree combine two measurements? | [11 · Classification with decision trees](book/Chapter_11/decision-trees.ipynb) |
 
 ## Run locally
 
@@ -55,6 +57,10 @@ You can also inspect the [saved library](data/library-s2020/README.md) directly.
 In Chapter 8, enable **Nonadjacent** in Figure 8.2 and follow the curved resonance lines. Compare sampling coordinates in Figure 8.3, then try splitting the same families by row in Figure 8.4.
 
 In Chapter 9, play the encounter in Figure 9.3 and compare the minimum distances reported by the three detectors. In Figure 9.4, set the early limit chance to zero and compare the estimates. Figure 9.5 uses measured stopping times. You can also open it from **Use Chapter 9 stopping times** in the Chapter 2 planner.
+
+In Chapter 10, follow the outer pair’s resonance strength in Figure 10.2. Exclude the largest observation and compare the mean with the median in the linked histogram. The ten original feature values remain unchanged. Compare the broad and focused histories, then inspect the [feature tables and audit](data/features/README.md). The notebook runs independently and exports five example rows. The full tables use the 100-orbit measurement window with the 500-orbit target.
+
+In Chapter 11, trace demo-18 through the tree. Increase the minimum number of systems per leaf from one to two. Which predictions change when you hold each system out in turn?
 
 ## Read further
 

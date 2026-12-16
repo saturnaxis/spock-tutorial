@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physically motivated features</title>
+<link rel="stylesheet" href="labs/lab-ui.css">
+<style>
+#figure{margin-top:12px;border:1px solid #dae5ea;background:white;border-radius:10px;padding:8px;overflow:hidden}
+#figure:empty,#actions:empty,#extra:empty{display:none}
+#actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#extra{margin-top:12px}
+#figure p{margin:6px;text-align:center}
+table{width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden}
+th,td{text-align:right;padding:6px 9px;border-bottom:1px solid #dce6ec}
+th:first-child{text-align:left}
+th{font-size:14px}
+thead, .chosen{background:#e0f2f0;color:#005c61}
+#controls>label select{min-width:0;height:42px;padding:0 8px;line-height:normal}
+#controls>label:last-child:nth-child(3){grid-column:1/-1}
+#key{margin:10px 0 0}
+#figure svg{max-width:550px}
+#figure .bar{display:flex;height:24px;overflow:hidden;border-radius:4px;background:#e7edf2}
+#figure .bar i{height:100%}
+#figure .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e4ecee}
+@media(max-width:460px){.compact td,.compact th{font-size:12px}#figure{padding:5px}}
+@media(max-width:470px){#actions:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}}
+#controls:has(#exclude)>label:nth-child(3){grid-column:auto}
+#figure table{font-variant-numeric:tabular-nums}
+#figure table th:first-child{width:44%}
+#figure td{overflow-wrap:anywhere}
+@media(max-width:460px){#figure table th:first-child{width:40%}#figure table th,#figure table td{font-size:12px;padding:5px 2px}}
+</style>
+<body class="compact">
+<div class="lab-head"><h2></h2><button id="reset">Reset</button></div>
+<form id="controls"></form><div id="actions"></div>
+<div id="figure"></div><div id="readout" aria-live="polite"></div><div id="extra"></div><div id="key"></div>
+<script src="labs/feature-data.js"></script><script src="labs/features.js"></script><script src="labs/lab-ui.js"></script>
+</body></html>

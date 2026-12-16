@@ -49,3 +49,4 @@ body.compact{text-align:left}
 .compact #gain{font-weight:600}
 @media(min-width:740px){#controls.three{grid-template-columns:repeat(3,minmax(0,1fr))}#controls.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:510px){#controls{grid-template-columns:minmax(0,1fr);gap:9px}.lab-head{padding-bottom:9px;margin-bottom:11px}.compact th,.compact td{padding:5px 2px;font-size:13px}#controls>label:has(input[type=checkbox]){min-height:32px}body button{padding:6px 9px}}
+body select{font-family:Arial,sans-serif;font-weight:400}

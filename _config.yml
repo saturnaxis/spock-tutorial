@@ -46,7 +46,7 @@ html:
   use_edit_page_button: false
   home_page_in_navbar: true
 sphinx:
-  extra_extensions: [book_icons, lab_assets, callouts, scaling_labs, orbit_labs, packing_labs, resonance_labs, chaos_labs, population_labs, outcome_labs, unit3_labs, sphinxcontrib.youtube, video_labs]
+  extra_extensions: [book_icons, lab_assets, callouts, scaling_labs, orbit_labs, packing_labs, resonance_labs, chaos_labs, population_labs, outcome_labs, unit3_labs, feature_labs, tree_labs, sphinxcontrib.youtube, video_labs]
   local_extensions:
     book_icons: ./_ext/
     lab_assets: ./_ext/
@@ -59,6 +59,8 @@ sphinx:
     population_labs: ./_ext/
     outcome_labs: ./_ext/
     unit3_labs: ./_ext/
+    feature_labs: ./_ext/
+    tree_labs: ./_ext/
     video_labs: ./_ext/
   config:
     language: en

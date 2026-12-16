@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classification with decision trees</title><link rel="stylesheet" href="labs/lab-ui.css">
+<style>
+#controls>label select{height:40px;padding:0 7px;min-width:0}
+#controls label{min-width:0}
+#charts{display:grid;margin-top:13px;gap:10px}
+article{background:white;border:1px solid #d5e1ea;border-radius:10px;min-width:0;padding:9px}
+article h3{font-size:15px;margin:0 0 6px}
+#charts svg{max-width:570px}
+#charts .tree svg{max-width:605px}
+#charts .plane svg{max-width:430px}
+#buttons button{flex:1 1 auto}
+#details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#details:empty{display:none}
+#details strong{display:block;font-size:18px;color:#005e60;margin:3px 0}
+table{border-collapse:collapse;width:100%;text-align:center}
+td,th{padding:6px 5px;border-bottom:1px solid #dce6eb}
+th{font-size:14px}
+th:first-child{text-align:left}
+thead{background:#e2efef}
+.wrong{background:#fff1e5;color:#8b3612;font-weight:bold}
+#key{line-height:1.5}
+#buttons:empty{display:none}
+@media(min-width:550px){#controls.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:825px){#charts.linked{grid-template-columns:1.1fr 1fr;align-items:center}}
+@media(max-width:450px){#details article{font-size:13px}#details strong{font-size:16px}article{padding:6px}#charts table td{font-size:12px}}
+</style>
+<body class="compact">
+<div class="lab-head"><h2></h2><button id="reset">Reset</button></div>
+<form id="controls"></form><div id="buttons"></div>
+<div id="details"></div><div id="charts"></div><div id="readout" aria-live="polite"></div><div id="key"></div>
+<script src="labs/trees-data.js"></script><script src="labs/trees.js"></script><script src="labs/lab-ui.js"></script>
+</body></html>

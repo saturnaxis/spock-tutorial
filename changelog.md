@@ -2,6 +2,24 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.4.2 — Classification with decision trees
+
+*2026-12-15*
+
+Chapter 11 fits a classification tree to nine systems from Chapter 10. Three interactive figures let readers compare Gini gains, trace a decision across a feature plane and refit the tree with each system held out. The notebook includes a standalone data snapshot and a StatQuest video. Rebuild the HTML book to load the new activities.
+
+## v0.4.1 — Statistical summaries and feature engineering
+
+*2026-12-15*
+
+Chapter 10 adds five Watch videos, including Kishan Manani’s PyData talk. Figure 10.2 links the history to a histogram and compares five summary statistics with and without the largest observation. The comparison leaves the feature rows and archived data unchanged. Rebuild the HTML book to see the new controls and players.
+
+## v0.4.0 — Physically motivated features
+
+*2026-12-15*
+
+Chapter 10 opens Unit IV with the ten summaries from Tamayo et al. (2020) and compares their fixed measurement window with the updated secular clock. Three activities explore eccentricity geometry, inspect individual samples and audit row eligibility. The data/features folder contains measurements and separate targets for the short Chapter 9 experiment. Run the notebook independently or rebuild the book to use the saved examples. A shared dropdown font fixes clipped selections on some Chromium installations. No additional dependencies are required.
+
 ## v0.3.2 — Sampling and survival experiments
 
 *2026-12-15*

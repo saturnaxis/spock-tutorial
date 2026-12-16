@@ -146,6 +146,8 @@ For activities that compare samples, hold the underlying random numbers fixed wh
 
 Keep the README focused on the reader’s first experiment, chapter choices, local setup and saved data. Put deployment and release procedures in MAINTAINERS.md. For labeled runs, state the detector, time unit, deadline convention, policy for failures and the number of comparable systems. Compare matched identifiers when testing numerical sensitivity. Keep synthetic boundary tests and compact demonstrations separate from the survey.
 
+For every model input, name the physical quantity, coordinates, reduction, sampling interval and handling of missing measurements. Fix pair identities at the initial epoch. Separate independent target records from short histories. Check the actual last sample against the prediction horizon. Report the reference package version and distinguish a formula comparison on the same trajectory from a full classifier reproduction.
+
 ## 6. Write readable, reusable Python
 
 **Do not impose an 80-column limit.** Allow variable definitions, function signatures and calls to use the available width. Keep a coherent expression on one line when it reads naturally. If it becomes difficult to scan, name an intermediate result or break at a logical boundary. Inspect the expanded cell in the book.
@@ -237,6 +239,8 @@ Use a JavaScript control when students benefit from changing a parameter repeate
 6. Compare both implementations at the default and boundary values. For [the horizon activity](_static/horizon.js), run C survives through 40,000,000 orbits and becomes unknown at 40,000,001. A change to the example records must reach both implementations.
 
 For incomplete observations, distinguish observed events, assigned follow-up limits and numerical failures. Label synthetic populations, identify the risk set and mark unsupported estimates explicitly. A planner based on repeated measurements must report the number of independent inputs and identify the cost assumptions.
+
+When an activity lets readers omit observations, identify the omitted sample and show the original and revised statistics together. Keep the reference feature row unchanged. Label the denominator, time slice and any logarithmic axis explicitly.
 
 ### Audit the page for duplication
 
@@ -389,3 +393,7 @@ Plan future tags in [ROADMAP.md](ROADMAP.md), outside the changelog. Only the cu
 - Use the same physical parameter values in the notebook and browser. Document differences in playback, sampling and initial views. Save a static view of the teaching moment.
 - For a replay, record the coordinate frame, step interval and stopping rule. Match the final time and pair against the survey. Keep the trajectory and diagnostic cursor on the same sample and show the scale when zooming.
 - Give students a direct way to reach the event or boundary. Include reset, keyboard controls and a description of what to watch. Distinguish measured positions from illustrative geometry.
+
+## Classification examples
+
+State the prediction window, outcome horizon and positive class before fitting a model. Show how ties are resolved and identify choices made after inspecting the sample. Distinguish fitted scores, sensitivity to individual rows and performance on independent families. Pair class colors with shapes or text and link each decision path to its region in feature space.

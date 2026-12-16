@@ -1,6 +1,6 @@
-# Videos in Chapters 3–9
+# Videos in Chapters 3–11
 
-*Editorial record · 15 December 2026 · v0.3.2*
+*Editorial record · 15 December 2026 · v0.4.2*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -15,6 +15,12 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 7 | [Toward a Theory of How Chaos Drives Dynamical Instabilities and Shapes Compact Exoplanet Systems](https://www.youtube.com/watch?v=on-6cF8DHcw) | Daniel Tamayo · University of Arizona TAP | Full video |
 | 8 | [Importance sampling and rare events](https://www.youtube.com/watch?v=azjtZpI6TJg) | Charlotte Moser | Full video |
 | 9 | [Introduction to survival data and censoring](https://www.youtube.com/watch?v=7_XK7mGMm1E) | Stanford Online | 2:48–13:30 |
+| 10 | [From raw data to physical features](https://www.youtube.com/watch?v=ABV2YS9jbzE) | MathWorks · MATLAB | Full video |
+| 10 | [Mean, variance and standard deviation](https://www.youtube.com/watch?v=SzZ6GpcfoQY) | Josh Starmer · StatQuest | Full video |
+| 10 | [Feature Engineering for Time Series Forecasting](https://www.youtube.com/watch?v=9QtL7m3YS9I) | Kishan Manani · PyData London 2022 | Full video |
+| 10 | [How a single extreme value changes the mean and median](https://www.youtube.com/watch?v=7iYXTUbFBFQ) | Sulock Math | 1:00–6:27 |
+| 10 | [Choosing a measurement window](https://www.youtube.com/watch?v=CiATem2LwC0) | Soledad Galli · Train in Data | Full video |
+| 11 | [Decision and Classification Trees, Clearly Explained](https://www.youtube.com/watch?v=_L39rN6gz7Y) | Josh Starmer · StatQuest | Full video · [Gini impurity at 3:16](https://youtu.be/_L39rN6gz7Y?t=196) |
 
 ## Maintenance
 
