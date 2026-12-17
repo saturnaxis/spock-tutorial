@@ -2,7 +2,7 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · First stable edition · v1.0.0**
+**From Celestial Mechanics to SPOCK · First stable edition · v1.0.1**
 
 [![Book build](https://github.com/saturnaxis/spock-tutorial/actions/workflows/book.yml/badge.svg)](https://github.com/saturnaxis/spock-tutorial/actions/workflows/book.yml)
 [![Latest release](https://img.shields.io/github/v/release/saturnaxis/spock-tutorial)](https://github.com/saturnaxis/spock-tutorial/releases/latest)
@@ -106,6 +106,6 @@ The [NotebookLM overview](_static/overview.m4a) introduces SPOCK and the Kepler 
 
 ## Citation and reuse
 
-Quarles, B. (2026). *Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK* (v1.0.0). East Texas A&M University. Jupyter Book. https://github.com/saturnaxis/spock-tutorial
+Quarles, B. (2026). *Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK* (v1.0.1). East Texas A&M University. Jupyter Book. https://github.com/saturnaxis/spock-tutorial
 
 See [citation examples and BibTeX](Preamble/cite.md). Original text and figures use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original code uses [MIT](LICENSES/MIT.txt). See [LICENSE.md](LICENSE.md) for mixed notebooks and exclusions.

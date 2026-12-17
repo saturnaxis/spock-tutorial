@@ -2,6 +2,12 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](docs/development/ROADMAP.md) lists upcoming milestones.
 
+## v1.0.1 — Correct Zenodo license metadata
+
+*2026-12-17*
+
+The citation file now identifies the book license with a single SPDX string for Zenodo. Original code remains under MIT. A release check guards against list-valued license metadata. All chapters, data and licensing terms are unchanged.
+
 ## v1.0.0 — First stable edition
 
 *2026-12-17*

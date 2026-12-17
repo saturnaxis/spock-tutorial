@@ -12,6 +12,8 @@ if entry is None:
 
 version = entry[0][1:]
 metadata = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf8"))
+if metadata.get("license") != "CC-BY-4.0":
+    raise SystemExit("Zenodo requires a single book license string. Keep MIT code terms in LICENSE.md and the abstract.")
 for record in (metadata, metadata["preferred-citation"]):
     if record.get("version") != version:
         raise SystemExit(f"CITATION.cff must specify {version} in both records")
