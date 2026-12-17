@@ -55,5 +55,16 @@ for draws in (family_draws,row_draws):
 tree=json.loads((root/'data/training/compact-model/classifier.json').read_text())['learner']['gradient_booster']['model']['trees'][0]
 features=json.loads((root/'data/training/compact-model/recipe.json').read_text())['features']
 cut=[features[tree['split_indices'][0]],tree['split_conditions'][0]]
-data=dict(cut=cut,base=base,heavy=heavy,splits=splits,draws=[family_draws,row_draws])
+# Only the development sample and non-test splits belong in Chapters 8–12.
+training=json.loads((root/'scripts/labs/training-data.js').read_text().split('=',1)[1].strip().rstrip(';'))
+column=training['names'].index('Ten features')
+for name,row in zip(training['ids'],training['predictions'],strict=True):
+    scores[1,name]=row[column]
+dev=[case(r,1) for r in original if 60<=int(r['family'])<78]
+assert len(dev)==90 and sum(r['score'] is not None for r in dev)==74
+assert dev[0]['id']=='f60-0' and dev[0]['score'] is None
+assert dev[1]['id']=='f60-1' and dev[1]['score'] is not None
+early=dict(cut=cut,base=dev,splits=splits[:2])
+(root/'scripts/labs/development.js').write_text('const survey='+json.dumps(early,separators=(',',':'),allow_nan=False)+';\n')
+data=dict(cut=cut,base=base,heavy=heavy,draws=[family_draws,row_draws])
 (root/'scripts/labs/experiments.js').write_text('const survey='+json.dumps(data,separators=(',',':'),allow_nan=False)+';\n')

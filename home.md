@@ -1,7 +1,7 @@
 # Planetary Stability with Machine Learning
 
 *From celestial mechanics to SPOCK*  
-**A practical starting guide · v0.5.3**
+**A practical starting guide · v0.5.5**
 
 Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?
 
@@ -23,6 +23,7 @@ This experiment runs in your browser without an account or a Python installation
 | How much confidence to place in a prediction | [Test a classifier](book/Chapter_13/validation.ipynb) |
 | How four planets produce one score | [Trace a SPOCK prediction](book/Chapter_14/spock-source.ipynb) |
 | Which eccentricities does stability constrain? | [Explore Kepler-431 and change the prior](book/Chapter_15/kepler-431.ipynb) |
+| When does a stability cut fail? | [Compare predictions with Kepler-307 integrations](book/Chapter_16/limitations.ipynb) |
 
 [Browse all chapters](Preamble/map.md) · [Look up a symbol](Preamble/glossary.md) · [Run a notebook](Preamble/start.md) · [Find the paper and code](Preamble/cite.md)
 

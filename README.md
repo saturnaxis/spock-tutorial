@@ -2,11 +2,11 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.5.3**
+**From Celestial Mechanics to SPOCK · v0.5.5**
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
 
-This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–15 are complete. The [guide map](Preamble/map.md) also outlines the final application to Kepler-307.
+This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. All 16 chapters are available in the [guide map](Preamble/map.md).
 
 **[Open the tutorial](https://saturnaxis.github.io/spock-tutorial/home.html)** · [Getting started](Preamble/start.md) · [Glossary](Preamble/glossary.md)
 
@@ -41,6 +41,7 @@ If you have the HTML preview ZIP, extract it and open `index.html`. Equations an
 | Does a score of 0.8 mean eight systems in ten survive? | [13 · Validating stability predictions](book/Chapter_13/validation.ipynb) |
 | Which trio sets the score for a four-planet system? | [14 · Inside the SPOCK package](book/Chapter_14/spock-source.ipynb) |
 | What can survival tell us about eccentricity? | [15 · Constraining Kepler-431](book/Chapter_15/kepler-431.ipynb) |
+| When does a stability cut fail? | [16 · Kepler-307 and the limits of prediction](book/Chapter_16/limitations.ipynb) |
 
 ## Run locally
 
@@ -67,6 +68,8 @@ You can also inspect the [saved library](data/library-s2020/README.md) directly.
 In Chapter 4, double every orbital period. The semimajor axes grow, yet the gaps in mutual Hill radii stay fixed. In Figure 6.1, compare launch speeds of 1.95 and 2.05. Follow the purple markers to see where a swing becomes a full turn.
 
 In Chapter 8, enable **Nonadjacent** in Figure 8.2 and follow the curved resonance lines. Compare sampling coordinates in Figure 8.3, then try splitting the same families by row in Figure 8.4.
+
+In Chapter 8, follow `f60-1` and `f60-0` through the development explorer. They share period ratios, but only one reaches the measurement deadline. Chapter 13 opens a different set of families after the model settings are fixed.
 
 In Chapter 9, play the encounter in Figure 9.3 and compare the minimum distances reported by the three detectors. In Figure 9.4, set the early limit chance to zero and compare the estimates. Figure 9.5 uses measured stopping times. You can also open it from **Use Chapter 9 stopping times** in the Chapter 2 planner.
 

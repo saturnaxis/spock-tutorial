@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.5.5 — Follow one system from a prediction to an independent test
+
+*2026-12-16*
+
+The walkthrough in Chapters 8–12 now follows development family 60. Chapter 13 opens the reserved systems in a separate explorer. Chapter 16 returns to the ten-day orbit and distinguishes resampling within strata from drawing whole families. Revised prompts, notation, portable links and the guide map connect the five units. Chapter 2 calculations and plots were regenerated in order. The saved classifier, simulations and published comparisons are unchanged.
+
+## v0.5.4 — Kepler-307 and the limits of prediction
+
+*2026-12-16*
+
+Chapter 16 compares the published binary and probability-weighted analyses of Kepler-307. Three interactive figures explore phase drift near 5:4, the minimum false positive rate and errors hidden by an accurate total. A worked sampling example shows how to prioritize follow-up integrations while estimating survival across the posterior.
+
 ## v0.5.3 — How much does the prior matter?
 
 *2026-12-16*

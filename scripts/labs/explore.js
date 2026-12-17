@@ -56,36 +56,37 @@ if(key==='growth')script('separation',()=>{
  report.innerHTML='Orbit '+n+' · closest pair <b>'+d.toFixed(4)+' a₁</b>. Orange threshold '+limit.toFixed(4)+' a₁. Tangent norm <b>'+Math.pow(10,g).toExponential(2)+' ×</b> its initial value. Last sample at orbit '+rows.at(-1)[0]+'.'
  })
 })
-if(['journey','splits','precision','bootstrap','masses'].includes(key))script('experiments',()=>{
+if(['journey','splits','reservedJourney','precision','bootstrap','masses'].includes(key))script(['journey','splits'].includes(key)?'development':'experiments',()=>{
  const {base,heavy,splits,draws}=survey
- const ids=['f78-4',...base.map(r=>r.id).filter(x=>x!=='f78-4')]
+ const dev=key==='journey',first=dev?'f60-1':'f78-4'
+ const ids=[first,...base.map(r=>r.id).filter(x=>x!==first)]
  const pick=()=>base.findIndex(r=>r.id===$('#system').value)
  const system=select('system','Start',ids),fix=x=>x.toFixed(3)
  const end=r=>r.y?'Reached 500':'Encounter at '+r.time.toFixed(2)
  const score=r=>r.score===null?'No score · early encounter':fix(r.score)+' · '+(r.score>=.5?'predict survival':'predict encounter')
  const actions=(labels,i)=>'<div class="row">'+labels.map((s,k)=>'<button type="button" aria-pressed="'+(k===i)+'" data-id="'+k+'">'+s+'</button>').join('')+'</div>'
- if(key==='journey'){
-  const labels=['8 · Draw','9 · Integrate','10 · Measure','11 · Split','12 · Classify','13 · Validate']
+ if(dev||key==='reservedJourney'){
+  const labels=['8 · Draw','9 · Integrate','10 · Measure','11 · Split','12 · Classify',dev?'12 · Review':'13 · Validate']
   const features=Object.keys(base.find(r=>r.score!==null).features)
-  init('From initial orbit to prediction',system+select('feature','Feature',features)+range('step','Chapter',8,13,8),function draw(){
-   const r=base[pick()],i=+$('#step').value-8,k=$('#feature').value,early=r.score===null
-   $('#stepVal').textContent=i+8
+  init(dev?'Development · Follow one start':'Validation · Follow one start',system+select('feature','Feature',features)+range('step','Stage',1,6,dev?1:6),function draw(){
+   const r=base[pick()],i=+$('#step').value-1,k=$('#feature').value,early=r.score===null
+   $('#stepVal').textContent=i+1
    const panels=[
     'Family '+r.family+' · period ratios '+r.ratios.map(fix).join(' and ')+'. Outer two starting longitudes '+r.angles.map(fix).join(' and ')+' radians. Each mass is 10⁻⁵ stellar masses.',
     end(r)+' inner orbits. The long run supplies label y = '+r.y+'. Store it separately from the predictors.',
     early?'The integration ended too early to supply a full row.':k+' = '+r.features[k].toPrecision(5)+'. This is one of ten inputs from a separate 100-orbit integration. Change Feature to inspect another.',
     early?'There is no feature row to pass through a tree.':'The first fitted tree asks whether '+survey.cut[0]+' < '+survey.cut[1]+'. This row has '+r.features[survey.cut[0]].toPrecision(8)+' and moves '+(Math.fround(r.features[survey.cut[0]])<Math.fround(survey.cut[1])?'left':'right')+'. The remaining branches and trees also contribute to the final score.',
-    score(r)+'. The archived boosted model uses a cutoff of 0.5 here. This family was held out during fitting.',
-    early?'Excluded from the conditional validation sample.':score(r)+'. '+end(r)+'. '+((r.score>=.5)===Boolean(r.y)?'Correct decision.':'Incorrect decision.')+' Brier contribution = '+((r.score-r.y)**2).toFixed(5)+'.'
+    score(r)+'. The archived boosted model uses a cutoff of 0.5 here. '+(dev?'We used this family to choose model settings.':'This family was reserved for validation.'),
+    early?'The run ended before orbit 100, so it receives no score.':score(r)+'. '+end(r)+'. '+((r.score>=.5)===Boolean(r.y)?'Correct decision.':'Incorrect decision.')+' Brier contribution = '+((r.score-r.y)**2).toFixed(5)+'.'
    ]
    view.innerHTML=actions(labels,i)+'<h3>'+labels[i]+'</h3><p>'+panels[i]+'</p>'
-   view.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#step').value=8+Number(b.dataset.id);draw();view.querySelectorAll('button')[+$('#step').value-8].focus()})
+   view.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#step').value=1+Number(b.dataset.id);draw();view.querySelectorAll('button')[+$('#step').value-1].focus()})
    report.textContent=r.id+' · '+labels[i]+' · '+(early?'Early encounter.':'Completed the feature window.')+' The same identifier follows both integrations.'
   })
  }
  if(key==='splits'){
-  init('Where the 480 starts go',select('split','Population',['Fit','Development','Reserved'])+range('family','Family',0,59,0),()=>{
-   const i=$('#split').selectedIndex,part=splits[i],offset=[0,60,78][i],slider=$('#family')
+  init('Fit and development families',select('split','Population',['Fit','Development'])+range('family','Family',0,59,0),()=>{
+   const i=$('#split').selectedIndex,part=splits[i],offset=[0,60][i],slider=$('#family')
    if(+slider.min!==offset){slider.min=offset;slider.max=offset+part.length-1;slider.value=offset}
    const f=+slider.value,arr=part.flat(),kept=arr.filter(x=>x!=='early')
    $('#familyVal').textContent=f
@@ -139,3 +140,4 @@ if(['journey','splits','precision','bootstrap','masses'].includes(key))script('e
 if(key==='trios')script('traces',()=>script('trios',()=>{}))
 if(['architecture','window','walk'].includes(key))script('traces',()=>script('package',()=>{}))
 if(['shift431','plane431','limits431','prior431'].includes(key))script('k431-data',()=>script('k431',()=>{}))
+if(['beat307','cut307','bins307'].includes(key))script('k307',()=>{})

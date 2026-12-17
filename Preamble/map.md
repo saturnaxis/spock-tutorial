@@ -1,6 +1,6 @@
 # Guide map
 
-Chapters 1–15 are available. Chapter 16 is an outline for the final application.
+All 16 chapters are available.
 
 | I want to… | Start here | What runs where |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Chapters 1–15 are available. Chapter 16 is an outline for the final applicatio
 | Explore orbital dynamics | [Normalize a system](../book/Chapter_4/planet-packing.ipynb) | Browser or notebook |
 | Build a simulation library | [Draw a population](../book/Chapter_8/training-population.ipynb) | Python for new files |
 | Inspect the trained classifier | [Validate the saved model](../book/Chapter_13/validation.ipynb) | Browser figures or Python with archived data |
+| Check a published prediction | [Trace the package](../book/Chapter_14/spock-source.ipynb), [vary the prior](../book/Chapter_15/kepler-431.ipynb) or [test a cutoff](../book/Chapter_16/limitations.ipynb) | Saved examples and published counts |
 
 [Notation and glossary](glossary.md) · [Setup and troubleshooting](start.md) · [Sources](cite.md)
 

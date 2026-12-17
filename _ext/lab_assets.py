@@ -28,3 +28,7 @@ def insert_labs(app, name, template, context, doctree):
                 'style="width:100%;height:clamp(645px,calc(800px - 20vw),740px);border:0"></iframe>')
     if 'body' in context:
         context['body'] = re.sub(r'<!-- explore:(\w+) (.+?) -->', frame, context['body'])
+        # Preserve full links in standalone notebooks and keep book navigation local.
+        if name.startswith("book/Chapter_"):
+            prefix = 'href="https://saturnaxis.github.io/spock-tutorial/book/'
+            context['body'] = context['body'].replace(prefix, 'href="../')

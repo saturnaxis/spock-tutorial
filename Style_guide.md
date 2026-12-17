@@ -313,7 +313,7 @@ The local book build uses saved outputs. A successful HTML build alone does not 
 - [ ] A student can follow the derivation, predict a result and check it numerically.
 - [ ] Claims distinguish observed inputs, synthetic examples and published results.
 - [ ] The chapter runs from a fresh kernel with no hidden dependencies.
-- [ ] Each plot has readable labels and an interpretation. Only plotting and widget setup code collapses. Repeated static output opens separately.
+- [ ] Each plot has readable labels and an interpretation. Collapse plotting code, widget setup and bulky portable data loaders. Keep scientific decisions visible. Repeated static output opens separately.
 - [ ] Prompts remain blockquotes. Tips, notes and cautions render correctly.
 - [ ] The browser activity and Python calculation agree at the tested values.
 - [ ] Headings, chapter numbers, references, navigation and Colab links work.
@@ -445,3 +445,13 @@ Distinguish measured quantities, sampled orbital elements, model predictions and
 ## Sensitivity to a prior
 
 When displaying a change of prior, show what the new prior alone predicts before applying scores. State the common support and the factors in the joint density ratio. Report the effective sample size and largest normalized weight. Identify any warning threshold as a diagnostic choice. Compare marginal limits and observed joint coverage on the same rows, with their actual marginal fractions.
+
+## Continuity across a worked experiment
+
+Use **you** for a choice, **we** for a shared calculation and the authors’ names for published results. Place a short **Try it.** blockquote before a revealing comparison when the reader can vary a control. Give the measured answer after the activity. Preserve room for readers to choose their own next experiment.
+
+Identify the population, scale, event and horizon whenever they change. Reintroduce the physical meaning of a symbol when the normalization changes. Translate dimensional frequencies back to the inner clock in Chapter 4. Finish a sequence by answering the question that opened it.
+
+Use development examples for model selection. Show individual reserved outcomes only after the model and decision rule are fixed. Keep starts, eligible systems and independent families distinct. Build the two explorer datasets with scripts/validation/explorers.py after exporting the training results. Check an eligible draw and an early encounter in each.
+
+Keep compressed snapshots and their loading code in dropdowns. Put the package list in the opening line and explain the origin of saved predictions separately. Use portable Markdown callouts. For activities hosted in another chapter provide a working destination from a standalone notebook and verify local navigation in the offline build. Retain existing anchors when headings change.
