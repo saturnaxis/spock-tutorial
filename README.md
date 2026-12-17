@@ -2,7 +2,12 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.5.6**
+**From Celestial Mechanics to SPOCK · v0.6.3**
+
+[![Book build](https://github.com/saturnaxis/spock-tutorial/actions/workflows/book.yml/badge.svg)](https://github.com/saturnaxis/spock-tutorial/actions/workflows/book.yml)
+[![Latest release](https://img.shields.io/github/v/release/saturnaxis/spock-tutorial)](https://github.com/saturnaxis/spock-tutorial/releases/latest)
+[![Book content under CC BY 4.0](https://img.shields.io/badge/content-CC_BY_4.0-226665)](LICENSES/CC-BY-4.0.txt)
+[![Code under MIT](https://img.shields.io/badge/code-MIT-234661)](LICENSES/MIT.txt)
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://uro.hmc.edu/sites/default/files/publications/2026-01/Tamayo20.pdf) by building three-planet systems, measuring their motion and recording the first close encounter.
 
@@ -20,7 +25,7 @@ Chapters [14](book/Chapter_14/spock-source.ipynb#one-integration-two-views) and 
 2. In the HTML book, choose the rocket menu and select **Colab**. If you downloaded the notebook, open [Google Colab](https://colab.research.google.com/) and choose **File → Upload notebook**.
 3. Choose **Runtime → Run all**. You should find about 27.4 million years. Double the period and rerun the notebook. Which times change by the same factor?
 
-If you have the HTML preview ZIP, extract it and open `index.html`. Equations and browser figures work offline after extraction. Videos, external links and Colab require internet access. A browser slider changes the displayed example. To change a calculation or save new results, edit and rerun the Python cells.
+For offline reading, [build the book locally](docs/development/MAINTAINERS.md#build-locally) and open `_build/html/index.html`. Equations and browser figures work offline. Videos, external links and Colab require internet access. A browser slider changes the displayed example. To change a calculation or save new results, edit and rerun the Python cells.
 
 ## Choose a question
 
@@ -89,8 +94,18 @@ In [Chapter 15](book/Chapter_15/kepler-431.ipynb#how-many-draws-carry-the-result
 
 [The paper and software](Preamble/cite.md) explain the distinction between the 2020 experiment and the updated [SPOCK package](https://github.com/dtamayo/spock). The tutorial uses shorter integrations so you can repeat the experiments on a laptop.
 
-[Release notes](changelog.md) · [Maintainer guide](MAINTAINERS.md)
+[Report a problem](https://github.com/saturnaxis/spock-tutorial/issues/new?template=tutorial.md) · [Release notes](CHANGELOG.md) · [Maintainer guide](docs/development/MAINTAINERS.md)
 
 ## Follow the same orbits across chapters
 
-[Start with six configurations](book/Chapter_1/predicting-stability.ipynb#which-orbit-did-we-observe), [compare survival at two resolutions](book/Chapter_3/rebound.ipynb#do-the-same-orbits-survive) and [see which initial positions share a branch](book/Chapter_11/decision-trees.ipynb#which-starts-share-a-branch). The [figure guide](Figure_audit.md) identifies the data behind each comparison.
+[Start with six configurations](book/Chapter_1/predicting-stability.ipynb#which-orbit-did-we-observe), [compare survival at two resolutions](book/Chapter_3/rebound.ipynb#do-the-same-orbits-survive) and [see which initial positions share a branch](book/Chapter_11/decision-trees.ipynb#which-starts-share-a-branch). The [figure guide](docs/audits/Figure_audit.md) identifies the data behind each comparison.
+
+## Listen or read
+
+The [NotebookLM overview](_static/overview.m4a) introduces SPOCK and the Kepler systems in 93 seconds. Listen on the homepage, download the [MP3](_static/overview.mp3) or [read the transcript](scripts/overview.txt). Playback works offline.
+
+## Citation and reuse
+
+Quarles, B. (2026). *Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK* (v0.6.3). East Texas A&M University. Jupyter Book. https://github.com/saturnaxis/spock-tutorial
+
+See [citation examples and BibTeX](Preamble/cite.md). Original text and figures use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original code uses [MIT](LICENSES/MIT.txt). See [LICENSE.md](LICENSE.md) for mixed notebooks and exclusions.

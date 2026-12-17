@@ -20,3 +20,7 @@ for i in range(1,17):
   seen.append(key)
  print(i,page.count('name="lesson-'),page.count('explore.html?'),page.count('class="watch-video'))
 assert sorted(seen)==sorted(videos)
+
+for page in Path('_build/html').glob('book/Chapter_*/*.html'):
+ for heading in re.findall(r'<h[1-6]\b[^>]*>(.*?)</h[1-6]>',page.read_text(),re.S):
+  assert not re.search(r'<a\b(?![^>]*class="headerlink")',heading), (page,heading)

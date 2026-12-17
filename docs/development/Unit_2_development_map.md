@@ -10,16 +10,16 @@ Chapter 4 ships in v0.2.0. Chapter 5 follows in v0.2.1. Chapter 6 follows in v0.
 
 | Planned tag | Standalone chapter | What the reader can take away |
 | --- | --- | --- |
-| v0.2.0 | [4 · Planet packing and Hill stability](book/Chapter_4/planet-packing.ipynb) | A pair-spacing table and an encounter-time diagram with open triangles for `t_max reached` |
-| v0.2.1 | [5 · Secular dynamics and eccentricity exchange](book/Chapter_5/secular-dynamics.ipynb) | A secular prediction checked against an integration and a relative-eccentricity history |
-| v0.2.2 | [6 · Mean-motion resonances](book/Chapter_6/mean-motion-resonances.ipynb) | A period-ratio scan and an angle-based diagnosis of selected trajectories |
-| v0.2.3 | [7 · Chaos and predictability](book/Chapter_7/chaos.ipynb) | A comparison of short MEGNO records with independently measured outcomes |
+| v0.2.0 | [4 · Planet packing and Hill stability](../../book/Chapter_4/planet-packing.ipynb) | A pair-spacing table and an encounter-time diagram with open triangles for `t_max reached` |
+| v0.2.1 | [5 · Secular dynamics and eccentricity exchange](../../book/Chapter_5/secular-dynamics.ipynb) | A secular prediction checked against an integration and a relative-eccentricity history |
+| v0.2.2 | [6 · Mean-motion resonances](../../book/Chapter_6/mean-motion-resonances.ipynb) | A period-ratio scan and an angle-based diagnosis of selected trajectories |
+| v0.2.3 | [7 · Chaos and predictability](../../book/Chapter_7/chaos.ipynb) | A comparison of short MEGNO records with independently measured outcomes |
 
 Each row is a separate development, review and publication cycle. A corrective release advances the patch sequence. The next unit starts at v0.3.0. These tags are planned, not published.
 
 ## Shared experiment
 
-Start with the [Chapter 3 system](book/Chapter_3/rebound.ipynb) in days, AU and solar masses. Use one solar mass, planet masses of (9, 15, 12) × 10⁻⁶ solar masses, periods of (10, 16, 25) days, eccentricities (0.02, 0.05, 0.03), periapses (0°, 110°, 240°) and mean anomalies (0°, 90°, 210°). Use coplanar astrocentric initial elements. Convert angles to radians in Python.
+Start with the [Chapter 3 system](../../book/Chapter_3/rebound.ipynb) in days, AU and solar masses. Use one solar mass, planet masses of (9, 15, 12) × 10⁻⁶ solar masses, periods of (10, 16, 25) days, eccentricities (0.02, 0.05, 0.03), periapses (0°, 110°, 240°) and mean anomalies (0°, 90°, 210°). Use coplanar astrocentric initial elements. Convert angles to radians in Python.
 
 Rebuild the example in each notebook. The reader needs no files produced by earlier chapters. Keep this configuration as a reference, then choose documented variants for close packing, regular secular motion, resonance and chaos. Verify each variant numerically before naming it. Do not assume the reference system is nonresonant or exhibits a desired behavior.
 
@@ -113,5 +113,5 @@ The ten features refer to the 2020 classifier. Identify the later per-trio secul
 
 - Run the chapter from a clean kernel, then build the classic book with warnings treated as errors. Test the Python and browser controls against matching inputs.
 - Apply the [style guide](Style_guide.md) and review the chapter-specific checks above. Verify earlier notebooks remain unchanged unless an identified correction requires an edit.
-- Update the student guide map, homepage, README, citation metadata and [changelog](changelog.md). Keep planning details in contributor files.
+- Update the student guide map, homepage, README, citation metadata and [changelog](../../CHANGELOG.md). Keep planning details in contributor files.
 - Deliver the repository ZIP, HTML preview and standalone notebook for that chapter. Stop for review before starting the next chapter.

@@ -61,3 +61,7 @@ The opening clock now has one visible browser plot and a collapsed Python versio
 The source reader translates notebook video markers to MyST YouTube or Vimeo directives at build time. The sphinxcontrib-youtube extension renders the responsive frames using www.youtube.com or player.vimeo.com. No dropdown or JavaScript is required to display a player. The browser can request content from YouTube as you scroll. Keep the direct notebook links and _ext/videos.json synchronized.
 
 Use an HTTPS site for playback tests. Local file previews may lack an HTTP referrer. If the player does not recognize a Premium account, open the direct link in the signed-in browser profile. The book cannot control YouTube authentication, captions or ads.
+
+## Chapter 16 · 17 December 2026
+
+The timing overview in Chapter 15 already introduces the observational method. Daniel Yahalomi’s From Wobbles to Worlds covers broader model selection. No verified short segment directly compares the two Kepler-307 analyses. Keep the two interactive comparisons here and avoid duplicating the timing overview.

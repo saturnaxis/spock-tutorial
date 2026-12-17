@@ -1,8 +1,23 @@
 cff-version: 1.2.0
-message: "Development preview. Include the repository URL and commit when referencing this tutorial. Cite Tamayo et al. (2020) separately."
+message: "Cite the edition you used. CC BY 4.0 covers original book content and MIT covers original code. See LICENSE.md for exceptions."
 title: "Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK"
 authors:
   - family-names: Quarles
     given-names: Billy
-version: "0.5.6"
+    affiliation: East Texas A&M University
+version: "0.6.3"
 type: software
+repository-code: https://github.com/saturnaxis/spock-tutorial
+url: https://saturnaxis.github.io/spock-tutorial/home.html
+license: [CC-BY-4.0, MIT]
+preferred-citation:
+  type: book
+  title: "Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK"
+  authors:
+    - family-names: Quarles
+      given-names: Billy
+  year: 2026
+  publisher:
+    name: East Texas A&M University
+  version: "0.6.3"
+  url: https://github.com/saturnaxis/spock-tutorial

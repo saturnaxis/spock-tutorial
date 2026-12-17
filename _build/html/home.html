@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=0da2318c" />
+    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=5741c546" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -63,6 +63,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'home';</script>
     <script src="_static/horizon.js?v=7d016b7e"></script>
     <script src="_static/lab-size.js?v=4dfbed24"></script>
+    <script src="_static/overview.js?v=7258d24e"></script>
     <script src="_static/lesson-video.js?v=95232293"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -195,7 +196,7 @@
 <li class="toctree-l1"><a class="reference internal" href="Preamble/glossary.html">Notation and glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/flight-check.html">Orbital clocks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Preamble/map.html">Guide map</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Preamble/cite.html">Sources and citation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Preamble/cite.html">How to cite and reuse this book</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The planetary stability problem</span></p>
 <ul class="nav bd-sidenav">
@@ -440,8 +441,29 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>A practical starting guide · v0.5.6</strong></p>
+<strong>A practical starting guide · v0.6.3</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
+<aside class="listening-guide" aria-labelledby="listen-title">
+<strong id="listen-title">Listen · Predicting planetary stability with SPOCK</strong>
+<p>1 min 33 sec · Audio overview generated with Google NotebookLM</p>
+<audio controls preload="metadata" aria-labelledby="listen-title" aria-label="Predicting planetary stability with SPOCK">
+<source src="_static/overview.m4a" type="audio/mp4">
+<source src="_static/overview.mp3" type="audio/mpeg">
+</audio>
+<a href="_static/overview.m4a" download="Predicting_Planetary_Stability_with_SPOCK.m4a">Download M4A</a> · <a href="_static/overview.mp3" download="Predicting_Planetary_Stability_with_SPOCK.mp3">Download MP3</a>
+<details><summary>Read the transcript</summary>
+<p>This is the brief on planetary stability with machine learning.</p>
+<p>Imagine you’ve just discovered planets around a distant star. The data gives us a bundle of possible orbits. Since we see billion-year-old systems out there, we know long-lasting layouts absolutely exist, but which configurations in our bundle will actually survive?</p>
+<p>First, we can’t just simulate every single orbit. Calculating a billion orbital periods takes massive computing power. Stability depends on complex gravitational tugs of war as orbits sync up. And here’s a crucial point. Chaotic motion doesn’t necessarily mean an imminent crash. That’s exactly why simulations must run for so incredibly long just to see if an orbit fails.</p>
+<p>Second, because testing everything is way too expensive, we really need a shortcut. Enter SPOCK. This machine learning tool looks at just 10,000 initial orbits and successfully predicts a billion orbits into the future.</p>
+<p>But remember, machine learning isn’t replacing our physical understanding. SPOCK works precisely because the underlying gravity provides the physical clues. The model just finds statistical patterns connecting short-term dynamics to long-term survival.</p>
+<p>Finally, bringing it back to our original bundle of orbits, the included tutorial actually lets you run your own experiments, extract data, and train a classifier.</p>
+<p>It’s a total game changer for systems like Kepler-431, predicting stability to narrow down orbital eccentricities.</p>
+<p>But it has limits. For systems like Kepler-307, the planets’ gravity already constrains the system so much that SPOCK doesn’t add anything new.</p>
+<p>How much of a planetary system’s future can we infer from watching just a small fraction of its history?</p>
+</details>
+</aside>
+<p>The 10,000 orbits in the recording refer to the original classifier. Its score estimates the chance of survival to a billion inner orbits. For <a class="reference internal" href="book/Chapter_16/limitations.html#keep-the-scores"><span class="std std-ref">Kepler-307</span></a>, the transit times already constrain one eccentricity mode tightly. The scores can still help us compare populations even when a single cutoff misses many encounters.</p>
 <p>Observations usually allow a bundle of possible orbits. Many planetary systems are billions of years old. Which members of that bundle could plausibly have lasted? <a class="reference internal" href="book/Chapter_1/predicting-stability.html#which-orbit-did-we-observe"><span class="std std-ref">Follow six starting positions</span></a>, then <a class="reference internal" href="book/Chapter_9/stability-labels.html#which-starting-phases-remain"><span class="std std-ref">compare the survivors</span></a>. These short experiments show how selection works. Their deadlines are much shorter than the ages of the systems.</p>
 <section id="what-changes-in-one-orbit">
 <h2>What changes in one orbit?<a class="headerlink" href="#what-changes-in-one-orbit" title="Link to this heading">#</a></h2>
@@ -482,7 +504,7 @@ document.write(`
 </tbody>
 </table>
 </div>
-<p><a class="reference internal" href="Preamble/map.html"><span class="std std-doc">Browse all chapters</span></a> · <a class="reference internal" href="Preamble/glossary.html"><span class="std std-doc">Look up a symbol</span></a> · <a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Run a notebook</span></a> · <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">Find the paper and code</span></a></p>
+<p><a class="reference internal" href="Preamble/map.html"><span class="std std-doc">Browse all chapters</span></a> · <a class="reference internal" href="Preamble/glossary.html"><span class="std std-doc">Look up a symbol</span></a> · <a class="reference internal" href="Preamble/start.html"><span class="std std-doc">Run a notebook</span></a> · <a class="reference internal" href="Preamble/cite.html"><span class="std std-doc">Cite and reuse this book</span></a></p>
 </section>
 <section id="how-spock-makes-a-prediction">
 <h2>How SPOCK makes a prediction<a class="headerlink" href="#how-spock-makes-a-prediction" title="Link to this heading">#</a></h2>

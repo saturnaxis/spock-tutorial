@@ -121,3 +121,25 @@ article div.math mjx-container[display="true"] {
   padding-block:0.5em; margin:0; height:auto; line-height:normal
 }
 article p mjx-container:not([display]) {overflow:visible}
+
+.listening-guide {
+  background:rgba(0,130,121,.07);
+  border-inline-start:4px solid #06857d;
+  padding:1rem 1.15rem;
+  margin:1rem 0;
+  border-radius:.3rem;
+}
+.listening-guide strong {font-size:1.1em}
+.listening-guide audio {display:block;width:100%;max-width:40rem;margin:.6rem 0}
+.listening-guide p {margin:.5rem 0}
+.listening-guide details {margin-top:.65rem}
+.listening-guide summary {cursor:pointer; font-weight:600; padding:.25rem 0}
+.listening-guide :focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media print {
+ .listening-guide audio, .listening-guide a[download] {display:none}
+}
+.overview-tools {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .75rem}
+.overview-tools button,.overview-tools select {font:inherit;line-height:1.25;color:inherit;background:var(--pst-color-background);padding:.4rem .65rem;min-height:44px;border:1px solid currentColor;border-radius:.4rem;cursor:pointer}
+.overview-tools label {margin:0}
+.overview-tools button:hover {background:rgba(0,130,121,.15)}
+@media print {.overview-tools{display:none}}

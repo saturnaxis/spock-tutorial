@@ -66,6 +66,6 @@ for package in ("rebound", "xgboost", "ipywidgets"):
 
 ## Read without a connection
 
-Extract the entire HTML preview ZIP and open `index.html`. Keep the `_static` and `_images` directories beside the pages. Equations, saved figures and browser controls use local files. Videos, external articles and Colab still require a connection. Installing Python packages also requires access to the packages. If a page shows raw TeX, check that the whole archive was extracted before opening the page.
+After building the book locally, open `_build/html/index.html`. Keep the `_static` and `_images` directories beside the pages. Equations, saved figures and browser controls use local files. Videos, external articles and Colab still require a connection. Installing Python packages also requires access to the packages. If a page shows raw TeX, check that the complete HTML build is present.
 
-[Guide map](map.md) · [Notation and glossary](glossary.md) · [Sources and citation](cite.md)
+[Guide map](map.md) · [Notation and glossary](glossary.md) · [Cite and reuse this book](cite.md)

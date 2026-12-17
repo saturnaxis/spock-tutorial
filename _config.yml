@@ -9,14 +9,9 @@ exclude_patterns:
   - .github
   - "**.ipynb_checkpoints"
   - README.md
-  - MAINTAINERS.md
+  - docs
   - data
-  - ROADMAP.md
-  - Style_guide.md
-  - Video_audit.md
-  - Figure_audit.md
-  - Unit_2_development_map.md
-  - changelog.md
+  - CHANGELOG.md
   - LICENSE.md
   - scripts
   - templates
@@ -72,5 +67,5 @@ sphinx:
     mathjax_path: mathjax/es5/tex-mml-chtml.js
     myst_words_per_minute: 150
     html_static_path: ["_static"]
-    html_js_files: ["horizon.js", "lab-size.js"]
+    html_js_files: ["horizon.js", "lab-size.js", "overview.js"]
     html_css_files: ["chapter.css"]

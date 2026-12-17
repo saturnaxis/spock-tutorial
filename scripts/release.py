@@ -28,7 +28,7 @@ def extract(text):
 
 
 if __name__ == "__main__":
-    entry = extract(Path("changelog.md").read_text(encoding="utf-8"))
+    entry = extract(Path("CHANGELOG.md").read_text(encoding="utf-8"))
     if entry:
         tag, title, notes = entry
         Path(sys.argv[2]).write_text(title, encoding="utf-8")

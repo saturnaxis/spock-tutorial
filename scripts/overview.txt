@@ -1,0 +1,17 @@
+This is the brief on planetary stability with machine learning.
+
+Imagine you’ve just discovered planets around a distant star. The data gives us a bundle of possible orbits. Since we see billion-year-old systems out there, we know long-lasting layouts absolutely exist, but which configurations in our bundle will actually survive?
+
+First, we can’t just simulate every single orbit. Calculating a billion orbital periods takes massive computing power. Stability depends on complex gravitational tugs of war as orbits sync up. And here’s a crucial point. Chaotic motion doesn’t necessarily mean an imminent crash. That’s exactly why simulations must run for so incredibly long just to see if an orbit fails.
+
+Second, because testing everything is way too expensive, we really need a shortcut. Enter SPOCK. This machine learning tool looks at just 10,000 initial orbits and successfully predicts a billion orbits into the future.
+
+But remember, machine learning isn’t replacing our physical understanding. SPOCK works precisely because the underlying gravity provides the physical clues. The model just finds statistical patterns connecting short-term dynamics to long-term survival.
+
+Finally, bringing it back to our original bundle of orbits, the included tutorial actually lets you run your own experiments, extract data, and train a classifier.
+
+It’s a total game changer for systems like Kepler-431, predicting stability to narrow down orbital eccentricities.
+
+But it has limits. For systems like Kepler-307, the planets’ gravity already constrains the system so much that SPOCK doesn’t add anything new.
+
+How much of a planetary system’s future can we infer from watching just a small fraction of its history?

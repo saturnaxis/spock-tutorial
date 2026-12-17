@@ -2,7 +2,7 @@
 
 *Planetary Stability with Machine Learning · From Celestial Mechanics to SPOCK*
 
-Use this guide before drafting a chapter and again when reviewing the rendered book. The reference is [Chapter 1 — Predicting the future of planetary systems](book/Chapter_1/predicting-stability.ipynb), with the visibility rules in Section 6. When a style choice changes, update this guide and the changelog in the same iteration.
+Use this guide before drafting a chapter and again when reviewing the rendered book. The reference is [Chapter 1 — Predicting the future of planetary systems](../../book/Chapter_1/predicting-stability.ipynb), with the visibility rules in Section 6. When a style choice changes, update this guide and the changelog in the same iteration.
 
 ## 1. Compare a draft with Chapter 1
 
@@ -62,7 +62,7 @@ Treat a late change in MEGNO as evidence to investigate. The reference at 2 desc
 
 ## 3. Assemble the notebook
 
-Develop and review one chapter at a time. Edit its existing outline in place. Use [the template](templates/chapter.ipynb) as a starting pattern for new material.
+Develop and review one chapter at a time. Edit its existing outline in place. Use [the template](../../templates/chapter.ipynb) as a starting pattern for new material.
 
 ### Opening Markdown cell
 
@@ -109,7 +109,7 @@ Use standard Markdown so prompts remain legible in GitHub, JupyterLab and Colab.
 > **Caution** — A failed integration cannot establish survival through the requested horizon.
 ```
 
-Use a plain blockquote for the opening question or an optional “Try it” prompt. Use **Tip** for an action, **Note** for a distinction and **Caution** for a mistake that could invalidate an inference. Keep the labels exactly as shown. The bold label comes first and the em dash follows the closing asterisks. [The extension](_ext/callouts.py) recognizes those three labels and renders them as native book admonitions. Ordinary questions remain blockquotes.
+Use a plain blockquote for the opening question or an optional “Try it” prompt. Use **Tip** for an action, **Note** for a distinction and **Caution** for a mistake that could invalidate an inference. Keep the labels exactly as shown. The bold label comes first and the em dash follows the closing asterisks. [The extension](../../_ext/callouts.py) recognizes those three labels and renders them as native book admonitions. Ordinary questions remain blockquotes.
 
 Keep the argument in the main text. Callouts should draw attention to one useful detail without interrupting the derivation.
 
@@ -236,7 +236,7 @@ Use a JavaScript control when students benefit from changing a parameter repeate
 3. Keep book assets in `_static/`. For generated activities, maintain the source template and regeneration script in `scripts/`, use a chapter-specific marker in Markdown and register the embedding extension from `_ext/` in the root `_config.yml`. Scope selectors to the activity. Exit quietly on unrelated pages. Check the rendered section ID after renaming a heading.
 4. Support keyboard operation, readable labels and narrow screens. Report numerical results in text. Keep the browser activity usable without a Python kernel.
 5. Provide a Python equivalent with matching defaults and a saved result. Tell students whether changing a browser control affects notebook state.
-6. Compare both implementations at the default and boundary values. For [the horizon activity](_static/horizon.js), run C survives through 40,000,000 orbits and becomes unknown at 40,000,001. A change to the example records must reach both implementations.
+6. Compare both implementations at the default and boundary values. For [the horizon activity](../../_static/horizon.js), run C survives through 40,000,000 orbits and becomes unknown at 40,000,001. A change to the example records must reach both implementations.
 
 For incomplete observations, distinguish observed events, assigned follow-up limits and numerical failures. Label synthetic populations, identify the risk set and mark unsupported estimates explicitly. A planner based on repeated measurements must report the number of independent inputs and identify the cost assumptions.
 
@@ -254,7 +254,7 @@ Give each video a **Watch** admonition with a violet play icon and a tinted head
 
 In notebook Markdown, begin the block with **Optional video · Title**, place the presenter on the next line, then add the question, video marker and a single line beginning “On YouTube · ” with direct links. The Sphinx extension wraps these at build time so notebook readers see ordinary Markdown. Test the longest title on a narrow screen in light and dark modes.
  
-Use the Chapter 6 example for a video with multiple excerpts. Use one visible inline player per video with sphinxcontrib-youtube in standard mode, store the clip boundaries in `_ext/videos.json` and add direct notebook links under the marker. Update [the video index](Video_audit.md) when the selection changes.
+Use the Chapter 6 example for a video with multiple excerpts. Use one visible inline player per video with sphinxcontrib-youtube in standard mode, store the clip boundaries in `_ext/videos.json` and add direct notebook links under the marker. Update [the video index](../audits/Video_audit.md) when the selection changes.
 
 Recommend a video only when it adds a useful view of the current calculation. Identify the creator, topic, relevant segment and one specific thing to watch. Follow it with a question about the chapter’s example. Distinguish a demonstration in another physical system from direct evidence for the planetary example.
 
@@ -264,7 +264,7 @@ Keep all calculations and explanations usable without playback. Prefer one optio
 
 For *Solar System Dynamics*, use a plain-text reference at the point of use. Write **Murray & Dermott (see Chapter 7)** for secular perturbations, **Murray & Dermott (see Chapter 8)** for resonances and **Murray & Dermott (see Chapter 9)** for chaos. These chapter numbers belong to the book. Do not link publisher or purchase pages. Explain the idea in the tutorial so the reader can follow it without the book. Avoid a second citation in the closing list when it adds no information.
 
-For articles and software, link the source where the idea first appears. Close with a short reading list that identifies what to look for in each source. Use ordinary Markdown links in notebooks so references work in Colab. Maintain [references.bib](references.bib) for book citations. Verify titles, authors, dates, DOIs and figure numbers against the version you use.
+For articles and software, link the source where the idea first appears. Close with a short reading list that identifies what to look for in each source. Use ordinary Markdown links in notebooks so references work in Colab. Maintain [references.bib](../../references.bib) for book citations. Verify titles, authors, dates, DOIs and figure numbers against the version you use.
 
 - Start with [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) and the [supplied manuscript version](https://arxiv.org/abs/2007.06521v2). Identify the relevant figure, table, equation or methods subsection.
 - Cite the primary dynamics and numerical methods literature where used. Explain which result supports the calculation.
@@ -273,7 +273,7 @@ For articles and software, link the source where the idea first appears. Close w
 
 ## 10. Preserve the repository layout
 
-Build with Jupyter Book 1.0.4 and the classic Sphinx Book Theme. Keep the root configuration and [pinned dependencies](requirements.txt) intact unless a change is intentional and tested.
+Build with Jupyter Book 1.0.4 and the classic Sphinx Book Theme. Keep the root configuration and [pinned dependencies](../../requirements.txt) intact unless a change is intentional and tested.
 
 | Location | Purpose |
 | --- | --- |
@@ -281,9 +281,9 @@ Build with Jupyter Book 1.0.4 and the classic Sphinx Book Theme. Keep the root c
 | `Preamble/` | Unnumbered getting-started pages and orbital clocks notebook |
 | `book/Chapter_N/` | One numbered chapter per folder, with lowercase hyphenated notebook names |
 | `_static/`, `_ext/` | Browser assets and local Sphinx extensions |
-| `Style_guide.md`, `ROADMAP.md`, `Unit_2_development_map.md`, `changelog.md` | Contributor documentation outside the student table of contents |
+| `Style_guide.md`, `ROADMAP.md`, `Unit_2_development_map.md`, `CHANGELOG.md` | Contributor documentation outside the student table of contents |
 
-Use the existing five numbered parts. Preserve the unnumbered Preamble. In [the table of contents](_toc.yml), use repository-relative paths without extensions. For example:
+Use the existing five numbered parts. Preserve the unnumbered Preamble. In [the table of contents](../../_toc.yml), use repository-relative paths without extensions. For example:
 
 ```yaml
 - caption: The planetary stability problem
@@ -294,7 +294,7 @@ Use the existing five numbered parts. Preserve the unnumbered Preamble. In [the 
   - file: book/Chapter_3/rebound
 ```
 
-Update the [course map](Preamble/map.md), [homepage](home.md) and [README](README.md) when a chapter becomes available. Preserve existing paths when possible. Verify the rendered Colab URL includes the complete path from the root.
+Update the [course map](../../Preamble/map.md), [homepage](../../home.md) and [README](../../README.md) when a chapter becomes available. Preserve existing paths when possible. Verify the rendered Colab URL includes the complete path from the root.
 
 ## 11. Review and release
 
@@ -324,7 +324,7 @@ The local book build uses saved outputs. A successful HTML build alone does not 
 
 ### Release record
 
-Update [changelog.md](changelog.md) on every iteration. Use a descriptive title, italicized date, prose summary and specific changes. Retain previous entries. Fold a correction into the current release when explicitly requested. Avoid assigning a new version to an editorial correction within an unreleased draft.
+Update [CHANGELOG.md](../../CHANGELOG.md) on every iteration. Use a descriptive title, italicized date, prose summary and specific changes. Retain previous entries. Fold a correction into the current release when explicitly requested. Avoid assigning a new version to an editorial correction within an unreleased draft.
 
 ```markdown
 ## vX.Y.Z — Descriptive release title
@@ -336,17 +336,17 @@ Explain what readers can now do and why the change matters.
 - Summarize the implementation and any required migration.
 ```
 
-Match the version in the README, homepage and CITATION.cff. Push a complete numbered entry with its files. Use `## Unreleased` at the top during staged uploads. The [workflow](.github/workflows/book.yml) skips existing releases. Editing the changelog does not rewrite an already published GitHub release. Follow the [roadmap](ROADMAP.md) for the reviewed Zenodo release.
+Match the version in the README, homepage and CITATION.cff. Push a complete numbered entry with its files. Use `## Unreleased` at the top during staged uploads. The [workflow](../../.github/workflows/book.yml) skips existing releases. Editing the changelog does not rewrite an already published GitHub release. Follow the [roadmap](ROADMAP.md) for the reviewed Zenodo release.
 
 ### Build-time HTML and Python controls
 
-Follow Chapter 2 for dual-mode activities. Put a prompt followed by a blank line and an HTML comment such as `<!-- scaling:periapse -->` in a Markdown cell. The marker stays invisible in notebooks. The [local extension](_ext/scaling_labs.py) expands it to an iframe in the HTML build. Register new chapter paths in the extension. Keep the [template](scripts/scaling/lab.html) and [plot code](scripts/scaling/plots.js) self-contained. Include the generated pages through the existing HTML artifact. Do not commit build output.
+Follow Chapter 2 for dual-mode activities. Put a prompt followed by a blank line and an HTML comment such as `<!-- scaling:periapse -->` in a Markdown cell. The marker stays invisible in notebooks. The [local extension](../../_ext/scaling_labs.py) expands it to an iframe in the HTML build. Register new chapter paths in the extension. Keep the [template](../../scripts/scaling/lab.html) and [plot code](../../scripts/scaling/plots.js) self-contained. Include the generated pages through the existing HTML artifact. Do not commit build output.
 
 Provide optional Python widgets in plot cells, separate from the visible scientific calculations. Match units and presets across both modes. Document any visual differences. Keep saved static results available when no kernel is running. Check default values, extremes, reset, keyboard navigation and mobile width. Rebuild from a clean directory and confirm that every marker became a working frame.
 
 ## 12. Worked simulations and interactive comparisons
 
-Treat [Chapter 2](book/Chapter_2/computational-cost.ipynb) as the reference for interactive chapters alongside Chapter 1 for narrative pacing.
+Treat [Chapter 2](../../book/Chapter_2/computational-cost.ipynb) as the reference for interactive chapters alongside Chapter 1 for narrative pacing.
 
 - Begin with a calculation a researcher can reuse. State which values are illustrative, which were measured and which the reader should replace. End with a concrete result the reader can carry into the next chapter.
 - Show the scientific algorithm in visible Python. Put optional controls and rendering in separate plotting cells using the tags in the table above. Supply a meaningful saved plot even if widgets cannot load. Label browser-only and live Python behavior explicitly.
@@ -360,7 +360,7 @@ Plot energy-error histories on log–log axes starting at the first positive tim
 
 ## 13. Dynamical figures and chapter releases
 
-Use [Chapter 3](book/Chapter_3/rebound.ipynb) for reproducible integrations and linked figures. Use [Chapter 2](book/Chapter_2/computational-cost.ipynb) for controls that recalculate a formula. Choose the simplest representation that preserves the physics.
+Use [Chapter 3](../../book/Chapter_3/rebound.ipynb) for reproducible integrations and linked figures. Use [Chapter 2](../../book/Chapter_2/computational-cost.ipynb) for controls that recalculate a formula. Choose the simplest representation that preserves the physics.
 
 ### Comparisons across chapters
 
@@ -465,3 +465,11 @@ Use an existing activity when it already answers the physical question. Add a co
 Link earlier chapters to a specific section and cite [Tamayo et al. (2020)](https://uro.hmc.edu/sites/default/files/publications/2026-01/Tamayo20.pdf) through HMC. Preserve external textbook chapter references as plain text. Use display style on sums, including sums inside fractions. Group multiple equation rows in an aligned environment and inspect vertical spacing at both phone and desktop widths.
 
 Local activity pages receive the common content measurement script at build time. Check the body after moving controls and resizing the window. Avoid making body height a function of iframe height. Keep the player aspect ratio for separate Watch embeds.
+
+## Heading links
+
+Keep headings in plain text. Place chapter links and paper links in the surrounding paragraphs. Retain the existing heading text so that saved section links still resolve. The theme may supply a permalink beside each heading.
+
+## Listening option
+
+Keep the opening question first. Offer a short optional introduction with local playback, a descriptive label, duration, transcript and download. Avoid autoplay and external sign-in. The text must support the whole argument without audio.

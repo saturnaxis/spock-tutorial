@@ -5,6 +5,7 @@ from shutil import copytree
 
 def copy_assets(app):
     if app.builder.name == "html":
+        copytree(Path(app.srcdir) / "LICENSES", Path(app.outdir) / "_static/licenses", dirs_exist_ok=True)
         copytree(Path(app.srcdir) / "scripts/labs", Path(app.outdir) / "_static/labs", dirs_exist_ok=True)
         sample = (Path(app.srcdir) / "data/kepler431/sample.json").read_text(encoding="utf8")
         (Path(app.outdir) / "_static/labs/k431-data.js").write_text("const sample431 = " + sample + ";", encoding="utf8")

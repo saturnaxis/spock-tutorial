@@ -1,6 +1,36 @@
 # Changelog
 
-Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
+Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](docs/development/ROADMAP.md) lists upcoming milestones.
+
+## v0.6.3 — Prepare the repository for the stable edition
+
+*2026-12-17*
+
+All 16 chapters retain their scientific content. The preamble now has one source, the README links to issue reporting and release information, and contributor guides and historical audits live under docs. Automated checks compare the release and citation versions before publication.
+
+## v0.6.2 — Citation and reuse
+
+*2026-12-17*
+
+The citation page includes a book reference, BibTeX and a figure credit. Original text and figures use CC BY 4.0 and original code uses MIT. The HTML build bundles both licenses. GitHub citation metadata and Zenodo instructions accompany this edition.
+
+## v0.6.1 — Listen to the NotebookLM introduction
+
+*2026-12-17*
+
+The homepage plays the supplied NotebookLM overview locally, with an MP3 fallback, transcript, playback speed and ten-second skips. The original M4A is available for download.
+
+## v0.6.0 — An optional listening guide and reproducibility checks
+
+*2026-12-17*
+
+The opening page includes an offline audio introduction, a transcript and an MP3 download. The build checks local links, media alternatives, heading links and the numerical assumptions of the Chapter 16 activities.
+
+## v0.5.7 — Plain headings and Kepler-307 follow-up experiments
+
+*2026-12-17*
+
+Review links appear in the prose. Chapter 16 adds linked projections of a synthetic timing sample and a comparison of four ways to allocate a fixed integration budget.
 
 ## v0.5.6 — Which orbits survive?
 
@@ -271,7 +301,7 @@ You can now compare the 2020 measurement window with the updated classifier’s 
 
 *2026-12-14*
 
-Authors can compare each new lesson with Chapter 1 using the examples and review checklist in [Style_guide.md](Style_guide.md).
+Authors can compare each new lesson with Chapter 1 using the examples and review checklist in [Style_guide.md](docs/development/Style_guide.md).
 
 - Documented notebook structure, scientific notation, coding style, figure defaults, cell visibility, callouts and interactive exercises.
 - Linked the guide from the README and roadmap. The student-facing navigation is unchanged.

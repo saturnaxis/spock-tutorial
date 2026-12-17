@@ -22,3 +22,7 @@ Run `python scripts/orbit_bundles.py` from the repository root to recreate the 1
 | 16 | How timing constraints narrow a bundle before scoring | Illustrative relative vectors, not draws from the published posterior |
 
 Data live in data/library-s2020, data/features, data/training, data/validation, data/package and data/kepler431. The two geometry-only illustrations in Chapters 5 and 16 prescribe their inputs in the generator. The other new panels use the corresponding saved data. Angle plots show the starting epoch. The compact runs cover 500 inner periods and do not imply survival over stellar ages.
+
+### Chapter 16 · Selection experiments
+
+The timing diagram shows physical paths. Its linked companion maps the same synthetic starts into two coordinate systems and counts outcomes on each side of a split. The follow-up budget compares sample means with known population fractions. Run `python scripts/validation/check_selection.py` to reproduce the narrow-band counts and the expected survival fractions independently.
