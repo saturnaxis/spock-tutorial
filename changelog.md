@@ -2,6 +2,12 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.5.6 — Which orbits survive?
+
+*2026-12-17*
+
+Twelve new figures connect initial configurations to encounter times, features, tree branches and survival scores. Every chapter revisits the orbital interpretation. Section links lead back to derivations and Tamayo et al. (2020) links open the Harvey Mudd College copy. Activity frames follow their contents. Summations use display style and the Chapter 16 comparison uses two aligned rows.
+
 ## v0.5.5 — Follow one system from a prediction to an independent test
 
 *2026-12-16*

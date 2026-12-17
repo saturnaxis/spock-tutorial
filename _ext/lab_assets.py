@@ -15,6 +15,7 @@ def copy_assets(app):
 
 def setup(app):
     app.connect("builder-inited", copy_assets)
+    app.connect("build-finished", fit_frames, priority=990)
     app.connect("html-page-context", insert_labs)
     return {"parallel_read_safe": True}
 
@@ -32,3 +33,23 @@ def insert_labs(app, name, template, context, doctree):
         if name.startswith("book/Chapter_"):
             prefix = 'href="https://saturnaxis.github.io/spock-tutorial/book/'
             context['body'] = context['body'].replace(prefix, 'href="../')
+
+
+def fit_frames(app, exception):
+    """Include the same sizing helper in generated and static local activities."""
+    if exception or app.builder.name != 'html':
+        return
+    static = Path(app.outdir) / '_static'
+    helper = (static / 'labs/measure-frame.js').read_text()
+    for page in static.rglob('*.html'):
+        if 'mathjax' in page.parts:
+            continue
+        html = page.read_text()
+        if 'book-content-height' in html:
+            continue
+        pos = html.lower().rfind('</body>')
+        if pos < 0:
+            pos = html.lower().rfind('</html>')
+        if pos < 0:
+            pos = len(html)
+        page.write_text(html[:pos] + '<script>' + helper + '</script>' + html[pos:])

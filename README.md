@@ -2,9 +2,9 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.5.5**
+**From Celestial Mechanics to SPOCK · v0.5.6**
 
-How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
+How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://uro.hmc.edu/sites/default/files/publications/2026-01/Tamayo20.pdf) by building three-planet systems, measuring their motion and recording the first close encounter.
 
 This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. All 16 chapters are available in the [guide map](Preamble/map.md).
 
@@ -12,7 +12,7 @@ This guide assumes introductory mechanics, Kepler’s laws and basic Python. You
 
 [Try the browser experiment](https://saturnaxis.github.io/spock-tutorial/book/Chapter_1/predicting-stability.html#move-the-horizon). Select **C endpoint** and **C + 1 orbit**. The same record gives two different answers when the requested deadline changes. No installation or account is needed.
 
-Chapters 14 and 15 run from saved predictions in the standard book environment. To repeat the [Kepler-431 experiment](data/kepler431/README.md) or the seven four-planet integrations with SPOCK 2.1.1, use the [separate package setup](data/package/README.md). This keeps XGBoost 3.2.0 available for Chapters 12–13.
+Chapters [14](book/Chapter_14/spock-source.ipynb#one-integration-two-views) and [15](book/Chapter_15/kepler-431.ipynb#which-eccentricity-does-stability-constrain) run from saved predictions in the standard book environment. To repeat the [Kepler-431 experiment](data/kepler431/README.md) or the seven four-planet integrations with SPOCK 2.1.1, use the [separate package setup](data/package/README.md). This keeps XGBoost 3.2.0 available for Chapters [12](book/Chapter_12/training.ipynb#split-by-family-before-fitting)–[13](book/Chapter_13/validation.ipynb#open-the-reserved-sample).
 
 ## Start with one orbit
 
@@ -57,7 +57,7 @@ On subsequent visits, run only the last two commands. In JupyterLab, open a note
 
 ## Work with the simulation library
 
-Run Chapter 8 to save `initial-conditions-s2020.jsonl`. Chapter 9 reads that file from the working directory or the Chapter 8 folder. In a fresh session it can regenerate the same population from the seed. The notebook writes four files under `library-s2020`. Download them before ending a Colab session.
+Run [Chapter 8](book/Chapter_8/training-population.ipynb#save-the-family-before-assigning-an-outcome) to save `initial-conditions-s2020.jsonl`. [Chapter 9](book/Chapter_9/stability-labels.ipynb#reconstruct-the-chapter-8-sample) reads that file from the working directory or the [Chapter 8](book/Chapter_8/training-population.ipynb#save-the-family-before-assigning-an-outcome) folder. In a fresh session it can regenerate the same population from the seed. The notebook writes four files under `library-s2020`. Download them before ending a Colab session.
 
 You can also inspect the [saved library](data/library-s2020/README.md) directly. Match inputs to outcomes by `system_id`. Keep both members of each `family_id` together when splitting the data.
 
@@ -65,28 +65,32 @@ You can also inspect the [saved library](data/library-s2020/README.md) directly.
 
 ## Explore the interactive figures
 
-In Chapter 4, double every orbital period. The semimajor axes grow, yet the gaps in mutual Hill radii stay fixed. In Figure 6.1, compare launch speeds of 1.95 and 2.05. Follow the purple markers to see where a swing becomes a full turn.
+In [Chapter 4](book/Chapter_4/planet-packing.ipynb#two-conventions-for-a-pair), double every orbital period. The semimajor axes grow, yet the gaps in mutual Hill radii stay fixed. In Figure 6.1, compare launch speeds of 1.95 and 2.05. Follow the purple markers to see where a swing becomes a full turn.
 
-In Chapter 8, enable **Nonadjacent** in Figure 8.2 and follow the curved resonance lines. Compare sampling coordinates in Figure 8.3, then try splitting the same families by row in Figure 8.4.
+In [Chapter 8](book/Chapter_8/training-population.ipynb#change-the-sampling-coordinate), enable **Nonadjacent** in Figure 8.2 and follow the curved resonance lines. Compare sampling coordinates in Figure 8.3, then try splitting the same families by row in Figure 8.4.
 
-In Chapter 8, follow `f60-1` and `f60-0` through the development explorer. They share period ratios, but only one reaches the measurement deadline. Chapter 13 opens a different set of families after the model settings are fixed.
+In [Chapter 8](book/Chapter_8/training-population.ipynb#follow-one-system-through-the-guide), follow `f60-1` and `f60-0` through the development explorer. They share period ratios, but only one reaches the measurement deadline. [Chapter 13](book/Chapter_13/validation.ipynb#open-the-reserved-sample) opens a different set of families after the model settings are fixed.
 
-In Chapter 9, play the encounter in Figure 9.3 and compare the minimum distances reported by the three detectors. In Figure 9.4, set the early limit chance to zero and compare the estimates. Figure 9.5 uses measured stopping times. You can also open it from **Use Chapter 9 stopping times** in the Chapter 2 planner.
+In [Chapter 9](book/Chapter_9/stability-labels.ipynb#detect-a-physical-event), play the encounter in Figure 9.3 and compare the minimum distances reported by the three detectors. In Figure 9.4, set the early limit chance to zero and compare the estimates. Figure 9.5 uses measured stopping times. You can also open it from **Use [Chapter 9](book/Chapter_9/stability-labels.ipynb#detect-a-physical-event) stopping times** in the [Chapter 2](book/Chapter_2/computational-cost.ipynb#budget-a-survey) planner.
 
-In Chapter 10, follow the outer pair’s resonance strength in Figure 10.2. Exclude the largest observation and compare the mean with the median in the linked histogram. The ten original feature values remain unchanged. Compare the broad and focused histories, then inspect the [feature tables and audit](data/features/README.md). The notebook runs independently and exports five example rows. The full tables use the 100-orbit measurement window with the 500-orbit target.
+In [Chapter 10](book/Chapter_10/feature-engineering.ipynb#assemble-a-table-for-chapter-11), follow the outer pair’s resonance strength in Figure 10.2. Exclude the largest observation and compare the mean with the median in the linked histogram. The ten original feature values remain unchanged. Compare the broad and focused histories, then inspect the [feature tables and audit](data/features/README.md). The notebook runs independently and exports five example rows. The full tables use the 100-orbit measurement window with the 500-orbit target.
 
-In Chapter 11, trace demo-18 through the tree. Increase the minimum number of systems per leaf from one to two. Which predictions change when you hold each system out in turn?
+In [Chapter 11](book/Chapter_11/decision-trees.ipynb#how-much-does-a-split-help), trace demo-18 through the tree. Increase the minimum number of systems per leaf from one to two. Which predictions change when you hold each system out in turn?
 
-In Chapter 12, vary the penalty in Figure 12.2 and watch the leaf correction shrink. Then compare the learning curves at rates 0.03 and 0.30. Use **Next error** in Figure 12.4 to trace a missed prediction. The notebook saves the model and training settings in `compact-model`.
+In [Chapter 12](book/Chapter_12/training.ipynb#build-a-larger-sample), vary the penalty in Figure 12.2 and watch the leaf correction shrink. Then compare the learning curves at rates 0.03 and 0.30. Use **Next error** in Figure 12.4 to trace a missed prediction. The notebook saves the model and training settings in `compact-model`.
 
-In Chapter 13, raise the threshold from 0.5 to 0.9. Compare the systems kept with the encounters admitted. Then square the scores in Figure 13.3 to see how calibration can change while the ranking stays fixed.
+In [Chapter 13](book/Chapter_13/validation.ipynb#can-we-read-the-score-as-a-probability), raise the threshold from 0.5 to 0.9. Compare the systems kept with the encounters admitted. Then square the scores in Figure 13.3 to see how calibration can change while the ranking stays fixed.
 
-In Chapter 14, compare 1.28 and 1.32 in the outer period ratio menu. Track the trio with the shorter clock and the trio with the lower survival score separately. Then try the eight-stage walkthrough in Figure 14.4. At stage 5 switch to 1.07 and see why the final score is zero.
+In [Chapter 14](book/Chapter_14/spock-source.ipynb#one-integration-two-views), compare 1.28 and 1.32 in the outer period ratio menu. Track the trio with the shorter clock and the trio with the lower survival score separately. Then try the eight-stage walkthrough in Figure 14.4. At stage 5 switch to 1.07 and see why the final score is zero.
 
-In Chapter 15, change the view in Figure 15.2 to **Joint rectangle**. Compare the observed overlap to the product of the marginal fractions. In Figure 15.4 switch to a uniform prior and inspect how many of the 1,500 simulated starts carry most of the weight.
+In [Chapter 15](book/Chapter_15/kepler-431.ipynb#how-many-draws-carry-the-result), change the view in Figure 15.2 to **Joint rectangle**. Compare the observed overlap to the product of the marginal fractions. In Figure 15.4 switch to a uniform prior and inspect how many of the 1,500 simulated starts carry most of the weight.
 
 ## Read further
 
 [The paper and software](Preamble/cite.md) explain the distinction between the 2020 experiment and the updated [SPOCK package](https://github.com/dtamayo/spock). The tutorial uses shorter integrations so you can repeat the experiments on a laptop.
 
 [Release notes](changelog.md) · [Maintainer guide](MAINTAINERS.md)
+
+## Follow the same orbits across chapters
+
+[Start with six configurations](book/Chapter_1/predicting-stability.ipynb#which-orbit-did-we-observe), [compare survival at two resolutions](book/Chapter_3/rebound.ipynb#do-the-same-orbits-survive) and [see which initial positions share a branch](book/Chapter_11/decision-trees.ipynb#which-starts-share-a-branch). The [figure guide](Figure_audit.md) identifies the data behind each comparison.

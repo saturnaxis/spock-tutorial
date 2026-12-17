@@ -14,6 +14,7 @@ exclude_patterns:
   - ROADMAP.md
   - Style_guide.md
   - Video_audit.md
+  - Figure_audit.md
   - Unit_2_development_map.md
   - changelog.md
   - LICENSE.md

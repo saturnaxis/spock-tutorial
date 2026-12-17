@@ -41,6 +41,7 @@ Unit IV begins with measurements from a short orbit history. Chapter 11 combines
 | v0.5.3 | 15 · Prior sensitivity, joint limits and score weighting · complete |
 | v0.5.4 | 16 · Kepler-307 and the limits of prediction · complete |
 | v0.5.5 | 1–16 · Editorial continuity and independent validation · complete |
+| v0.5.6 | 1–16 · Orbit bundles, section links and responsive figures · complete |
 
 ## Unit III
  

@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=7065fb6a" />
+    <link rel="stylesheet" type="text/css" href="_static/chapter.css?v=0da2318c" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -62,7 +62,7 @@
     <script defer="defer" src="_static/mathjax/es5/tex-mml-chtml.js?v=cadf963e"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'home';</script>
     <script src="_static/horizon.js?v=7d016b7e"></script>
-    <script src="_static/lab-size.js?v=dd01580f"></script>
+    <script src="_static/lab-size.js?v=4dfbed24"></script>
     <script src="_static/lesson-video.js?v=95232293"></script>
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -440,8 +440,9 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="planetary-stability-with-machine-learning">
 <h1>Planetary Stability with Machine Learning<a class="headerlink" href="#planetary-stability-with-machine-learning" title="Link to this heading">#</a></h1>
 <p><em>From celestial mechanics to SPOCK</em><br />
-<strong>A practical starting guide · v0.5.5</strong></p>
+<strong>A practical starting guide · v0.5.6</strong></p>
 <p>Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?</p>
+<p>Observations usually allow a bundle of possible orbits. Many planetary systems are billions of years old. Which members of that bundle could plausibly have lasted? <a class="reference internal" href="book/Chapter_1/predicting-stability.html#which-orbit-did-we-observe"><span class="std std-ref">Follow six starting positions</span></a>, then <a class="reference internal" href="book/Chapter_9/stability-labels.html#which-starting-phases-remain"><span class="std std-ref">compare the survivors</span></a>. These short experiments show how selection works. Their deadlines are much shorter than the ages of the systems.</p>
 <section id="what-changes-in-one-orbit">
 <h2>What changes in one orbit?<a class="headerlink" href="#what-changes-in-one-orbit" title="Link to this heading">#</a></h2>
 <p><a class="reference internal" href="book/Chapter_1/predicting-stability.html#move-the-horizon"><span class="std std-ref">Open the six encounter records</span></a>. Select <strong>C endpoint</strong>, then <strong>C + 1 orbit</strong>. The record stays fixed. Why does its label change?</p>
@@ -485,10 +486,10 @@ document.write(`
 </section>
 <section id="how-spock-makes-a-prediction">
 <h2>How SPOCK makes a prediction<a class="headerlink" href="#how-spock-makes-a-prediction" title="Link to this heading">#</a></h2>
-<p>In <span id="id1">Tamayo <em>et al.</em> [<a class="reference internal" href="Preamble/cite.html#id2" title="Daniel Tamayo, Miles Cranmer, Sam Hadden, Hanno Rein, Peter Battaglia, Alysa Obertas, Philip J. Armitage, Shirley Ho, David N. Spergel, Christian Gilbertson, Naireen Hussain, Ari Silburt, Daniel Jontof-Hutter, and Kristen Menou. Predicting the long-term stability of compact multiplanet systems. Proceedings of the National Academy of Sciences, 117(31):18194–18205, 2020. doi:10.1073/pnas.2001258117.">TCH+20</a>]</span>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
+<p>In <a class="reference external" href="https://uro.hmc.edu/sites/default/files/publications/2026-01/Tamayo20.pdf">Tamayo et al. (2020)</a>, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for <span class="math notranslate nohighlight">\(10^9\)</span> periods of the innermost planet under their integration criteria? The original model measures ten quantities over just <span class="math notranslate nohighlight">\(10^4\)</span> periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Running SPOCK today.</strong> The updated <code class="docutils literal notranslate"><span class="pre">FeatureClassifier</span></code> chooses its measurement window from the planets’ secular evolution. The <span class="math notranslate nohighlight">\(10^4\)</span>-orbit window above belongs to the 2020 study. Both versions address survival through <span class="math notranslate nohighlight">\(10^9\)</span> inner orbits. <a class="reference internal" href="book/Chapter_1/predicting-stability.html"><span class="std std-doc">Compare the two windows in Chapter 1</span></a>.</p>
+<p><strong>Running SPOCK today.</strong> The updated <code class="docutils literal notranslate"><span class="pre">FeatureClassifier</span></code> chooses its measurement window from the planets’ secular evolution. The <span class="math notranslate nohighlight">\(10^4\)</span>-orbit window above belongs to the 2020 study. Both versions address survival through <span class="math notranslate nohighlight">\(10^9\)</span> inner orbits. <a class="reference internal" href="book/Chapter_1/predicting-stability.html#which-window-will-your-classifier-use"><span class="std std-ref">Compare the two windows in Chapter 1</span></a>.</p>
 </div>
 </section>
 <section id="where-the-long-integrations-go">

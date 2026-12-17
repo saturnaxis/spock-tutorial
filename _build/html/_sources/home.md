@@ -1,9 +1,11 @@
 # Planetary Stability with Machine Learning
 
 *From celestial mechanics to SPOCK*  
-**A practical starting guide · v0.5.5**
+**A practical starting guide · v0.5.6**
 
 Two candidate orbits fit the same transit observations. One configuration survives a billion orbits. In the other, two planets have a close encounter. How much of each trajectory must we compute to tell them apart?
+
+Observations usually allow a bundle of possible orbits. Many planetary systems are billions of years old. Which members of that bundle could plausibly have lasted? [Follow six starting positions](book/Chapter_1/predicting-stability.ipynb#which-orbit-did-we-observe), then [compare the survivors](book/Chapter_9/stability-labels.ipynb#which-starting-phases-remain). These short experiments show how selection works. Their deadlines are much shorter than the ages of the systems.
 
 ## What changes in one orbit?
 
@@ -29,10 +31,10 @@ This experiment runs in your browser without an account or a Python installation
 
 ## How SPOCK makes a prediction
 
-In {cite:t}`tamayo2020`, the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for $10^9$ periods of the innermost planet under their integration criteria? The original model measures ten quantities over just $10^4$ periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.
+In [Tamayo et al. (2020)](https://uro.hmc.edu/sites/default/files/publications/2026-01/Tamayo20.pdf), the authors trained a classifier called SPOCK to answer a finite question. Given a proposed planetary configuration, how likely is it to survive for $10^9$ periods of the innermost planet under their integration criteria? The original model measures ten quantities over just $10^4$ periods. A short trajectory can reveal eccentricity exchange, resonant interactions and chaotic behavior well before an encounter.
 
 ```{note}
-**Running SPOCK today.** The updated `FeatureClassifier` chooses its measurement window from the planets’ secular evolution. The $10^4$-orbit window above belongs to the 2020 study. Both versions address survival through $10^9$ inner orbits. [Compare the two windows in Chapter 1](book/Chapter_1/predicting-stability.ipynb).
+**Running SPOCK today.** The updated `FeatureClassifier` chooses its measurement window from the planets’ secular evolution. The $10^4$-orbit window above belongs to the 2020 study. Both versions address survival through $10^9$ inner orbits. [Compare the two windows in Chapter 1](book/Chapter_1/predicting-stability.ipynb#which-window-will-your-classifier-use).
 ```
 
 ## Where the long integrations go

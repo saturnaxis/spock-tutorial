@@ -2,7 +2,7 @@
 
 You can follow a planetary system from its initial orbits to a stability prediction without installing anything. The examples assume introductory mechanics, Kepler’s laws and, for the notebooks, basic Python. The [glossary](glossary.md) collects the symbols and explains where their meanings change.
 
-Chapters 14 and 15 include saved package results in their notebooks. If you want to generate new predictions with SPOCK 2.1.1, use a separate environment following the [package instructions](https://github.com/saturnaxis/spock-tutorial/blob/main/data/package/README.md). Installing that release in the book environment can downgrade XGBoost.
+Chapters [14](../book/Chapter_14/spock-source.ipynb#how-long-does-the-package-watch) and [15](../book/Chapter_15/kepler-431.ipynb#which-eccentricity-does-stability-constrain) include saved package results in their notebooks. If you want to generate new predictions with SPOCK 2.1.1, use a separate environment following the [package instructions](https://github.com/saturnaxis/spock-tutorial/blob/main/data/package/README.md). Installing that release in the book environment can downgrade XGBoost.
 
 ## Try one experiment in the browser
 
@@ -18,7 +18,7 @@ You can use Tab to reach the controls, arrow keys on a slider and Enter or Space
 | Laptop or Colab | Edit the Python, rerun one system, measure your processor speed or fit the small classifier. | [Time an integration](../book/Chapter_3/rebound.ipynb#measure-a-local-rate) |
 | Research computing | Expand the population or run longer integrations after estimating cost and storage. | [Budget a survey](../book/Chapter_2/computational-cost.ipynb#budget-a-survey) |
 
-A single worker is enough to measure the cost of a step. For example, a run that needs seven core-hours occupies one core for about seven hours. A thousand such independent runs would require about 7,000 core-hours. The 16 workers in Chapter 2 are one possible budget. The browser calculator lets you change that assumption without running the survey.
+A single worker is enough to measure the cost of a step. For example, a run that needs seven core-hours occupies one core for about seven hours. A thousand such independent runs would require about 7,000 core-hours. The 16 workers in [Chapter 2](../book/Chapter_2/computational-cost.ipynb#put-a-clock-on-the-calculation) are one possible budget. The browser calculator lets you change that assumption without running the survey.
 
 For a larger experiment, try one system first and measure its runtime. Multiply by the planned number of runs before you commit to the full sample. Early encounters can shorten some runs, while the longest surviving system can determine when the last worker finishes.
 
@@ -58,11 +58,11 @@ for package in ("rebound", "xgboost", "ipywidgets"):
 | Symptom | What to try |
 | --- | --- |
 | A variable is undefined | Restart the kernel and run from the first cell. An earlier setup cell may have failed or been skipped. |
-| REBOUND is missing or incompatible | Chapter 3 uses REBOUND 4.4.10. In a fresh notebook environment, run `%pip install rebound==4.4.10`. Restart and rerun before importing REBOUND. |
-| XGBoost cannot load the saved trees | Chapters 12–13 use XGBoost 3.2.0. In a fresh environment run `%pip install xgboost==3.2.0`, restart and rerun. The reference environment uses Python 3.11. |
+| REBOUND is missing or incompatible | [Chapter 3](../book/Chapter_3/rebound.ipynb#choose-units-and-initial-conditions) uses REBOUND 4.4.10. In a fresh notebook environment, run `%pip install rebound==4.4.10`. Restart and rerun before importing REBOUND. |
+| XGBoost cannot load the saved trees | Chapters [12](../book/Chapter_12/training.ipynb#split-by-family-before-fitting)–[13](../book/Chapter_13/validation.ipynb#open-the-reserved-sample) use XGBoost 3.2.0. In a fresh environment run `%pip install xgboost==3.2.0`, restart and rerun. The reference environment uses Python 3.11. |
 | A widget is blank | Use the corresponding browser figure. For an offline calculation, call the plotting function with explicit values. The saved plots are available in the book where provided. |
-| A file disappeared in Colab | A new runtime can start with an empty working directory. Re-upload the file or let Chapter 9 regenerate the Chapter 8 sample. Keep a copy of the `library-s2020` folder before ending a session. |
-| Chapter 13 reports a changed reference file | Keep your experimental files in a separate directory. Run a fresh copy of the notebook with the matching release data or use its embedded snapshot in a clean folder. |
+| A file disappeared in Colab | A new runtime can start with an empty working directory. Re-upload the file or let [Chapter 9](../book/Chapter_9/stability-labels.ipynb#reconstruct-the-chapter-8-sample) regenerate the [Chapter 8](../book/Chapter_8/training-population.ipynb#save-the-family-before-assigning-an-outcome) sample. Keep a copy of the `library-s2020` folder before ending a session. |
+| [Chapter 13](../book/Chapter_13/validation.ipynb#open-the-reserved-sample) reports a changed reference file | Keep your experimental files in a separate directory. Run a fresh copy of the notebook with the matching release data or use its embedded snapshot in a clean folder. |
 
 ## Read without a connection
 

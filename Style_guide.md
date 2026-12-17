@@ -455,3 +455,13 @@ Identify the population, scale, event and horizon whenever they change. Reintrod
 Use development examples for model selection. Show individual reserved outcomes only after the model and decision rule are fixed. Keep starts, eligible systems and independent families distinct. Build the two explorer datasets with scripts/validation/explorers.py after exporting the training results. Check an eligible draw and an early encounter in each.
 
 Keep compressed snapshots and their loading code in dropdowns. Put the package list in the opening line and explain the origin of saved predictions separately. Use portable Markdown callouts. For activities hosted in another chapter provide a working destination from a standalone notebook and verify local navigation in the offline build. Retain existing anchors when headings change.
+
+## Show which orbits a statistic selects
+
+Give each proposed system an identifier and preserve it across diagrams, histories, predictions and labels. For a subset plot name the parent sample, selection rule, event, numerical resolution and horizon where relevant. Label starting positions as such. A projected orbit, one physical trajectory and a collection of alternative starts mean different things. Distinguish a modeled shortlist from observed survival. State the age in physical time before comparing it with a horizon in inner orbits.
+
+Use an existing activity when it already answers the physical question. Add a companion figure when a different projection shows which systems contributed to a statistic. Save the data source and generator beside the project. Use scripts/orbit_bundles.py for the fixed comparisons.
+
+Link earlier chapters to a specific section and cite [Tamayo et al. (2020)](https://uro.hmc.edu/sites/default/files/publications/2026-01/Tamayo20.pdf) through HMC. Preserve external textbook chapter references as plain text. Use display style on sums, including sums inside fractions. Group multiple equation rows in an aligned environment and inspect vertical spacing at both phone and desktop widths.
+
+Local activity pages receive the common content measurement script at build time. Check the body after moving controls and resizing the window. Avoid making body height a function of iframe height. Keep the player aspect ratio for separate Watch embeds.
