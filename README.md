@@ -5,6 +5,7 @@
 **From Celestial Mechanics to SPOCK · First stable edition · v1.0.1**
 
 [![Book build](https://github.com/saturnaxis/spock-tutorial/actions/workflows/book.yml/badge.svg)](https://github.com/saturnaxis/spock-tutorial/actions/workflows/book.yml)
+[![DOI](https://zenodo.org/badge/github/1496735377.svg)](https://doi.org/10.5281/zenodo.25343100)
 [![Latest release](https://img.shields.io/github/v/release/saturnaxis/spock-tutorial)](https://github.com/saturnaxis/spock-tutorial/releases/latest)
 [![Book content under CC BY 4.0](https://img.shields.io/badge/content-CC_BY_4.0-226665)](LICENSES/CC-BY-4.0.txt)
 [![Code under MIT](https://img.shields.io/badge/code-MIT-234661)](LICENSES/MIT.txt)
