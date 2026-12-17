@@ -2,7 +2,7 @@
 
 ## Suggested citation
 
-Quarles, B. (2026). *Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK* (v0.6.3). East Texas A&M University. Jupyter Book. <https://github.com/saturnaxis/spock-tutorial>
+Quarles, B. (2026). *Planetary Stability with Machine Learning: From Celestial Mechanics to SPOCK* (v1.0.0). East Texas A&M University. Jupyter Book. <https://github.com/saturnaxis/spock-tutorial>
 
 If you use one chapter, add its title and direct link. For a calculation, include the version you ran or the commit if you worked from the development branch. An access date helps readers identify when you consulted the live book.
 
@@ -14,7 +14,7 @@ If you use one chapter, add its title and direct link. For a calculation, includ
   title     = {Planetary Stability with Machine Learning: From Celestial Mechanics to {SPOCK}},
   publisher = {East Texas A\&M University},
   year      = {2026},
-  note      = {Jupyter Book, version 0.6.3},
+  note      = {Jupyter Book, version 1.0.0},
   url       = {https://github.com/saturnaxis/spock-tutorial}
 }
 ```
@@ -23,7 +23,7 @@ If you use one chapter, add its title and direct link. For a calculation, includ
 
 You can share and adapt the original text and figures under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the author, link to the source and license, keep existing notices and describe your changes. For example, if you redraw a diagram with different colors, you could write the following credit.
 
-> Adapted from Billy Quarles (2026), [*Planetary Stability with Machine Learning*](https://saturnaxis.github.io/spock-tutorial/home.html), v0.6.3, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Colors changed for print.
+> Adapted from Billy Quarles (2026), [*Planetary Stability with Machine Learning*](https://saturnaxis.github.io/spock-tutorial/home.html), v1.0.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Colors changed for print.
 
 The original code in the notebooks and interactives uses the [MIT License](https://opensource.org/license/mit). Keep its copyright and permission notice with copies or substantial portions of the code. If you share a whole notebook, include both notices.
 

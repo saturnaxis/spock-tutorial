@@ -5,8 +5,11 @@ authors:
   - family-names: Quarles
     given-names: Billy
     affiliation: East Texas A&M University
-version: "0.6.3"
+version: "1.0.0"
 type: software
+abstract: >-
+  A 16-chapter Jupyter Book on planetary stability. Readers follow a family of plausible orbits from initial conditions through short integrations, feature engineering, classification and validation, then apply SPOCK to Kepler-431 and Kepler-307. Original book content uses CC BY 4.0 and original code uses MIT. See LICENSE.md for exclusions.
+keywords: [celestial mechanics, planetary stability, exoplanets, machine learning, SPOCK, REBOUND]
 repository-code: https://github.com/saturnaxis/spock-tutorial
 url: https://saturnaxis.github.io/spock-tutorial/home.html
 license: [CC-BY-4.0, MIT]
@@ -19,5 +22,5 @@ preferred-citation:
   year: 2026
   publisher:
     name: East Texas A&M University
-  version: "0.6.3"
+  version: "1.0.0"
   url: https://github.com/saturnaxis/spock-tutorial

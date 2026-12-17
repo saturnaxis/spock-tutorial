@@ -1,6 +1,6 @@
 # Development plan
 
-All 16 chapters are available. The tables below record development history. The next milestone is the first stable archive on Zenodo.
+All 16 chapters are available in the first stable edition. The tables below record development history. Publish corrections as patch releases.
 
 | Release family | Unit | Chapter scope |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ All 16 chapters are available. The tables below record development history. The 
 | v0.4.x | IV · Constructing SPOCK | Chapters 10–13 |
 | v0.5.x | V · Research applications | Chapters 14–16 |
 | v0.6.x | Book-wide review | Access, navigation and reproducibility |
-| v1.0.0 | Reviewed guide | Verified environments and Zenodo release |
+| v1.0.0 | First stable edition | Chapters 1–16, notebooks and reference data |
 
 ## Unit IV
  
@@ -78,7 +78,7 @@ See the [Unit 2 development map](Unit_2_development_map.md) for experiments, pro
 
 See the [course map](../../Preamble/map.md). Review one chapter at a time. Edit the existing notebook in its book/Chapter_N folder. Keep the title in the first cell. Use standard Markdown inside notebooks so Colab can display it. Check all outputs in a fresh kernel and supply a short alternative for expensive runs.
 
-The initial scientific review is complete. Record corrections in the changelog and publish them as updates. Before 1.0.0, check attribution and reuse permissions for external material. Document the provenance and checksums of external datasets. Confirm the published version of SPOCK used for each comparison. Enable Zenodo for the repository before publishing the reviewed GitHub release. Verify the record and link the concept DOI from the homepage. Record the version DOI in release notes.
+The initial scientific review is complete. Keep external attribution, dataset provenance and package versions current as examples change. After GitHub publication, verify the Zenodo record, add the concept DOI to the homepage and record the version DOI in the release notes.
 
 ## Release checklist for every iteration
 

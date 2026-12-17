@@ -2,6 +2,16 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](docs/development/ROADMAP.md) lists upcoming milestones.
 
+## v1.0.0 — First stable edition
+
+*2026-12-17*
+
+Which of the orbits allowed by observations can survive over long times? This first stable edition follows that question through 16 chapters, from celestial mechanics and numerical integration to training and testing a stability classifier. The Kepler-431 and Kepler-307 examples show what a prediction can tell us and where its limits matter.
+
+The source archive includes runnable notebooks, saved results, interactive figures, an audio introduction and a transcript. Start with the [online book](https://saturnaxis.github.io/spock-tutorial/home.html) or follow the README to run locally. Original book content uses CC BY 4.0 and original code uses MIT, with exceptions documented in LICENSE.md.
+
+This edition preserves the scientific material and reference data from v0.6.3.
+
 ## v0.6.3 — Prepare the repository for the stable edition
 
 *2026-12-17*
