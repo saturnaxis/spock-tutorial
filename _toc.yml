@@ -38,6 +38,5 @@ parts:
   chapters:
   - file: book/Chapter_14/spock-source
   - file: book/Chapter_15/kepler-431
-    title: Constraining Kepler-431 (planned)
   - file: book/Chapter_16/limitations
     title: Kepler-307 and the limits of prediction (planned)

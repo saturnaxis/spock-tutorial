@@ -10,7 +10,7 @@
 ```bash
 git init -b main
 git add .
-git commit -m "Set up Jupyter Book preview v0.5.1"
+git commit -m "Set up Jupyter Book preview v0.5.3"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ```
@@ -50,7 +50,7 @@ Confirm the provisional author in CITATION.cff and _config.yml. Choose licenses 
 Each push to main checks the first level-two heading in changelog.md after the notebook and HTML checks pass. Upload all files for one version together. For example, begin the next entry above the current one with
 
 ```markdown
-## v0.5.1 — Short descriptive title
+## v0.5.3 — Short descriptive title
 
 *2026-12-15*
 
@@ -140,3 +140,7 @@ After refreshing the training and validation archives, run `python scripts/valid
 For Chapter 14 follow [the replay instructions](data/package/README.md). Rebuild from a clean checkout or remove the legacy root _static/lab-ui.css and _static/lab-ui.js before building. Copying new files over an old release can leave those global styles active.
 
 Chapter 14 uses scripts/labs/package.js for Figures 14.2–14.4. If the package version changes, compare the equal-mass timing equation with get_min_secT_trio and check both clocks for every archived ratio. The integration window controls never change saved predictions. For Vimeo entries include the platform field in the video registry and use an On Vimeo link in the notebook.
+
+For Chapter 15 follow [the Kepler-431 replay instructions](data/kepler431/README.md). Run `python scripts/kepler431/check.py` after refreshing the notebook. Check that the draw selector, both projections and the zero-retained threshold still agree with the saved sample.
+
+For the 1,500-row Kepler-431 release, verify the full uniform and truncated Rayleigh densities against the simplified ratios. The chapter check exercises all 50 joint percentiles, both support endpoints for the scale control and the empty cut. Recheck the text, the comparison table and the glossary after numerical changes.

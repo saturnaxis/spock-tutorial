@@ -9,3 +9,6 @@ __pycache__/
 /book/Chapter_10/chapter10-example.csv
 /book/Chapter_12/compact-model/
 .venv-spock/
+
+/data/kepler431/sample.partial
+/data/kepler431/sample.tmp

@@ -2,17 +2,17 @@
 
 # Planetary Stability with Machine Learning
 
-**From Celestial Mechanics to SPOCK · v0.5.1**
+**From Celestial Mechanics to SPOCK · v0.5.3**
 
 How can a few thousand orbits tell us whether a planetary system will survive a billion? Work through [Tamayo et al. (2020)](https://doi.org/10.1073/pnas.2001258117) by building three-planet systems, measuring their motion and recording the first close encounter.
 
-This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–14 are complete. The [guide map](Preamble/map.md) also describes the planned chapters on research applications.
+This guide assumes introductory mechanics, Kepler’s laws and basic Python. You can explore the figures in the HTML book or run the calculations in a notebook. Chapters 1–15 are complete. The [guide map](Preamble/map.md) also outlines the final application to Kepler-307.
 
 **[Open the tutorial](https://saturnaxis.github.io/spock-tutorial/home.html)** · [Getting started](Preamble/start.md) · [Glossary](Preamble/glossary.md)
 
 [Try the browser experiment](https://saturnaxis.github.io/spock-tutorial/book/Chapter_1/predicting-stability.html#move-the-horizon). Select **C endpoint** and **C + 1 orbit**. The same record gives two different answers when the requested deadline changes. No installation or account is needed.
 
-Chapter 14 runs from saved predictions in the standard book environment. To repeat the seven integrations with SPOCK 2.1.1, use the [separate package setup](data/package/README.md). This keeps XGBoost 3.2.0 available for Chapters 12–13.
+Chapters 14 and 15 run from saved predictions in the standard book environment. To repeat the [Kepler-431 experiment](data/kepler431/README.md) or the seven four-planet integrations with SPOCK 2.1.1, use the [separate package setup](data/package/README.md). This keeps XGBoost 3.2.0 available for Chapters 12–13.
 
 ## Start with one orbit
 
@@ -40,6 +40,7 @@ If you have the HTML preview ZIP, extract it and open `index.html`. Equations an
 | Can short integrations improve on a spacing rule? | [12 · Training a stability classifier](book/Chapter_12/training.ipynb) |
 | Does a score of 0.8 mean eight systems in ten survive? | [13 · Validating stability predictions](book/Chapter_13/validation.ipynb) |
 | Which trio sets the score for a four-planet system? | [14 · Inside the SPOCK package](book/Chapter_14/spock-source.ipynb) |
+| What can survival tell us about eccentricity? | [15 · Constraining Kepler-431](book/Chapter_15/kepler-431.ipynb) |
 
 ## Run locally
 
@@ -78,6 +79,8 @@ In Chapter 12, vary the penalty in Figure 12.2 and watch the leaf correction shr
 In Chapter 13, raise the threshold from 0.5 to 0.9. Compare the systems kept with the encounters admitted. Then square the scores in Figure 13.3 to see how calibration can change while the ranking stays fixed.
 
 In Chapter 14, compare 1.28 and 1.32 in the outer period ratio menu. Track the trio with the shorter clock and the trio with the lower survival score separately. Then try the eight-stage walkthrough in Figure 14.4. At stage 5 switch to 1.07 and see why the final score is zero.
+
+In Chapter 15, change the view in Figure 15.2 to **Joint rectangle**. Compare the observed overlap to the product of the marginal fractions. In Figure 15.4 switch to a uniform prior and inspect how many of the 1,500 simulated starts carry most of the weight.
 
 ## Read further
 

@@ -2,6 +2,18 @@
 
 Entries appear newest first. Dates use YYYY-MM-DD. The [roadmap](ROADMAP.md) lists upcoming milestones.
 
+## v0.5.3 — How much does the prior matter?
+
+*2026-12-16*
+
+Chapter 15 expands the original 192 configurations to 1,500 saved SPOCK predictions. Compare joint and marginal limits, vary the score cutoff alongside continuous weights and inspect the effect of three eccentricity priors. Two optional Watch lessons cover transit timing and importance sampling. The notebook carries its own compact snapshot. New simulations use the separate package environment.
+
+## v0.5.2 — Constraining Kepler-431
+
+*2026-12-16*
+
+Chapter 15 follows 192 orbital configurations for three planets through SPOCK 2.1.1. Translate eccentricity vectors, compare two projections and inspect the effect of a score cutoff on the 84th percentile. The chapter compares marginal and joint constraints and score weighting with the published experiment. The notebook uses saved scores and the book environment. The repository includes separate regeneration instructions.
+
 ## v0.5.1 — Follow a SPOCK prediction
 
 *2026-12-16*

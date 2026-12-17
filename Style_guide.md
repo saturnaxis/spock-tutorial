@@ -437,3 +437,11 @@ Keep short dictionaries on one line. Group related entries on a line when a long
 ## Package walkthroughs
 
 Separate adjustable analytical estimates from saved numerical predictions. Identify where the code checks for an early stop and where it applies the result. Keep probability bounds conditional on the assumptions needed to interpret a score. For Vimeo presentations use the same visible Watch box and Sphinx video extension with a direct Vimeo link.
+
+## Inference from a stability selection
+
+Distinguish measured quantities, sampled orbital elements, model predictions and independently integrated outcomes. State the eccentricity normalization, population, horizon, selection rule and percentile convention. Give retained counts alongside bounds. For separate marginal limits, count how many original rows satisfy both before making any joint statement.
+
+## Sensitivity to a prior
+
+When displaying a change of prior, show what the new prior alone predicts before applying scores. State the common support and the factors in the joint density ratio. Report the effective sample size and largest normalized weight. Identify any warning threshold as a diagnostic choice. Compare marginal limits and observed joint coverage on the same rows, with their actual marginal fractions.

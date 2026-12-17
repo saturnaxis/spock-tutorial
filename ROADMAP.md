@@ -37,8 +37,9 @@ Unit IV begins with measurements from a short orbit history. Chapter 11 combines
 | --- | --- |
 | v0.5.0 | 14 · [Inside the SPOCK package](book/Chapter_14/spock-source.ipynb) · complete |
 | v0.5.1 | 14 · Trio membership, integration windows, classifier walkthrough and probability bounds · complete |
-| v0.5.2 | 15 · Constraining Kepler-431 · planned |
-| v0.5.3 | 16 · Kepler-307 and the limits of prediction · planned |
+| v0.5.2 | 15 · [Constraining Kepler-431](book/Chapter_15/kepler-431.ipynb) · complete |
+| v0.5.3 | 15 · Prior sensitivity, joint limits and score weighting · complete |
+| v0.5.4 | 16 · Kepler-307 and the limits of prediction · planned |
 
 ## Unit III
  

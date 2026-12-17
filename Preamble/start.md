@@ -2,7 +2,7 @@
 
 You can follow a planetary system from its initial orbits to a stability prediction without installing anything. The examples assume introductory mechanics, Kepler’s laws and, for the notebooks, basic Python. The [glossary](glossary.md) collects the symbols and explains where their meanings change.
 
-Chapter 14 includes the package results in its notebook. If you want to generate new predictions with SPOCK 2.1.1, use a separate environment following the [package instructions](https://github.com/saturnaxis/spock-tutorial/blob/main/data/package/README.md). Installing that release in the book environment can downgrade XGBoost.
+Chapters 14 and 15 include saved package results in their notebooks. If you want to generate new predictions with SPOCK 2.1.1, use a separate environment following the [package instructions](https://github.com/saturnaxis/spock-tutorial/blob/main/data/package/README.md). Installing that release in the book environment can downgrade XGBoost.
 
 ## Try one experiment in the browser
 

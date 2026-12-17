@@ -1,6 +1,6 @@
 # Guide map
 
-Chapters 1–14 are available. The last two entries are outlines for future chapters.
+Chapters 1–15 are available. Chapter 16 is an outline for the final application.
 
 | I want to… | Start here | What runs where |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Chapters 1–14 are available. The last two entries are outlines for future chap
 ## V · Research applications
 
 14. [Inside the SPOCK package](../book/Chapter_14/spock-source.ipynb) — trace a four-planet prediction through the official package and compare the two trio clocks.
-15. [Constraining Kepler-431](../book/Chapter_15/kepler-431.ipynb) — investigate eccentricity constraints.
+15. [Constraining Kepler-431](../book/Chapter_15/kepler-431.ipynb) — compare joint constraints, score weighting and three eccentricity priors.
 16. [Kepler-307 and the limits of prediction](../book/Chapter_16/limitations.ipynb) — examine Kepler-307 and identify follow-up integrations.
 
 When you shorten an integration, record the new horizon alongside each label. A classifier trained on those labels predicts survival through that shorter horizon.

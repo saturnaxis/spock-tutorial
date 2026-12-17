@@ -2,7 +2,7 @@ import json,re
 from pathlib import Path
 videos=json.loads(Path('_ext/videos.json').read_text())
 seen=[]
-for i in range(1,15):
+for i in range(1,16):
  page=next(Path(f'_build/html/book/Chapter_{i}').glob('*.html')).read_text()
  assert '<!-- explore:' not in page
  assert page.count('name="lesson-')==page.count('class="watch-video')

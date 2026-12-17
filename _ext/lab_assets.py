@@ -6,6 +6,8 @@ from shutil import copytree
 def copy_assets(app):
     if app.builder.name == "html":
         copytree(Path(app.srcdir) / "scripts/labs", Path(app.outdir) / "_static/labs", dirs_exist_ok=True)
+        sample = (Path(app.srcdir) / "data/kepler431/sample.json").read_text(encoding="utf8")
+        (Path(app.outdir) / "_static/labs/k431-data.js").write_text("const sample431 = " + sample + ";", encoding="utf8")
         trace = (Path(app.srcdir) / "data/package/trace.json").read_text(encoding="utf8")
         (Path(app.outdir) / "_static/labs/traces.js").write_text("const traceData = " + trace + ";", encoding="utf8")
         copytree(Path(app.srcdir) / "scripts/vendor/mathjax", Path(app.outdir) / "_static/mathjax", dirs_exist_ok=True)

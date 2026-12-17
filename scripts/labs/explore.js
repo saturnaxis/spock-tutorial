@@ -138,3 +138,4 @@ if(['journey','splits','precision','bootstrap','masses'].includes(key))script('e
 })
 if(key==='trios')script('traces',()=>script('trios',()=>{}))
 if(['architecture','window','walk'].includes(key))script('traces',()=>script('package',()=>{}))
+if(['shift431','plane431','limits431','prior431'].includes(key))script('k431-data',()=>script('k431',()=>{}))

@@ -11,6 +11,7 @@ The same letter can describe an orbit in one calculation and a probability in an
 | $H$, $T$ | Requested survival horizon and first detected encounter time in the same units. | [Survival labels](../book/Chapter_9/stability-labels.ipynb) |
 | $\Delta t$, $f=\Delta t/P_1$ | Integration step and fraction of an inner orbit advanced per step. At 50 steps per orbit, $f=0.02$. | [Integration cost](../book/Chapter_2/computational-cost.ipynb) |
 | Core-hour | One processor core working for an hour. Wall time is how long you wait. | [Survey budget](../book/Chapter_2/computational-cost.ipynb#budget-a-survey) |
+| $Z_{ij}$ | Initial eccentricity-vector difference in magnitude divided by $\sqrt{2}$, used as a free eccentricity proxy. | [Kepler-431](../book/Chapter_15/kepler-431.ipynb) |
 | $M_\star$, $m_i$, $q_i$ | Stellar mass, planet mass and their ratio $m_i/M_\star$. | [Normalized units](../book/Chapter_4/planet-packing.ipynb) |
 | $a_i$, $e_i$ | Semimajor axis and eccentricity. The first measures size, the second describes shape. | [Initial conditions](../book/Chapter_3/rebound.ipynb) |
 | $a_1$, $P_1$, $M_\star$ as units | Chapter 4 divides lengths, times and masses by these initial values. Here $G_{\rm code}=4\pi^2/(1+q_1)$. | [Planet packing](../book/Chapter_4/planet-packing.ipynb) |
@@ -41,6 +42,8 @@ The same letter can describe an orbit in one calculation and a probability in an
 | $y$, $p$ | Observed label and predicted survival score. A positive label means survival through the chosen horizon. In Chapter 6, $p$ is instead a momentum. | [Decision trees](../book/Chapter_11/decision-trees.ipynb) |
 | Fit, development, test | Data used to fit parameters, choose settings and independently evaluate the fixed procedure. Related systems stay together. | [Training](../book/Chapter_12/training.ipynb) |
 | $\eta$, $\lambda$ in boosting | Learning rate and penalty on large leaf weights. Neither is an orbital angle here. | [Boosted trees](../book/Chapter_12/training.ipynb) |
+| Importance weight | Ratio of the desired density to the density that generated the draw. For independent eccentricities, multiply one ratio per planet. | [Kepler-431](../book/Chapter_15/kepler-431.ipynb) |
+| Effective sample size | $N_{\rm eff}=(\sum_i w_i)^2/\sum_i w_i^2$ measures concentration of nonnegative weights. | [Weighted limits](../book/Chapter_15/kepler-431.ipynb) |
 | Recall, precision | Fraction of survivors selected and fraction of selected systems that survive. The denominators differ. | [The shortlist](../book/Chapter_13/validation.ipynb#decide-which-systems-to-keep) |
 | ROC area, calibration | How often a survivor outranks an encounter, with half credit for ties, and how well scores agree with observed frequencies. | [Validation](../book/Chapter_13/validation.ipynb) |
 

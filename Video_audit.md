@@ -1,6 +1,6 @@
-# Videos in Chapters 3–14
+# Videos in Chapters 3–15
 
-*Editorial record · 16 December 2026 · v0.5.1*
+*Editorial record · 16 December 2026 · v0.5.3*
 
 Each Watch admonition groups the viewing question, presenter, inline player and direct links. Use the inline player in the HTML book or use the YouTube links in the notebook. The Chapter 6 player switches between two excerpts from one video. Full-video links remain available for every selection.
 
@@ -28,6 +28,12 @@ Each Watch admonition groups the viewing question, presenter, inline player and 
 | 13 | [Bootstrapping Main Ideas!!!](https://www.youtube.com/watch?v=Xz0x-8-cgaQ) | Josh Starmer · StatQuest | Full lesson · resampling with replacement |
 | 14 | [Predicting the long-term stability of compact multi-planet systems](https://vimeo.com/441687327) | Daniel Tamayo | Original SPOCK experiment |
 | 14 | [Video 2 · Adding particles](https://www.youtube.com/watch?v=FoTwDtAeJyk) | REBOUND YouTube Tutorials | 15:31 · Jacobi coordinates and primary selection |
+| 15 | [Transit Timing Variations](https://www.youtube.com/watch?v=rqQ1xKsNIQE) | NASA Video | Transit timing residuals |
+| 15 | [Importance Sampling · Reweighting Samples for Integration](https://www.youtube.com/watch?v=kLxzD2yD9_w) | Charlotte Moser | Change of sampling density |
+
+## Chapter 15 selections
+
+The NASA animation supplies context for the information omitted when fitting only periods. Moser's lecture introduces the change of sampling density before Figure 15.4. Both are full presentations with direct links. The NASA demonstration does not show measured timing data for Kepler-431. Player access and captions remain unverified.
 
 ## Chapter 14 selections
 
@@ -35,7 +41,7 @@ The opening presentation discusses SPOCK directly and avoids repeating the chaos
 
 ## Duration and accessibility review
 
-The build contains 22 optional lessons. Each has an attributed topic, a prompt, a named player inside a visible Watch box and a direct link. The chapter text and saved experiments can be used without playback. The clip lengths below come from the configured start and end seconds. They exclude advertising. For the 17 full lessons, the player supplies the runtime. Full durations, caption accuracy, transcripts and live embedding permissions remain unverified.
+The build contains 24 optional lessons. Each has an attributed topic, a prompt, a named player inside a visible Watch box and a direct link. The chapter text and saved experiments can be used without playback. The clip lengths below come from the configured start and end seconds. They exclude advertising. For the 19 full lessons, the player supplies the runtime. Full durations, caption accuracy, transcripts and live embedding permissions remain unverified.
 
 | Chapter | Excerpt | Length |
 | --- | --- | --- |
